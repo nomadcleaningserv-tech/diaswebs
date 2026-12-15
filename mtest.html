@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>m</title>
+<style>body{margin:0;background:#c00;display:flex;gap:8px;padding:8px;align-items:flex-start}iframe{width:390px;height:844px;border:0;background:#fff;flex:none}</style></head><body>
+<script>
+var q=new URLSearchParams(location.search),d=q.get('d')||'01',ys=(q.get('ys')||'0').split(',').map(Number),lead=q.get('lead')||'drew';
+var cfg={lead:lead,name:'Drew The Window Cleaner',owner:'Drew',phone:'(704) 771-8447',reviews:'67',city:'Charlotte'};
+ys.forEach(function(y){var f=document.createElement('iframe');f.src=(q.get('p')?q.get('p')+'#'+lead:'d/'+d+'.html#'+encodeURIComponent(JSON.stringify(cfg)));document.body.appendChild(f);
+f.onload=function(){var w=f.contentWindow;setTimeout(function(){try{var e=w.document.getElementById('enter');if(e)e.click();var c=w.document.querySelector('[data-pick],.pick-card,.gate button');}catch(x){}
+ var cur=0;(function st(){cur=Math.min(y,cur+500);w.scrollTo(0,cur);if(cur<y)setTimeout(st,120);else setTimeout(function(){w.scrollTo(0,y)},300)})()},2500)}});
+</script></body></html>
