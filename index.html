@@ -269,13 +269,14 @@ html,body{overflow-x:clip}
 .lead{color:#c9c9c4!important}
 @media(max-width:700px){.ft{grid-template-columns:1fr!important}.ft div{line-height:1.6}}
 html,body{overscroll-behavior-y:none}
+.tl2{margin-top:18px;font-size:15px}.tl2 a{color:var(--acc);display:inline-flex;min-height:44px;align-items:center}
 </style></head><body>
 <div class="ob" id="ob"><span class="obt">Pay $0 until your site is live</span><span class="obs">Ready in 24 hours · No monthly fees</span><button id="obx" aria-label="Close">×</button></div>
 <nav class="nb"><div class="nbi"><span class="mk"><i></i>Dias <em>Web Design · Charlotte</em></span><a class="nbc" id="nbc" href="#">Text Dias</a></div></nav>
 <header class="top"><div class="hl">
  <div id="lgw"></div>
  <h1 id="h1">Pick the website you’d want for your business.</h1><p class="for" id="for"></p>
- <p class="lead">10 live designs, all working sites, not pictures. Type your business name and phone below and every design updates with your details.</p>
+ <p class="lead">10 live designs, all working sites, not pictures. Type your business name and phone below, then open any design to see it with your details.</p>
  <div class="cta"><a class="go" href="#gt">See my 10 designs</a><a class="gh2" id="hcx" href="#">Text Dias</a></div>
  <div class="bdg"><span><b>$497</b> one time</span><span><b>24h</b> to go live</span><span><b>$0</b> / month</span></div>
  </div>
@@ -311,13 +312,13 @@ html,body{overscroll-behavior-y:none}
 <details><summary>Who owns the website and domain?</summary><p>You do. The domain is registered in your name and the site is yours to keep, even if we never work together again.</p></details>
 <details><summary>What if I don’t like the final site?</summary><p>You pay only after it’s live and you’re happy with it. If it’s not right, I fix it. If you still don’t want it, you owe nothing.</p></details>
 <details><summary>What happens after I press “I like this one”?</summary><p>It just opens a text to me. No payment, no signup. I text you back to confirm a few details, your site goes live within 24 hours, then you decide.</p></details>
-<details><summary>Can I change things later?</summary><p>Yes. Changes are free for the first 30 days after your site goes live: prices, photos, services, anything. After that, updates cost a small fee that I tell you upfront before doing anything. Just text me.</p></details>
+<details><summary>Can I change things later?</summary><p>Yes. Changes are free for the first 30 days after your site goes live: prices, photos, services, anything. After that, updates cost a small fee that I tell you upfront before doing anything. Just text me.</p></details><p class="tl2"><a class="tlk" href="terms.html">Read how it works &amp; terms</a></p>
 </div></section>
 <section class="fc rv"><h2>Like one?<br>I’ll build it today.</h2><p>Open a design and press “I like this one”. It opens a text to me. No payment now: I confirm details, your site is live in 24 hours, you pay only if you like it.</p><a class="go" href="#gt">Pick my design</a></section>
 <section class="ab2 rv"><span class="kick">Why work with me</span><b>I run a service business in Charlotte myself.</b><p>So I know from the inside which buttons bring in calls and which ones customers ignore. Every design here is built around that: a big phone number, an instant quote and a text to your phone when a lead comes in.</p>
  <div class="abg"><div><strong>Built for phones first</strong><span>Most of your customers will find you on their phone.</span></div><div><strong>30 days of free edits</strong><span>Not happy with something? I fix it.</span></div></div>
  <p class="abt"><a href="#" id="abc">Text me any question</a> or email <a href="mailto:hello@diaswebs.com">hello@diaswebs.com</a></p></section>
-<footer class="ft"><div><b>Dias</b> · Web design for local businesses in Charlotte</div><div>$497 one time · Live in 24 hours · No monthly fees · <a id="ftc" href="#">Text me</a> · <a href="mailto:hello@diaswebs.com">hello@diaswebs.com</a></div><p>Prices in the calculators are examples. Reviews shown are from Google or labeled as samples.</p></footer>
+<footer class="ft"><div><b>Dias</b> · Web design for local businesses in Charlotte</div><div>$497 one time · Live in 24 hours · No monthly fees · <a id="ftc" href="#">Text me</a> · <a href="mailto:hello@diaswebs.com">hello@diaswebs.com</a> · <a class="tlk" href="terms.html">How it works &amp; terms</a></div><p>Prices in the calculators are examples. Reviews shown are from Google or labeled as samples.</p></footer>
 
 <div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="Design preview">
  <div class="bar"><button id="back">← All designs</button><span class="t" id="vt"></span><button id="pv" aria-label="Previous design">‹</button><button id="nx" aria-label="Next design">›</button><span class="sp"></span>
@@ -377,6 +378,7 @@ function hxPrep(f,i){f.style.opacity='0';f.style.transition='opacity .5s';var t0
  function go(w,doc,span){freeze(f);if(span>50){var st=doc.createElement('style');st.textContent='html{will-change:transform;animation:hxs 14s cubic-bezier(.45,0,.55,1) '+(i?'-3.5s':'0s')+' infinite;animation-play-state:'+(window.__hxOn===false?'paused':'running')+'}@keyframes hxs{0%,8%{transform:translate3d(0,0,0)}50%,58%{transform:translate3d(0,-'+span+'px,0)}100%{transform:translate3d(0,0,0)}}';doc.head.appendChild(st);f._hx=doc.documentElement}f.style.opacity='1'}}
 function hxPlay(on){window.__hxOn=on;['hxd','hxp'].forEach(function(id){var f=document.getElementById(id);try{if(f&&f._hx)f._hx.style.animationPlayState=on?'running':'paused'}catch(e){}})}
 function hero(){var d=document.getElementById('hxd'),p=document.getElementById('hxp');if(!d)return;var DW=MOB?1024:1440;if(MOB){d.style.width='1024px';d.style.height='640px'}function fit(){d.style.transform='scale('+(d.parentNode.clientWidth/DW)+')';p.style.transform='scale('+(p.parentNode.clientWidth/390)+')'}fit();addEventListener('resize',fit);if(MOB){d.onload=function(){hxPrep(d,0)};p.onload=function(){hxPrep(p,1)}}else{d.onload=function(){setTimeout(function(){freeze(d)},6000)};p.onload=function(){setTimeout(function(){freeze(p)},6000)}}{d.src=tsrc(1);setTimeout(function(){p.src=tsrc(5).replace('thumb%22%3A1','thumb%22%3A1%2C%22m%22%3A1')},1200);}if(cfg.name)document.getElementById('bwu').textContent=cfg.name.toLowerCase().replace(/[^a-z0-9]+/g,'')+'.com'}
+if(window.__lead)[].forEach.call(document.querySelectorAll('a.tlk'),function(a){a.href='terms.html#'+window.__lead});
 document.getElementById('obx').onclick=function(){document.getElementById('ob').style.display='none'};
 (function(){var rv=[].slice.call(document.querySelectorAll('.rv'));if(!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.15});rv.forEach(function(e){o.observe(e)})})();
 addEventListener('hashchange',function(){location.reload()});
