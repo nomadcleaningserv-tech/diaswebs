@@ -199,6 +199,9 @@ body.sc nav.top .r{background:var(--bl)!important}nav.top.hs-bg{background:var(-
  html{scroll-padding-bottom:calc(68px + env(safe-area-inset-bottom))}
  .sbar{background:var(--bl);border-top:1px solid rgba(20,33,43,.15)}.sbar a{border-radius:999px;font:400 12px var(--f);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);color:var(--ink)}.sbar a.p{background:var(--ink);color:var(--bl)}
 }
+
+/* hero CTA + phone */
+nav.top .tel6{margin-left:auto;margin-right:14px;display:inline-flex;align-items:center;min-height:44px;font:400 12px/1 var(--f);letter-spacing:.06em;color:var(--ink);white-space:nowrap}body.sc nav.top .tel6{background:var(--bl);padding:0 8px;border-radius:4px}@media(max-width:600px){nav.top .tel6{margin-right:8px;font-size:12px;letter-spacing:.02em}}
 </style></head><body><script id="smooth3">(function(){
 /* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
@@ -223,7 +226,7 @@ var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,
 })();
 </script>
 <nav class="top"><div class="l"><a class="lg" href="#" aria-label="Home"><svg viewBox="0 0 22 16"><path d="M1 15V7Q1 1 7 1h3v14Z M12 15V1h9v6q0 8-9 8Z" fill="currentColor"/></svg></a><a href="#studio">Studio</a><a href="#projects">Homes</a><a href="#promo">Services</a><a href="#dear">Dear Alex</a><a href="#reviews">Reviews</a></div>
- <a class="r" href="#contact">Get an Estimate <span class="arw" aria-hidden="true"></span></a></nav>
+ <a class="tel6" href="tel:+15551234567">(555) 123-4567</a><a class="r" href="#contact">Get an Estimate <span class="arw" aria-hidden="true"></span></a></nav>
 
 <header class="hero"><h1 class="wm" aria-label="Windows by Alex"><span>Windows</span><span style="animation-delay:.12s"><i>by</i></span><span style="animation-delay:.2s">Alex</span></h1>
  <div class="sub"><p>Windows, screens<br>&amp; tracks</p><p>cleaned<br>with pleasure</p></div>
