@@ -39,11 +39,9 @@ addEventListener('load',function(){setTimeout(logo,600)});
 <title>Your Company | Charlotte Window Cleaners Who Do It Right</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-sc@5/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/300.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/700.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-narrow@5/700.css">
 <style>
 :root{--gold:#f0ae1f;--mg:#ae9259;--slate:#3f444b;--g:#7a7a7a;--s:"Instrument Serif",Georgia,serif;--sc:"Cormorant SC",Georgia,serif;--f:Archivo,Arial,sans-serif;--n:"Archivo Narrow",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:#000;color:#000;font:400 16px/1.55 var(--f);overflow-x:hidden;padding-bottom:58px}
@@ -255,6 +253,28 @@ a[href^="tel:"],a[href^="sms:"]{white-space:nowrap}
 .cmp .lab.b{left:12px}.cmp .lab.a{right:12px}
 /* single footer: the fixed estimate strip only stays as a slim call bar on phones */
 @media(min-width:901px){.bar{display:none!important}}
+
+/* ===== task: two typefaces, black+gold bar, ticker below hero, warm light sections, owner overlay ===== */
+:root{--sc:"Instrument Serif",Georgia,serif;--n:Archivo,Arial,sans-serif}
+.hr h1,.mono .wm{font-weight:400!important;letter-spacing:0!important}
+.hr h1{font-size:clamp(38px,4vw,60px)!important}
+.box h4,.gsub{font-style:normal!important}
+.bar{border-top:1px solid var(--mg)!important;background:#000!important}
+.bar .bl a{background:#000!important;color:var(--gold)!important;border-left:1px solid #2a2a2a!important;letter-spacing:.08em}
+.bar .bl a:first-child{background:var(--gold)!important;color:#000!important;border-left:0!important}
+.rstrip{position:relative!important;bottom:auto!important}
+@media(min-width:861px){.hero{height:max(620px,calc(100vh - 164px))!important;height:max(620px,calc(100svh - 164px))!important;padding-bottom:0!important}.att{bottom:0!important;height:calc(100% - 60px)!important;max-height:690px}.rstrip{height:164px!important;min-height:0!important;box-sizing:border-box}}
+@media(max-width:860px){.hero{padding-bottom:40px!important}}
+.white,.est{background:#f3ece0!important}
+.estw{background:#fbf7f0!important;border-color:#e0d4bf!important}
+.box h4{background:#f3ece0!important}
+.white .gsub,.est .gsub{color:#8a6a2a!important}
+.tile{background:#fbf7f0!important;border-color:#e6dccb!important}
+.acc{background:#fbf7f0!important;border-color:#e0d4bf!important}
+.acc details[open] summary{background:#efe6d6!important}
+.map{background:#fbf7f0!important}
+.owner .p::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 58%,rgba(0,0,0,.88));pointer-events:none;z-index:1}
+.owner .p .t{z-index:2;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 </style></head><body><script id="smooth3">(function(){
 /* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
@@ -296,7 +316,8 @@ var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,
    <div class="sc"><span class="tag">Recent Job</span><b>Storefront</b><span>Recurring Visits</span><a href="#insights">SEE PHOTOS</a></div>
   </div></div><button class="car r" id="cr2" aria-label="Next">›</button></div><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
   <div class="media"><span>CHARLOTTE</span><span>Matthews</span><span>HUNTERSVILLE</span><span>Mint Hill</span><span>FORT MILL</span></div></div>
- <div class="rstrip"><div class="rrow" id="r1"></div><div class="rrow" id="r2"></div></div></section>
+</section>
+<div class="rstrip"><div class="rrow" id="r1"></div><div class="rrow" id="r2"></div></div>
 
 <div class="emb"><div class="tr" id="emb"></div></div>
 
