@@ -346,7 +346,7 @@ new MutationObserver(function(ms){if(busy)return;busy=true;ms.forEach(function(m
 addEventListener('hashchange',apply);
 addEventListener('message',function(e){var d=e.data||{};if(d.sk==='edit'){document.designMode=d.on?'on':'off'}if(d.sk==='cfg'){history.replaceState(null,'','#'+encodeURIComponent(JSON.stringify(d.cfg)));apply()}});
 apply();
-if(TH){var st=document.createElement('style');st.textContent='html,body{scrollbar-width:none}::-webkit-scrollbar{display:none}*{cursor:default!important}';document.head.appendChild(st);
+if(TH){['ld','gate'].forEach(function(id){var x=document.getElementById(id);if(x)x.style.display='none'});var st=document.createElement('style');st.textContent='html,body{scrollbar-width:none}::-webkit-scrollbar{display:none}*{cursor:default!important}';document.head.appendChild(st);
  setTimeout(function(){var e=document.getElementById('enter');if(e)e.click();var i=document.getElementById('intro');if(i){i.classList.add('off');document.body.classList.add('go')}},350)}
 })();
 </script><script id="fix3">(function(){if(innerWidth>700)return;
