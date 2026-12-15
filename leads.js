@@ -1,5 +1,5 @@
 /* Where "I like this one" sends the client */
-window.CONTACT={"name":"Dias","phone":"(773) 644-0073","email":"hello@diaswebs.com"};
+window.CONTACT={"name":"Dias","phone":"(704) 750-5339","email":"hello@diaswebs.com"};
 
 /* Add a client here, then send yoursite.com/#their-slug */
 window.LEADS={
