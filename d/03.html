@@ -237,6 +237,9 @@ body>section,body>footer{z-index:2}
 .shx .shb{margin-top:26px;min-height:46px;display:inline-flex;align-items:center;font-size:13px;background:var(--cr);color:var(--c)}
 @media(max-width:860px){.shine{height:120vh!important}.shx{left:20px;right:20px;top:calc(12vh + 100px)}.shx p{font-size:16px}
  .reg{position:relative!important;right:auto!important;bottom:auto!important;margin:8px 20px 0 auto;width:44px!important;height:44px!important;font-size:22px!important}}
+
+.bubs-all .bub{transition:opacity .35s}
+.bubs-all .bub.hid{opacity:0!important}
 </style></head><body><script id="smooth3">(function(){
 /* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
@@ -423,4 +426,8 @@ window.__lowfx=1;function run(){var W=innerWidth;[].forEach.call(document.body.q
  if(L&&fs>=34&&!e.dataset.fit&&!scroller(e)){var r=e.getBoundingClientRect();if(r.width>W+2){var avail=W-Math.max(12,Math.min(r.left,24))*2,nf=Math.max(20,fs*avail/r.width);e.style.fontSize=nf+'px';e.dataset.fit=1}else if(cs.display!='inline'&&e.clientWidth>40&&e.scrollWidth>e.clientWidth+3&&cs.whiteSpace!='nowrap'){e.style.fontSize=Math.max(20,fs*(e.clientWidth-2)/e.scrollWidth)+'px';e.dataset.fit=1}}
 });}
 addEventListener('load',function(){setTimeout(run,300);setTimeout(run,1800)});
-})();</script></body></html>
+})();</script><script>/* fade bubbles that drift over text */(function(){var L=document.querySelector('.bubs-all');if(!L)return;var T=[].slice.call(document.querySelectorAll('h1,h2,h3,h4,p,li,label,blockquote,.btn,.pill,footer a,.big'));
+function tick(){var H=innerHeight,rs=[];for(var i=0;i<T.length;i++){var r=T[i].getBoundingClientRect();if(r.bottom>-20&&r.top<H+20&&r.width)rs.push(r)}
+ var bs=L.querySelectorAll('.bub');for(var j=0;j<bs.length;j++){var b=bs[j].getBoundingClientRect(),hit=false;for(var k=0;k<rs.length;k++){var q=rs[k];if(b.right>q.left-6&&b.left<q.right+6&&b.bottom>q.top-6&&b.top<q.bottom+6){hit=true;break}}bs[j].classList.toggle('hid',hit)}}
+setInterval(tick,180)})();</script>
+</body></html>

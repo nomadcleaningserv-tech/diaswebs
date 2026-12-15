@@ -255,7 +255,7 @@ header.hs-bg{background:#efe6da;-webkit-backdrop-filter:blur(14px);backdrop-filt
  .sbar a{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;text-decoration:none;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
  html{scroll-padding-bottom:calc(68px + env(safe-area-inset-bottom))}
- .sbar{background:var(--bg);border-top:1px solid rgba(28,26,31,.1)}.sbar a{border-radius:40px;font:500 14px var(--f);background:#fff;color:var(--ink)}.sbar a.p{background:var(--coral);color:var(--ink)}body:has(#hb11[aria-expanded="true"]) .sbar{transform:translateY(110%)}
+ .sbar{background:var(--bg);border-top:1px solid rgba(28,26,31,.1)}.sbar a{border-radius:40px;font:500 14px var(--f);background:#fff;color:var(--ink)}.sbar a.p{background:var(--lav);color:var(--ink)}body:has(#hb11[aria-expanded="true"]) .sbar{transform:translateY(110%)}
 }
 
 /* intro chooser: bigger cards, spacing, hint line */
@@ -272,7 +272,7 @@ header.hs-bg{background:#efe6da;-webkit-backdrop-filter:blur(14px);backdrop-filt
 .wall .st{display:flex!important;flex-direction:column;align-items:center;justify-content:center}
 .wall h2{position:relative;z-index:4}
 .wall .bk{position:relative!important;left:auto!important;top:auto!important;transform:none!important;margin-top:36px}
-@media(max-width:700px){.wall .bk{margin-top:26px}.wall .bk b{font-size:17px;padding:16px 26px}}
+@media(max-width:700px){.wall .fp{width:20vw!important}.wall .bk{margin-top:26px}.wall .bk b{font-size:17px;padding:16px 26px}}
 
 @media(max-width:860px){.hero h1{bottom:calc(94px + env(safe-area-inset-bottom))!important}}
 </style></head><body><script id="smooth3">(function(){
@@ -367,7 +367,7 @@ var R=[["Sample review 1", "Google", "Your best Google review goes here, word fo
  document.getElementById('rvp').onclick=function(){auto=Date.now();go(ti-1)};document.getElementById('rvn').onclick=function(){auto=Date.now();go(ti+1)};ds.forEach(function(x,j){x.onclick=function(){auto=Date.now();go(j)}});
  var x0=null,y0=0;t.parentNode.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});t.parentNode.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){auto=Date.now();go(ti+(dx<0?1:-1))}x0=null},{passive:true});
  addEventListener('resize',function(){go(ti)});go(0);setInterval(function(){if(Date.now()-auto>4000&&!document.hidden)go(ti+1)},4000)})();
-var wall=document.getElementById('wall'),fps=[].slice.call(wall.querySelectorAll('.fp'));addEventListener('scroll',function(){var r=__vr(wall),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));fps.forEach(function(f){var k=+f.dataset.k;f.style.transform='translate('+(+f.dataset.x)+'vw,'+(+f.dataset.y+(.5-p)*60*k)+'vh) rotate('+(k*6)+'deg)'})},{passive:true});
+var wall=document.getElementById('wall'),fps=[].slice.call(wall.querySelectorAll('.fp'));addEventListener('scroll',function(){var r=__vr(wall),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));var mob=innerWidth<700,H2=wall.querySelector('h2').getBoundingClientRect(),BK=wall.querySelector('.bk').getBoundingClientRect(),st=wall.querySelector('.st').getBoundingClientRect();fps.forEach(function(f){var k=+f.dataset.k,x=+f.dataset.x,y=+f.dataset.y;if(mob){var ph=f.offsetHeight,c=st.top+st.height/2,ty=y<0?Math.max(st.top+64+ph/2,H2.top-ph/2-10):Math.min(st.bottom-80-ph/2,BK.bottom+ph/2+14);f.style.transform='translate('+(x<0?-28:28)+'vw,'+(ty-c+(.5-p)*20*k)+'px) rotate('+(k*6)+'deg)';return}f.style.transform='translate('+x+'vw,'+(y+(.5-p)*60*k)+'vh) rotate('+(k*6)+'deg)'})},{passive:true});
 (function(){var hb=document.getElementById('hb11'),d=document.getElementById('drw11');function set(o){d.classList.toggle('on',o);hb.classList.toggle('on',o);hb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}hb.onclick=function(){set(!d.classList.contains('on'))};d.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();
 (function(){var RATE_OUT=7,RATE_IN=5,RATE_SCREEN=2,GUTTERS=120,MIN=150,STORY={1:1,2:1.15,3:1.35};
 var g=function(i){return document.getElementById(i)},win=g('win');if(!win)return;var out=g('winOut'),total=g('total'),send=g('send'),shown=0,raf;

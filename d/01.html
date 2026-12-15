@@ -39,7 +39,7 @@ addEventListener('load',function(){setTimeout(logo,600)});
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your Company — Charlotte, NC</title>
-<meta name="description" content="Window cleaning in Charlotte by owner Alex. Inside and out, screens and tracks included. 5.0 on Google from 109 reviews.">
+<meta name="description" content="Window cleaning in Charlotte by owner Alex. Inside and out, screens and tracks included. 5.0 on Google from 100 reviews.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5/400.css">
@@ -580,7 +580,7 @@ footer{padding-top:32px;padding-bottom:32px}
       <img class="int" id="zInt" src="../img/x/hero-in.jpg" alt="Inside the same home: the room behind that window, glass spotless">
       <div class="shade" id="zShade"></div>
     </div></div>
-    <p class="h-sub" id="hSub">Window cleaning in Charlotte by owner Alex.<br><span class="stars">★★★★★</span>&nbsp; 5.0 on Google from 109 reviews</p>
+    <p class="h-sub" id="hSub">Window cleaning in Charlotte by owner Alex.<br><span class="stars">★★★★★</span>&nbsp; 5.0 on Google from 100 reviews</p>
     <p class="s-text" id="sText"><span class="ln">We don’t just wash windows.</span><span class="ln">We let the daylight back in.</span></p>
     <div class="s-img" id="sImg"><div class="zin"><img src="../img/sergey.jpg" alt="Alex wiping a glass door with a squeegee, smiling"></div></div>
     <div class="s-cap dk" id="sCap"><b>Alex</b>Owner, and the person who shows up. He quotes the job, does the work and walks the house with you before he leaves.</div>
@@ -653,8 +653,8 @@ footer{padding-top:32px;padding-bottom:32px}
 
 <section class="reviews" id="reviews" aria-label="Reviews">
   <div class="rv-head">
-    <h2 class="scrub">109 reviews. Every one five stars.</h2>
-    <div class="rv-badge rv"><div class="n">5.0</div><div><div class="stars">★★★★★</div><small>109 reviews on Google</small></div></div>
+    <h2 class="scrub">100 reviews. Every one five stars.</h2>
+    <div class="rv-badge rv"><div class="n">5.0</div><div><div class="stars">★★★★★</div><small>100 reviews on Google</small></div></div>
   </div>
   <div class="rv-stage">
     <div class="rv-win"><div class="rv-rail" id="rvRail" aria-live="polite"></div></div>
@@ -1044,7 +1044,7 @@ var orig=new WeakMap(),busy=false;
 function doNode(n){if(n.nodeType==3){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var o=orig.has(n)?orig.get(n):n.nodeValue;if(!orig.has(n))orig.set(n,o);var v=rep(o);if(n.nodeValue!==v)n.nodeValue=v}
  else if(n.nodeType==1){['alt','title','aria-label','placeholder'].forEach(function(a){if(n.hasAttribute&&n.hasAttribute(a)){var k='data-o-'+a;if(!n.hasAttribute(k))n.setAttribute(k,n.getAttribute(a));n.setAttribute(a,rep(n.getAttribute(k)))}});
   for(var c=n.firstChild;c;c=c.nextSibling)doNode(c)}}
-function apply(){busy=true;cfg();document.title=rep(document.documentElement.getAttribute('data-ot')||(document.documentElement.setAttribute('data-ot',document.title),document.title));doNode(document.body);busy=false}
+function apply(){busy=true;cfg();document.title=rep(document.documentElement.getAttribute('data-ot')||(document.documentElement.setAttribute('data-ot',document.title),document.title));doNode(document.body);(function(){var R=C.reviews;if(!R)return;document.querySelectorAll('h2.scrub').forEach(function(h){var w=h.querySelector('span');if(!w)return;var cs=w.querySelectorAll('.c');var t=[].map.call(cs,function(c){return c.textContent}).join('');if(/^\d+$/.test(t)&&t!==R)[].forEach.call(cs,function(c,i){c.textContent=i?'':R})})})();busy=false}
 function fixHref(a){var h=a.getAttribute('href')||'';if(/^(tel|sms):/.test(h)){h=h.replace(/\+?1?(9802434063|5551234567)/g,'+'+C.digits);a.setAttribute('href',h)}else if(/^mailto:/.test(h)){a.setAttribute('href','mailto:'+C.email)}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)fixHref(a);if(document.designMode=='on'&&a){e.preventDefault()}},true);
 new MutationObserver(function(ms){if(busy)return;busy=true;ms.forEach(function(m){if(m.type=='characterData'){var n=m.target;if(document.designMode=='on'){orig.set(n,n.nodeValue);return}orig.delete(n);doNode(n)}else m.addedNodes.forEach(doNode)});busy=false}).observe(document.body,{childList:true,subtree:true,characterData:true});

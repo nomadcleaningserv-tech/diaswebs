@@ -200,6 +200,13 @@ a[href^="tel:"],a[href^="sms:"]{white-space:nowrap}
 .rr p{font-size:16px!important;line-height:1.45}
 .rr b{font-size:13px}
 @media(max-width:860px){.ba h2{line-height:.98!important}}
+
+/* hero bottom row: side notes beside the CTA, never under the logo */
+.hrow5{position:relative;z-index:6;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:24px;margin-top:22px;text-align:left}
+.hrow5 .hc5{margin-top:0}
+.hrow5 .side{position:static!important;max-width:250px}
+.hrow5 .side.r{justify-self:end;text-align:right}
+@media(max-width:860px){.hrow5{grid-template-columns:1fr}}
 </style></head><body><script id="smooth3">(function(){
 /* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
@@ -241,11 +248,9 @@ var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,
   <rect x="230" y="150" width="70" height="20" rx="6" fill="#f6b52f" stroke="#11163a" stroke-width="6" transform="rotate(-25 265 160)"/><rect x="262" y="104" width="12" height="60" rx="4" fill="#11163a" transform="rotate(-25 268 134)"/>
  </svg></div>
  <div class="bubble-logo">SK CLEAN</div>
- <div class="hc5"><a class="chip hc5b" href="#order">Get my price</a><a class="hc5t" href="tel:+15551234567">(555) 123-4567</a></div>
+ <div class="hrow5"><p class="side l">Washed by hand inside and out. Every pane squeegeed until it disappears, then checked in daylight.</p><div class="hc5"><a class="chip hc5b" href="#order">Get my price</a><a class="hc5t" href="tel:+15551234567">(555) 123-4567</a></div><p class="side r">Topped with clean screens and wiped tracks. Charlotte’s favorite window cleaner since 2021.</p></div>
  <div class="stk" style="left:7%;top:44%;--r2:-8deg;transform:rotate(-12deg)">Hand washed</div>
  <div class="stk r" style="right:8%;top:36%;transform:rotate(10deg)">Streak free</div>
- <p class="side l">Washed by hand inside and out. Every pane squeegeed until it disappears, then checked in daylight.</p>
- <p class="side r">Topped with clean screens and wiped tracks. Charlotte’s favorite window cleaner since 2021.</p>
 </section>
 
 <div class="mq"><div class="t"><span>109 five-star reviews</span><span>Owner on every job</span><span>Screens included</span><span>Up to 3 stories</span><span>109 five-star reviews</span><span>Owner on every job</span><span>Screens included</span><span>Up to 3 stories</span></div></div>
