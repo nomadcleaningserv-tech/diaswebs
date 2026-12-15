@@ -202,6 +202,15 @@ body.sc nav.top .r{background:var(--bl)!important}nav.top.hs-bg{background:var(-
 
 /* hero CTA + phone */
 nav.top .tel6{margin-left:auto;margin-right:14px;display:inline-flex;align-items:center;min-height:44px;font:400 12px/1 var(--f);letter-spacing:.06em;color:var(--ink);white-space:nowrap}body.sc nav.top .tel6{background:var(--bl);padding:0 8px;border-radius:4px}@media(max-width:600px){nav.top .tel6{margin-right:8px;font-size:12px;letter-spacing:.02em}}
+
+/* script lettering: decoration behind text */
+.drift{z-index:0!important;opacity:.28}
+.studio .caps,.proj h2,.dear h2,.proj .grid,.dear .dcard{position:relative;z-index:2}
+/* nav: larger text */
+nav.top{font-size:13px!important}
+nav.top .l a{padding:6px 10px!important}
+nav.top .tel6{font-size:13px!important}
+.top .r{font-size:13px!important}
 </style></head><body><script id="smooth3">(function(){
 /* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
@@ -271,7 +280,7 @@ var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,
 <div class="sbar" role="navigation" aria-label="Quick contact"><a href="tel:+15551234567">Call</a><a class="p" href="#contact">Get an Estimate</a></div>
 <script>
 var R=[["Sample review 1", "Google", "Your best Google review goes here, word for word, with the customer’s first name."], ["Sample review 2", "Google", "Real reviews from your own customers fill this spot. They sell better than any headline."], ["Sample review 3", "Google", "Paste a review that mentions how careful you were with the home."], ["Sample review 4", "Google", "A short review about showing up on time and leaving the place clean."], ["Sample review 5", "Google", "A review that names a specific job: number of windows, tall glass, screens."], ["Sample review 6", "Google", "Customers who booked you twice: their words go here."], ["Sample review 7", "Google", "A review mentioning a fair price and a friendly owner."], ["Sample review 8", "Google", "Your longest five-star review can sit here and still look clean."], ["Sample review 9", "Google", "Your best Google review goes here, word for word, with the customer’s first name."], ["Sample review 10", "Google", "Real reviews from your own customers fill this spot. They sell better than any headline."], ["Sample review 11", "Google", "Paste a review that mentions how careful you were with the home."], ["Sample review 12", "Google", "A short review about showing up on time and leaving the place clean."], ["Sample review 13", "Google", "A review that names a specific job: number of windows, tall glass, screens."], ["Sample review 14", "Google", "Customers who booked you twice: their words go here."], ["Sample review 15", "Google", "A review mentioning a fair price and a friendly owner."], ["Sample review 16", "Google", "Your longest five-star review can sit here and still look clean."]];document.getElementById('rvw').innerHTML=[0,2,13].map(function(i){return '<div class="rv"><p>“'+R[i][2]+'”</p><small>'+R[i][0]+' · Google</small></div>'}).join('');
-var wm=document.querySelector('.wm');function fit(){wm.style.fontSize='20px';var w=wm.scrollWidth,W=wm.parentNode.clientWidth;wm.style.fontSize=(20*W/w)+'px'}fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+var wm=document.querySelector('.wm');function fit(){wm.style.fontSize='20px';var w=wm.getBoundingClientRect().width,cs=getComputedStyle(wm.parentNode),W=wm.parentNode.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;wm.style.fontSize=(20*W/w*.99)+'px'}fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 var hp=document.getElementById('hp'),ds=['d1','d2','d3'].map(function(i){return document.getElementById(i)});
 function loop(){var y=__VY,H=innerHeight;document.body.classList.toggle('sc',y>40);hp.style.transform='translateY('+(-Math.min(y,H*1.2)*.12)+'px)';
  requestAnimationFrame(loop)}loop();
