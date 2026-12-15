@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en"><head><script id="perfh">(function(){if(innerWidth>700)return;var o=EventTarget.prototype.addEventListener;
+EventTarget.prototype.addEventListener=function(t,fn,opt){if((t==='scroll'||t==='resize')&&(this===window||this===document)&&typeof fn==='function'){var q=false,ev,me=this,w=function(e){ev=e;if(q)return;q=true;requestAnimationFrame(function(){q=false;fn.call(me,ev)})};fn.__w=w;if(t==='scroll')opt=typeof opt==='object'?Object.assign({},opt,{passive:true}):{passive:true,capture:!!opt};return o.call(this,t,w,opt)}return o.call(this,t,fn,opt)};
+var r=EventTarget.prototype.removeEventListener;EventTarget.prototype.removeEventListener=function(t,fn,opt){return r.call(this,t,fn&&fn.__w||fn,opt)};})();</script><script id="fix2">(function(){
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="sms:"],a[href^="mailto:"]');if(!a||document.designMode=='on')return;if(window.top!==window){e.preventDefault();var h=a.getAttribute('href');try{window.top.location.href=h}catch(x){location.href=h}}});
+function rng(r){if(r._rg)return;r._rg=1;r.style.touchAction='pan-y';var dn=false;function set(e){var b=r.getBoundingClientRect();if(!b.width)return;var v=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),mn=+r.min||0,mx=r.max===''?100:+r.max,st=+r.step||1,val=Math.round((mn+v*(mx-mn))/st)*st;if(String(val)!==r.value){r.value=val;r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}))}}
+r.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;dn=true;set(e)});r.addEventListener('pointermove',function(e){if(dn&&e.pointerType!=='mouse')set(e)});['pointerup','pointercancel','pointerleave'].forEach(function(t){r.addEventListener(t,function(){dn=false})})}
+function all(){[].forEach.call(document.querySelectorAll('input[type=range]'),rng)}
+document.addEventListener('DOMContentLoaded',all);addEventListener('load',all);
+})();</script><style id="mfix">html,body{overflow-x:clip!important;max-width:100%}</style><script id="thumbfix">(function(){try{var h=decodeURIComponent(location.hash);if(h.indexOf('"thumb":1')>0||h.indexOf('"thumb":true')>0){Element.prototype.scrollIntoView=function(){};var f=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(o){return f.call(this,{preventScroll:true})}}}catch(e){}})();</script><script src="../leads.js"></script><script id="leadimg">(function(){
+var c={};try{var h=decodeURIComponent(location.hash.slice(1));if(h)c=JSON.parse(h)}catch(e){}
+var L=(window.LEADS||{})[c.lead];if(!L)return;window.__LEAD=L;
+var P=L.photos||[];
+var K=['foyer','tall','stone','gable','sergey','ladder','bath','bonus','roof','brick','siding','yard','screen','store','park','spray'];
+var RX=/(?:\.\.\/)?img\/([a-z]+)(-d)?\.jpg/g;
+function map(s){if(!s||!P.length||s.indexOf('img/')<0)return s;return s.replace(RX,function(m,k,d){var i=K.indexOf(k);if(i<0)i=0;return P[i%P.length]+(innerWidth<760?'=w900':'=w1600')})}
+function isDirty(s){return /img\/[a-z]+-d\.jpg/.test(s||'')}
+var DF='blur(1.2px) sepia(.55) brightness(.72) contrast(.8) saturate(.7)';
+if(P.length){
+ var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+ Object.defineProperty(HTMLImageElement.prototype,'src',{get:function(){return d.get.call(this)},set:function(v){if(isDirty(v))this.style.filter=DF;d.set.call(this,map(v))},configurable:true});
+ var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(typeof v==='string'&&v.indexOf('img/')>=0){if(n==='src'&&isDirty(v)&&this.style)this.style.filter=DF;v=map(v)}return sa.call(this,n,v)};
+ var fix=function(el){if(el.nodeType!==1)return;
+  if(el.tagName==='IMG'){var s=el.getAttribute('src');if(s&&s.indexOf('img/')>=0){var ns=map(s);if(ns!==s){if(isDirty(s))el.style.filter=DF;sa.call(el,'src',ns)}}}
+  if(el.tagName==='STYLE'&&el.textContent.indexOf('img/')>=0){var nt=map(el.textContent);if(nt!==el.textContent)el.textContent=nt}
+  ['style','data-src','data-dirty','data-bg','srcset','poster','href'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('img/')>=0&&!(a==='href'&&el.tagName!=='LINK')){var nv=map(v);if(nv!==v)sa.call(el,a,nv)}})};
+ new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fix(m.target);else m.addedNodes.forEach(function(n){fix(n);if(n.querySelectorAll)[].forEach.call(n.querySelectorAll('img,style,[style],[data-src],[data-dirty],[data-bg]'),fix)})})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','data-src','data-dirty']});
+}
+function logo(){if(!L.logo)return;var w=(L.name||'').replace(/[^A-Za-z0-9 ]/g,' ').split(/\s+/).filter(Boolean),ini=(w.length>1?w[0][0]+w[1][0]:(w[0]||'').slice(0,2)).toUpperCase();
+ var all=document.body.querySelectorAll('*');for(var i=0;i<all.length;i++){var e=all[i];if(e.children.length||e.dataset.lg)continue;var t=(e.textContent||'').trim();if(t!==ini&&t!=='SK')continue;var r=e.getBoundingClientRect();if(!r.width||r.width>220||r.height>220)continue;
+  e.dataset.lg=1;e.textContent='';var im=document.createElement('img');im.src=L.logo+'=w400';im.alt=L.name;im.style.cssText='width:100%;height:100%;max-height:'+Math.max(r.height,40)+'px;object-fit:contain;background:#fff;border-radius:inherit;display:block;padding:2px;box-sizing:border-box';e.appendChild(im)}
+ if(!document.querySelector('[data-lg]')){var best=null;for(var j=0;j<all.length;j++){var x=all[j];var r2=x.getBoundingClientRect();if(r2.top>160||r2.bottom<0||!r2.width)continue;var tx=(x.textContent||'').trim();if(tx.length>60||!tx)continue;if(x.children.length>3)continue;if(tx.indexOf(L.name)>=0||tx.indexOf(ini)===0||/window|clean|wash/i.test(tx)&&r2.left<300){best=x;break}}
+  if(best){var im2=document.createElement('img');im2.src=L.logo+'=w300';im2.alt='';im2.dataset.lg=1;im2.style.cssText='height:1.9em;width:auto;max-height:52px;vertical-align:middle;margin-right:.45em;border-radius:6px;background:#fff;display:inline-block';best.insertBefore(im2,best.firstChild)}}
+ var f=document.querySelector('link[rel*=icon]')||document.createElement('link');f.rel='icon';f.href=L.logo+'=w64';document.head.appendChild(f)}
+addEventListener('load',function(){setTimeout(logo,600)});
+})();
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Company | Charlotte Window Cleaners Who Do It Right</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-sc@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-narrow@5/700.css">
+<style>
+:root{--gold:#f0ae1f;--mg:#ae9259;--slate:#3f444b;--g:#7a7a7a;--s:"Instrument Serif",Georgia,serif;--sc:"Cormorant SC",Georgia,serif;--f:Archivo,Arial,sans-serif;--n:"Archivo Narrow",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:#000;color:#000;font:400 16px/1.55 var(--f);overflow-x:hidden;padding-bottom:58px}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;height:96px;background:linear-gradient(#333 0%,#000 40%);border-bottom:1px solid rgba(240,174,31,.55);display:flex;align-items:center;padding:0 24px;gap:30px}
+.mono{display:flex;align-items:center;gap:10px;color:#fff}
+.hex{width:52px;height:58px;display:grid;place-items:center;background:linear-gradient(160deg,#e6ddcb,#ae9259);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font:400 26px/1 var(--s);color:#111}
+.mono .wm{font:600 17px/1 var(--sc);letter-spacing:.04em;text-align:center}.mono .wm small{display:block;font:400 8px/1 var(--f);letter-spacing:.3em;margin-top:5px;opacity:.75}
+.mono .wm i{display:block;height:1px;background:#fff;margin:4px 0;opacity:.7}
+.navw{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px}
+.util{display:flex;gap:18px;font:400 11px var(--f);color:rgba(255,255,255,.85)}.util span::before{content:"◆";color:var(--gold);font-size:7px;margin-right:5px;vertical-align:2px}
+nav.main{display:flex;gap:34px;font:700 14px var(--n);color:#fff}
+nav.main a:hover{color:var(--gold)}nav.main a.dd::after{content:"▾";margin-left:5px;font-size:10px}nav.main a.on{color:var(--gold)}
+.ph{text-align:right;color:#fff}.ph a{font:400 32px/1 var(--s)}.ph small{display:block;font:700 11px var(--n);color:var(--gold);margin-top:4px}
+/* hero */
+.hero{position:relative;height:880px;padding-top:96px;overflow:hidden;background:#000}
+.hero .lib{position:absolute;inset:0;background:url(../img/foyer.jpg) center/cover;filter:brightness(.28) blur(3px) saturate(.6);transform:scale(1.05)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(at 70% 40%,rgba(63,68,75,.25),rgba(0,0,0,.85) 80%)}
+.att{position:absolute;left:0;bottom:120px;width:44%;height:690px;z-index:2;-webkit-mask:linear-gradient(90deg,transparent 0,#000 12%,#000 78%,transparent),linear-gradient(transparent 0,#000 8%,#000 80%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.att img{width:100%;height:100%;object-fit:cover;object-position:55% 20%;filter:contrast(1.1) brightness(.85)}
+.hr{position:absolute;left:43%;right:0;top:140px;z-index:3;text-align:center;color:#fff}
+.hr h1{font:600 clamp(34px,3.6vw,54px)/1 var(--sc);letter-spacing:.02em;text-shadow:0 2px 20px #000}
+.cards{display:flex;gap:18px;justify-content:flex-start;margin-top:30px;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cw{overflow:hidden;width:744px;max-width:100%;margin:0 auto;padding:14px 9px}
+.sc{flex:0 0 230px;height:150px;border:1px solid rgba(255,255,255,.533);background:rgba(0,0,0,.55);backdrop-filter:blur(6px);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.sc .tag{position:absolute;top:-1px;right:-1px;background:var(--mg);color:#000;font:700 11px var(--n);padding:4px 10px}
+.sc b{font:700 34px/1 var(--n);letter-spacing:.01em}.sc span{font:400 14px var(--f)}.sc a{font:700 12px var(--n);color:var(--gold);letter-spacing:.06em;margin-top:6px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:14px}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}.dots i.on{background:var(--gold)}
+.media{display:flex;gap:46px;justify-content:center;align-items:center;margin-top:46px;font:900 22px/1 var(--f);letter-spacing:-.02em;opacity:.95}
+.media span:nth-child(2n){font:400 24px/1 var(--s);letter-spacing:0}.media span:nth-child(3n){font:700 16px var(--n);letter-spacing:.2em}
+/* review strip */
+.rstrip{position:absolute;left:0;right:0;bottom:0;z-index:4;background:#000;border-top:2px solid var(--mg);height:120px;overflow:hidden}
+.rrow{display:flex;gap:0;width:max-content;animation:rs 60s linear infinite}
+.rrow+.rrow{animation-direction:reverse;animation-duration:70s}
+@keyframes rs{to{transform:translateX(-50%)}}
+.rc{width:330px;padding:8px 80px;color:#fff;font:400 13px var(--f)}
+.rc b{display:block;font:700 14px var(--n);margin-bottom:2px}.rc .st{color:var(--gold);letter-spacing:2px}.rc .st em{font-style:normal;color:#fff;letter-spacing:0;margin-left:4px;font-size:12px}
+.rc h3{font:700 12px var(--n);margin-top:2px}.rc h3::after{content:" ✓";color:var(--gold)}
+/* emblems */
+.emb{background:linear-gradient(#14191f,#000);padding:26px 0;overflow:hidden;border-bottom:1px solid #222}
+.emb .tr{display:flex;gap:70px;width:max-content;animation:rs 40s linear infinite}
+.badge{width:96px;height:96px;border-radius:50%;border:2px solid var(--mg);display:grid;place-items:center;text-align:center;color:#e6ddcb;font:700 10px/1.15 var(--n);letter-spacing:.08em;text-transform:uppercase;background:radial-gradient(#2a2d31,#0c0d0e);box-shadow:inset 0 0 0 5px #0c0d0e,inset 0 0 0 6px rgba(174,146,89,.6);flex:0 0 auto}
+.badge b{display:block;font:400 22px/1 var(--s);color:var(--gold);text-transform:none;letter-spacing:0;margin:2px 0}
+/* white */
+.white{background:#fff;padding:90px 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 30px}
+.kick{text-align:center;font:300 18px var(--f);color:var(--g);text-transform:uppercase}
+.h1{text-align:center;font:400 82px/1.02 var(--s);letter-spacing:-.015em;margin:10px 0 6px;transform:scaleX(.88)}
+.sub{text-align:center;font:300 30px/1.2 var(--f);color:var(--g)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:60px;align-items:start}
+.duo>img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.box{border:2px solid #000;padding:40px 34px 30px;position:relative;font-size:16px}
+.box h4{position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:#fff;padding:0 16px;font:italic 400 38px/1 var(--s);white-space:nowrap}
+.box p+p{margin-top:16px}.box b{font-weight:700}
+.h2{text-align:center;font:400 58px/1.05 var(--s);transform:scaleX(.9)}
+.gsub{text-align:center;font:italic 400 30px/1.2 var(--s);color:var(--mg);margin-top:4px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:50px;font-size:15.5px}
+.cols h5{font:700 26px var(--s);font-weight:400;margin-bottom:12px}
+.cols p+p,.cols ul+p{margin-top:14px}.cols a{color:var(--gold);font-weight:700}
+.cols ul{margin:12px 0 0 22px}.cols li{margin:6px 0}
+.lbl{color:var(--g);font-size:14px;margin-bottom:4px}
+/* estimate */
+.est{background:#fff;padding:30px 0 100px}
+.estw{position:relative;max-width:1000px;margin:0 auto;border:1px solid #ccc;padding:40px 60px 40px 300px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.08)}
+.estw .who{position:absolute;left:-120px;bottom:0;width:420px;height:560px;-webkit-mask:linear-gradient(transparent,#000 15%,#000 85%,transparent),linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.estw .who img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.estw h3{font:400 38px/1.1 var(--s);text-align:center}
+.offs{display:flex;justify-content:space-around;text-align:center;margin:18px 0 10px;font:700 13px var(--s)}.offs span{display:block;font:700 14px var(--n)}
+.estw h4{text-align:center;font:400 24px var(--s);margin:10px 0 24px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{border:1px solid #ccc;padding:12px 14px;font:400 14px var(--f);color:#555;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fld.full{grid-column:1/-1;display:block}
+.fld input[type=range]{width:100%;accent-color:var(--gold)}
+.fld b{font:400 28px var(--s);color:#000}
+.ch{display:flex;gap:8px;flex-wrap:wrap}.ch input{display:none}.ch span{border:1px solid #ccc;padding:6px 12px;cursor:pointer;font-size:13px}.ch input:checked+span{background:#000;color:#fff;border-color:#000}
+.sendb{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;background:var(--slate);color:#fff;padding:14px 20px;font:700 18px var(--n);letter-spacing:.08em}
+.sendb b{font:400 34px var(--s);letter-spacing:0}
+.fine{font-size:11px;color:#555;margin-top:12px}
+/* dark owner */
+.owner{background:radial-gradient(at 50% 100%,#3f444b,#000);color:#fff;padding:90px 0 40px;text-align:center;position:relative;overflow:hidden}
+.owner .pair{display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1100px;margin:0 auto;align-items:end}
+.owner .p{position:relative;height:520px}
+.owner .p img{width:100%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(transparent,#000 12%,#000 70%,transparent);mask:linear-gradient(transparent,#000 12%,#000 70%,transparent);filter:grayscale(.2) contrast(1.05)}
+.owner .p .t{position:absolute;bottom:40px;left:0;right:0;font-size:15px;max-width:320px;margin:0 auto}
+.owner .p .t b{display:block;font:400 34px var(--s);font-weight:400}
+.gbtn{display:inline-block;margin-top:14px;background:#5a5f66;color:#fff;font:700 14px var(--n);letter-spacing:.06em;padding:10px 22px;text-transform:uppercase}
+.owner h3{font:400 30px var(--s);margin-top:30px;border-top:1px solid rgba(240,174,31,.4);padding-top:22px}
+/* insights / coverflow */
+.navy{background:radial-gradient(at 50% 100%,#021833,#000);color:#fff;padding:80px 0}
+.navy h2{text-align:center;font:400 46px var(--s)}.navy h2 .ic{color:var(--gold);margin-right:12px;font-size:34px}
+.navy .lk{text-align:center;font-size:13px;margin:6px 0 40px}.navy .lk::before{content:"▶ ";color:var(--gold)}
+.cf{position:relative;height:420px;perspective:1200px}
+.cfi{position:absolute;left:50%;top:0;width:560px;height:340px;margin-left:-280px;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s,filter .8s;border:1px solid rgba(255,255,255,.3);box-shadow:0 40px 60px rgba(0,0,0,.6);-webkit-box-reflect:below 6px linear-gradient(transparent 70%,rgba(255,255,255,.18))}
+.cfi img{width:100%;height:100%;object-fit:cover}
+.cfi .pl{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:44px;text-shadow:0 2px 20px #000;pointer-events:none}
+.cmp{position:absolute;inset:0;overflow:hidden}.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .hdl{position:absolute;top:0;bottom:0;width:2px;background:var(--gold)}.cmp .hdl::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#000;color:var(--gold);font:700 11px var(--n);padding:8px 10px;border:1px solid var(--gold);white-space:nowrap}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.bat{display:flex;gap:10px;justify-content:center;margin-top:20px}.bat button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;font:700 13px var(--n);letter-spacing:.06em;padding:8px 16px;cursor:pointer;text-transform:uppercase}.bat button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+/* services grid */
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 30px;margin-top:50px}
+.sg h4{font:700 20px/1.15 var(--n);color:var(--gold);margin-bottom:8px}.sg p{font-size:14px;color:rgba(255,255,255,.85)}
+/* testimonials */
+.test{background:#000;color:#fff;padding:80px 0;border-top:1px solid #1f2124}
+.tg{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center}
+.tg .l{text-align:center}.tg .l h2{font:700 40px var(--f);margin:18px 0 12px}.tg .l p{font-size:17px;color:rgba(255,255,255,.85)}.tg .l .st{color:var(--gold);font-size:28px;letter-spacing:6px;margin-top:14px}
+.tq{font:400 30px/1.3 var(--s);min-height:190px;transition:opacity .4s}.tq b{font-weight:700}
+.tn{margin-top:18px;font:700 15px var(--f)}.tn small{display:block;font:400 12px var(--f);color:var(--gold)}
+.td{display:flex;gap:8px;margin-top:24px;justify-content:center}.td i{width:8px;height:8px;border-radius:50%;background:#444;cursor:pointer}.td i.on{background:#fff}
+/* faq */
+.faq h2{text-align:center;font:400 46px var(--s)}.faq .gsub{color:rgba(255,255,255,.85)}
+.acc{background:#fff;color:#000;max-width:1100px;margin:40px auto 0;border:1px solid #ddd}
+.acc details{border-top:1px solid #ddd}.acc details:first-child{border:0}
+.acc summary{list-style:none;cursor:pointer;padding:14px 20px;font:700 17px var(--f);display:flex;gap:12px;align-items:center}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::before{content:"+";color:var(--mg);font-size:26px;line-height:1;width:16px}
+.acc details[open] summary{background:#eee}.acc details[open] summary::before{content:"–"}
+.acc p{padding:16px 20px 20px 48px;color:#444;font-size:15px}
+/* areas maps */
+.areas{text-align:center}
+.areas h2{font:400 52px var(--s)}.areas .gsub{font-size:28px}
+.maps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px;text-align:left}
+.map{background:#fff;color:#000}
+.map iframe{width:100%;height:260px;border:0;display:block;filter:grayscale(1) contrast(.9)}
+.map div{padding:16px 18px;font-size:14px}.map b{display:block;font:400 26px var(--s)}.map a{display:block;margin-top:8px;font-weight:700}.map a::before{content:"➤ ";color:var(--gold)}
+footer{background:radial-gradient(at 50% 0,#14191f,#000);color:#fff;padding:70px 0 30px;font-size:13px}
+.fgr{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+.fgr h5{font:700 20px var(--s);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.fgr ul{list-style:none;columns:2;gap:20px}.fgr li{margin:4px 0}
+.fbot{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:30px;margin-top:50px;padding-top:40px;border-top:1px solid #222}
+.fbot h6{font:700 20px var(--s);text-transform:uppercase;margin-bottom:10px}.fbot p::before{content:"◉ ";color:var(--gold)}
+.legal{margin-top:40px;padding-top:16px;border-top:1px solid #222;color:#888;font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;height:58px;background:#000;border-top:1px solid #333;display:flex;align-items:center;gap:14px;padding:0 0 0 30px;color:#fff}
+.bar .t{font:700 17px var(--s)}.bar .t em{color:var(--gold);margin-left:8px}
+.bar .i{background:#fff;color:#888;padding:8px 12px;font-size:13px;width:180px}
+.bar .go{background:var(--gold);color:#000;font:700 13px var(--n);letter-spacing:.04em;padding:10px 16px;border-radius:3px}
+.bar .bl{margin-left:auto;display:flex;height:100%}.bar .bl a{width:110px;display:grid;place-items:center;align-content:center;gap:2px;background:#1e5bd8;font:700 11px var(--n);border-left:1px solid #164bb4}
+.side{position:fixed;left:0;top:44%;z-index:40;background:#5a5f66;color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);padding:14px 8px;font:700 12px var(--n);border-radius:0 6px 6px 0}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.vis{opacity:1;transform:none}
+@media(max-width:900px){header .mono .wm{font-size:13px}.side{display:none}.box h4{font-size:26px;white-space:normal;width:90%;text-align:center}.h2{font-size:40px}.sub{font-size:20px}header{height:70px;gap:10px;padding:0 12px;justify-content:space-between}.navw,.ph small{display:none}.ph a{font-size:22px}.hero{height:auto;padding-bottom:140px}.att{position:relative;width:100%;height:380px;bottom:auto}.hr{position:relative;left:0;top:0;padding:0 14px}.cards .sc{flex-basis:200px}.media{flex-wrap:wrap;gap:20px;font-size:16px}.duo,.cols,.tg,.owner .pair,.maps,.fgr,.fbot,.fg{grid-template-columns:1fr}.sg{grid-template-columns:1fr 1fr}.h1{font-size:46px}.estw{padding:30px 20px}.estw .who{display:none}.cfi{width:84vw;margin-left:-42vw;height:56vw}.bar .t,.bar .i,.bar .go{display:none}.bar{padding:0}.bar .bl{width:100%}.bar .bl a{flex:1}}
+</style><style id="mob">@media(max-width:700px){
+html{-webkit-text-size-adjust:100%}
+img,video{max-width:100%}
+input,select,textarea{font-size:16px!important}
+a[href^="tel:"],a[href^="sms:"]{white-space:nowrap}
+*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tapx:not([style*="absolute"]){}
+.tapx::after{content:"";position:absolute;inset:-12px -8px}
+.tapb::before{content:"";position:absolute;inset:-12px -8px}
+}@media(max-width:700px){header .mono .wm{font-size:12px!important;max-width:150px}header .mono .wm small{font-size:9px!important}.ph a{font-size:18px!important;white-space:nowrap}header{gap:8px!important}.offs{display:flex!important;flex-wrap:wrap;gap:10px 22px!important;justify-content:center}.offs span{white-space:nowrap}}
+/* rhythm v1 */
+:root{--sy:120px;--syf:64px}
+@media(max-width:700px){:root{--sy:64px;--syf:48px}}
+[data-syt]{padding-top:var(--sy)!important}[data-syb]{padding-bottom:var(--sy)!important}[data-syt0]{padding-top:0!important}[data-syf]{padding-top:var(--syf)!important}
+
+/* ===== edits v4 (02) ===== */
+/* hamburger + drawer */
+.hb{display:none;width:44px;height:44px;border:1px solid rgba(240,174,31,.6);background:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;flex:none}
+.hb i{display:block;width:20px;height:2px;background:#fff;transition:transform .3s,opacity .3s}
+.hb.on i:nth-child(1){transform:translateY(7px) rotate(45deg)}.hb.on i:nth-child(2){opacity:0}.hb.on i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.drw{position:fixed;inset:70px 0 0;z-index:49;background:#000;display:flex;flex-direction:column;padding:24px 24px 40px;gap:0;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;overflow:auto}
+.drw.on{opacity:1;transform:none;pointer-events:auto}
+.drw>a{color:#fff;font:400 30px/1 var(--s);padding:16px 0;border-bottom:1px solid #222}
+.drw-c{display:grid;gap:12px;margin-top:24px}.drw-c a{display:block;text-align:center;padding:16px;border:1px solid #444;color:#fff;font:700 14px var(--n);letter-spacing:.08em;text-transform:uppercase}.drw-c a.gold{background:var(--gold);border-color:var(--gold);color:#000}
+@media(max-width:900px){.hb{display:flex}header{gap:8px}}
+/* hero cards: swipe left/right */
+.cwrap{position:relative;max-width:820px;margin:30px auto 0;display:flex;align-items:center;gap:8px}
+.cw{overflow-x:auto!important;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;cursor:grab;padding:14px 4px!important;width:auto!important}
+.cw::-webkit-scrollbar{display:none}.cw.drag{cursor:grabbing;scroll-snap-type:none}
+.cards{margin-top:0!important;transform:none!important;transition:none!important}
+.cards .sc{scroll-snap-align:start;user-select:none}
+.car{flex:none;width:40px;height:40px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.5);color:#fff;font:400 26px/1 var(--f);cursor:pointer}
+.car:hover{border-color:var(--gold);color:var(--gold)}
+.dots i{cursor:pointer}
+@media(max-width:700px){.car{display:none}.cards .sc{flex-basis:72vw!important}}
+/* review strip fully visible (the fixed estimate strip is gone) */
+.hero{padding-bottom:150px}.rstrip{height:auto;min-height:120px;padding:12px 0}
+/* text blocks with pictures */
+.pics3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.pics3 figure{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden}
+.pics3 img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pics3 figure:hover img{transform:scale(1.05)}
+.pics3 figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 20px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font:400 14px var(--f)}
+.pics3 figcaption b{display:block;font:400 26px/1.1 var(--s);margin-bottom:4px}
+.care{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;margin-top:48px;align-items:center}
+.care-img{position:relative;aspect-ratio:4/5;overflow:hidden}.care-img img{width:100%;height:100%;object-fit:cover}
+.badge2{position:absolute;right:16px;bottom:16px;width:104px;height:104px;border-radius:50%;background:#000;border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;align-content:center;font:400 30px/1 var(--s)}
+.badge2 b{font:700 11px var(--n);letter-spacing:.2em;text-transform:uppercase;color:#fff;margin-bottom:4px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tile{display:flex;align-items:center;gap:12px;border:1px solid #e3e3e3;padding:16px;font-size:15px;background:#fafafa}
+.tile .ti{flex:none;width:40px;height:40px;display:grid;place-items:center;background:#000;color:var(--gold);font-size:18px}
+.care-note{margin-top:24px;color:#555;font-size:15px}
+@media(max-width:900px){.pics3{grid-template-columns:1fr;gap:16px}.pics3 figure{aspect-ratio:4/3}.care{grid-template-columns:1fr;gap:24px}.tiles{grid-template-columns:1fr}}
+/* testimonials: arrows + swipe */
+.tw{position:relative;padding:0 56px;touch-action:pan-y;user-select:none}
+.tar{position:absolute;top:40%;width:44px;height:44px;border:1px solid #555;background:none;color:#fff;font:400 26px/1 var(--f);cursor:pointer;transform:translateY(-50%)}
+.tar:hover{border-color:var(--gold);color:var(--gold)}.tar.l{left:0}.tar.r{right:0}
+@media(max-width:700px){.tw{padding:0 0 0 0}.tar{top:auto;bottom:-4px;transform:none}.tar.l{left:0}.tar.r{right:0}.td{margin-top:24px}}
+/* before / after: tabs sit right under the picture, cleaner handle */
+.cf{height:auto!important;padding-bottom:0}
+.cf::after{content:"";display:block;height:348px}
+@media(max-width:900px){.cf::after{height:calc(56vw + 8px)}}
+.bat{margin-top:16px!important}
+.cmp .hdl{width:2px;background:#fff!important;transform:translateX(-1px)}
+.cmp .hdl::after{content:""!important;width:44px;height:44px;border-radius:50%;padding:0!important;background:rgba(0,0,0,.55)!important;border:2px solid #fff!important}
+.cmp .lab{position:absolute;top:12px;z-index:3;background:rgba(0,0,0,.7);color:#fff;font:700 11px var(--n);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px}
+.cmp .lab.b{left:12px}.cmp .lab.a{right:12px}
+/* single footer: the fixed estimate strip only stays as a slim call bar on phones */
+@media(min-width:901px){.bar{display:none!important}}
+</style></head><body><script id="smooth3">(function(){
+/* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
+var G=new Map(),MV=0;window.__VY=scrollY;
+function stickyUp(el){for(var e=el;e&&e!==document.body;e=e.parentElement){var p=getComputedStyle(e).position;if(p==='sticky'||p==='fixed')return true}return false}
+function measure(){G.clear();MV++}
+window.__vr=function(el){if(!el||!el.getBoundingClientRect)return {top:0,bottom:0,left:0,right:0,width:0,height:0,x:0,y:0};
+ var g=G.get(el);if(!g){var r=el.getBoundingClientRect(),st=stickyUp(el);g={st:st,t:r.top+scrollY,l:r.left,w:r.width,h:r.height};if(!st)G.set(el,g);else return r}
+ var t=g.t-window.__VY;return {top:t,bottom:t+g.h,left:g.l,right:g.l+g.w,width:g.w,height:g.h,x:g.l,y:t}};
+addEventListener('resize',measure);addEventListener('load',function(){measure();setTimeout(measure,600)});
+document.addEventListener('DOMContentLoaded',function(){if(window.ResizeObserver)new ResizeObserver(measure).observe(document.body)});
+document.addEventListener('toggle',measure,true);document.addEventListener('click',function(){setTimeout(measure,350)},true);
+setInterval(measure,2500);
+/* scroll listeners on window also run while the eased value is still catching up */
+var L=[],oa=EventTarget.prototype.addEventListener;
+window.__onVY=function(fn){if(L.indexOf(fn)<0)L.push(fn)};
+EventTarget.prototype.addEventListener=function(t,fn,o){if(t==='scroll'&&(this===window||this===document)&&typeof fn==='function')window.__onVY(fn);return oa.call(this,t,fn,o)};
+var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,v=window.__VY;
+ if(reduce)v=tg;else{var k=touch?.24:.16,a=1-Math.pow(1-k,dt/16.7);v+=(tg-v)*a;if(Math.abs(tg-v)<.35)v=tg}
+ var ch=v!==window.__VY;window.__VY=v;if(ch)for(var i=0;i<L.length;i++){try{L[i]()}catch(e){}}
+ requestAnimationFrame(tick)})(0);
+})();
+</script>
+<header><a class="mono" href="#"><span class="hex">SK</span><span class="wm">Your Company<small>CHARLOTTE · NC</small></span></a>
+ <div class="navw"><div class="util"><span>Spring Cleanings</span><span>Hard Water Spots</span><span>Text Alex</span><span>Search</span></div>
+ <nav class="main"><a class="dd on" href="#services">Window Cleaning</a><a class="dd" href="#owner">The Owner</a><a class="dd" href="#insights">Before &amp; After</a><a class="dd" href="#areas">Areas</a><a href="#estimate">Estimate</a><a href="#testimonials">Testimonials</a></nav></div>
+ <div class="ph"><a href="tel:+15551234567">(555) 123-4567</a><small>Free Estimate | The Owner Does Every Job</small></div><button class="hb" id="hb" aria-label="Open menu" aria-expanded="false" aria-controls="drw"><i></i><i></i><i></i></button></header>
+<nav class="drw" id="drw" aria-label="Menu"><a href="#services">Window Cleaning</a><a href="#owner">The Owner</a><a href="#testimonials">Testimonials</a><a href="#insights">Before &amp; After</a><a href="#estimate">Estimate</a><a href="#areas">Areas</a><a href="#faq">FAQ</a><div class="drw-c"><a class="gold" href="tel:+15551234567">Call (555) 123-4567</a><a href="sms:+15551234567">Text Alex</a></div></nav>
+<a class="side" href="#estimate">Quick Estimate</a>
+
+<section class="hero"><div class="lib"></div>
+ <div class="att"><img src="../img/sergey.jpg" alt="Alex, owner"></div>
+ <div class="hr"><h1>Over 100 Five-Star Google Reviews</h1>
+  <div class="cwrap"><button class="car l" id="cl" aria-label="Previous">‹</button><div class="cw" id="cw"><div class="cards" id="cards">
+   <div class="sc"><span class="tag">Recent Job</span><b>23 Windows</b><span>Inside, Outside + Screens</span><a href="#insights">SEE PHOTOS</a></div>
+   <div class="sc"><span class="tag">Recent Job</span><b>2-Story Foyer</b><span>Ladder + Pole Work</span><a href="#insights">SEE PHOTOS</a></div>
+   <div class="sc"><span class="tag">Recent Job</span><b>New Build</b><span>Construction Dust</span><a href="#insights">SEE PHOTOS</a></div>
+   <div class="sc"><span class="tag">Recent Job</span><b>Gutters</b><span>Cleared By Hand</span><a href="#insights">SEE PHOTOS</a></div>
+   <div class="sc"><span class="tag">Recent Job</span><b>Storefront</b><span>Recurring Visits</span><a href="#insights">SEE PHOTOS</a></div>
+  </div></div><button class="car r" id="cr2" aria-label="Next">›</button></div><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="media"><span>CHARLOTTE</span><span>Matthews</span><span>HUNTERSVILLE</span><span>Mint Hill</span><span>FORT MILL</span></div></div>
+ <div class="rstrip"><div class="rrow" id="r1"></div><div class="rrow" id="r2"></div></div></section>
+
+<div class="emb"><div class="tr" id="emb"></div></div>
+
+<section class="white" data-syt data-syb><div class="wrap">
+ <p class="kick rv">Welcome to Charlotte’s hands-on window cleaner</p>
+ <h1 class="h1 rv">Your Company</h1>
+ <p class="sub rv">Serving Charlotte, Matthews, and Huntersville, North Carolina</p>
+ <div class="duo"><img class="rv" src="../img/ladder.jpg" alt="Alex cleaning tall windows from a ladder">
+  <div class="box rv"><h4>Never Settle For Streaks</h4><p>When your windows are cloudy, the whole room feels dim. Pollen piles up. Hard water spots set in. That’s where we come in.</p><p>At Your Company, Alex cleans for Charlotte families who want the job done once and done right: inside and out, every frame, sill and track wiped by hand.</p><p>We also wash screens, clear gutters and keep storefront glass clean on a schedule, so the whole house gets the same careful treatment.</p><p>We work in <b>Charlotte, Matthews, Mint Hill, Huntersville</b> and nearby towns, and we’re proud to be part of the neighborhoods we clean every day.</p></div></div>
+</div></section>
+
+<section class="white" style="padding-top:20px" id="services" data-syt0 data-syb data-syt0 data-syb><div class="wrap">
+ <h2 class="h2 rv">Five Stars On Every Google Review</h2><p class="gsub rv">You Won’t Find A More Careful Window Cleaner In Charlotte</p>
+ <div class="pics3"><figure class="rv"><img loading="lazy" src="../img/bath.jpg" alt="Alex cleaning a window with a water-fed pole"><figcaption><b>Real Owner</b>Alex on every job</figcaption></figure><figure class="rv"><img loading="lazy" src="../img/tall.jpg" alt="Tall clean windows"><figcaption><b>Spotless Glass</b>Checked in daylight</figcaption></figure><figure class="rv"><img loading="lazy" src="../img/stone.jpg" alt="Finished home"><figcaption><b>Careful With Your Home</b>Bushes, floors, furniture</figcaption></figure></div>
+ <div class="cols"><div class="rv"><h5>Real Owner. Real Results.</h5><p>We don’t run a crew that rushes in and out. When you book SK, you get Alex, not a stranger sent from a call center. He shows up when scheduled and tells you when he’s on the way.</p><p>Customers mention the same things again and again: the attention to detail, the care with bushes outside and furniture inside, and windows that are spotless when he leaves. Some even learned about seal issues they could fix under warranty because he pointed them out.</p><p>Whether you have a ranch with twelve windows or a two-story foyer that needs a ladder and a pole, the job gets the same steady hands. <a href="#estimate">Get an estimate</a> in under a minute.</p></div>
+ <div class="rv"><p>Our process is simple. We walk around the house first, look at the glass and talk through what you want done. Then we work room by room, outside first, then inside, then screens and tracks.</p><p>We bring drop cloths for inside work and leave every room the way we found it, only brighter. Gutters, if you add them, are cleared by hand and the mess leaves with us.</p><p>At Your Company we check every pane in daylight before we call it done. If something isn’t right, we fix it before we go, not after you call.</p></div></div>
+</div></section>
+
+<section class="white" style="padding-top:20px"><div class="wrap">
+ <h2 class="h2 rv">Window Cleaning Done The Careful Way</h2><p class="gsub rv">Thank You For Making Us Your Window Cleaner Since 2021</p>
+ <div class="care"><div class="care-img rv"><img loading="lazy" src="../img/ladder.jpg" alt="Alex on a ladder at a two-story window"><div class="badge2"><b>Since</b>2021</div></div>
+ <div><p class="lbl">Why Charlotte Homeowners Choose SK</p><div class="tiles"><div class="tile rv"><span class="ti">◫</span><span>Inside and outside panes, frames and sills</span></div><div class="tile rv"><span class="ti">▦</span><span>Screens washed and rehung, tracks wiped out</span></div><div class="tile rv"><span class="ti">⌂</span><span>One, two and three-story homes</span></div><div class="tile rv"><span class="ti">☂</span><span>Gutter clearing by hand</span></div><div class="tile rv"><span class="ti">▭</span><span>Storefronts on a recurring schedule</span></div><div class="tile rv"><span class="ti">✦</span><span>Alex does every job himself</span></div><div class="tile rv"><span class="ti">✆</span><span>He texts his arrival time before he comes</span></div><div class="tile rv"><span class="ti">❀</span><span>Careful with landscaping and furniture</span></div><div class="tile rv"><span class="ti">✓</span><span>Clean-up is part of the job, every time</span></div></div><p class="care-note">Most of our new customers come from referrals: neighbors, friends and repeat clients who tell others about the work.</p></div></div>
+ </div></section>
+
+<section class="owner" id="owner" data-syt data-syb><div class="pair">
+ <div class="p rv"><img src="../img/sergey.jpg" alt="Alex"><div class="t"><b>Alex</b>Owner and the one who shows up. He has cleaned Charlotte homes by hand since 2021.<br><a class="gbtn" href="tel:+15551234567">Learn more</a></div></div>
+ <div class="p rv"><img src="../img/roof.jpg" alt="Gutter cleaning"><div class="t"><b>Every Job, Same Hands</b>Windows, screens, tracks and gutters, done by the owner from start to finish.<br><a class="gbtn" href="#services">Learn more</a></div></div></div>
+ <h3 class="wrap">Learn Why Charlotte Homeowners Keep Calling SK</h3></section>
+
+<section class="test" id="testimonials" data-syt0 data-syb><div class="wrap tg">
+ <div class="l rv"><a class="mono" style="justify-content:center"><span class="hex">SK</span><span class="wm">Your Company</span></a><h2>Client Testimonials</h2><p>We value every review we receive. They reflect the trust our customers place in us and push us to keep doing careful work.</p><div class="st">★★★★★</div></div>
+ <div class="tw" id="tw"><button class="tar l" id="tpv" aria-label="Previous review">‹</button><div class="tv"><p class="tq" id="tq"></p><p class="tn" id="tn"></p></div><button class="tar r" id="tnx" aria-label="Next review">›</button><div class="td" id="td"></div></div></div></section>
+
+<section class="navy" id="insights" data-syt0 data-syb data-syt0 data-syb><div class="wrap"><h2><span class="ic">▣</span>Before &amp; After</h2><p class="lk">Drag the center photo to compare</p></div>
+ <div class="cf" id="cf">
+  <div class="cfi" data-i="0"><img src="../img/foyer.jpg" alt=""></div>
+  <div class="cfi" data-i="1"><img src="../img/stone.jpg" alt=""></div>
+  <div class="cfi" data-i="2" id="cfc"><div class="cmp"><img id="clean" src="../img/x/park-clean.jpg" alt="After"><img id="dirty" src="../img/x/park-dirty.jpg" alt="Before"><span class="lab b">Before</span><span class="lab a">After</span><div class="hdl" id="hdl"></div><input type="range" id="cmpR" min="0" max="100" value="50" aria-label="Before and after"></div></div>
+  <div class="cfi" data-i="3"><img src="../img/gable.jpg" alt=""></div>
+  <div class="cfi" data-i="4"><img src="../img/siding.jpg" alt=""></div></div>
+ <div class="bat"><button aria-pressed="true" data-src="../img/x/park-clean.jpg" data-dirty="../img/x/park-dirty.jpg">Park view</button><button aria-pressed="false" data-src="../img/x/bonus-clean.jpg" data-dirty="../img/x/bonus-dirty.jpg">Bonus room</button><button aria-pressed="false" data-src="../img/x/yard-clean.jpg" data-dirty="../img/x/yard-dirty.jpg">Yard view</button></div>
+ <div class="wrap"><div class="sg">
+  <div class="rv"><h4>Residential Windows</h4><p>Inside and outside cleaning for one to three-story homes, frames and sills included.</p></div>
+  <div class="rv"><h4>Screens &amp; Tracks</h4><p>Every screen washed and rehung where it came from, tracks wiped out by hand.</p></div>
+  <div class="rv"><h4>Tall Foyers</h4><p>Ladder and pole work for two-story foyers, clerestories and high glass.</p></div>
+  <div class="rv"><h4>Construction Dust</h4><p>New builds and remodels: dust, paint specks and debris cleared from the glass.</p></div>
+  <div class="rv"><h4>Gutter Clearing</h4><p>Gutters cleared by hand, bagged and hauled away with the rest of the mess.</p></div>
+  <div class="rv"><h4>Storefronts</h4><p>Recurring glass cleaning for shops, scheduled around your opening hours.</p></div>
+  <div class="rv"><h4>Seasonal Cleanings</h4><p>After pollen season and before the holidays, when windows need it most.</p></div>
+  <div class="rv"><h4>Hard Water Spots</h4><p>Spotting around sprinklers and doors treated with care, pane by pane.</p></div></div></div></section>
+
+<section class="est" id="estimate" data-syt data-syb><div class="wrap"><div class="estw rv"><div class="who"><img src="../img/brick.jpg" alt=""></div>
+ <h3>Get Help Today. Estimates Are Always Free!</h3>
+ <div class="offs"><div>Call<span>(555) 123-4567</span></div><div>Text<span>(555) 123-4567</span></div><div>Email<span>hello@yourcompany.com</span></div></div>
+ <h4>For a faster quote, build your estimate below.</h4>
+ <form class="fg" onsubmit="return false">
+  <div class="fld full"><div style="display:flex;justify-content:space-between;align-items:baseline">*How many windows?<b id="winOut">18</b></div><input type="range" id="win" min="4" max="60" value="18" aria-label="Windows"></div>
+  <div class="fld"><span>Stories</span><div class="ch"><label><input type="radio" name="st" value="1" checked><span>1</span></label><label><input type="radio" name="st" value="2"><span>2</span></label><label><input type="radio" name="st" value="3"><span>3</span></label></div></div>
+  <div class="fld"><span>Add</span><div class="ch"><label><input type="checkbox" id="aIn" checked><span>Inside</span></label><label><input type="checkbox" id="aSc" checked><span>Screens</span></label><label><input type="checkbox" id="aGu"><span>Gutters</span></label></div></div>
+  <a class="sendb" id="send" href="sms:+15551234567"><span>SEND TO ALEX</span><b id="total">$0</b></a></form>
+ <p class="fine">* Sample rates for this preview. Alex confirms the final price before any work starts. Sending opens a text message to (555) 123-4567.</p></div></div></section>
+
+<section class="navy areas" id="areas" data-syt0 data-syb><div class="wrap"><h2 class="rv">Charlotte Area Service</h2><p class="gsub rv">For Any Other Town Nearby Please Call: (555) 123-4567</p>
+ <div class="maps">
+  <div class="map rv"><iframe loading="lazy" title="Charlotte map" src="https://maps.google.com/maps?q=Charlotte%2C%20NC&z=11&output=embed"></iframe><div><b>Charlotte</b>Uptown, South End, Ballantyne, Myers Park<a href="tel:+15551234567">(555) 123-4567</a></div></div>
+  <div class="map rv"><iframe loading="lazy" title="Matthews map" src="https://maps.google.com/maps?q=Matthews%2C%20NC&z=12&output=embed"></iframe><div><b>Matthews</b>Matthews, Mint Hill, Indian Trail<a href="tel:+15551234567">(555) 123-4567</a></div></div>
+  <div class="map rv"><iframe loading="lazy" title="Huntersville map" src="https://maps.google.com/maps?q=Huntersville%2C%20NC&z=12&output=embed"></iframe><div><b>Huntersville</b>Huntersville, Cornelius, Davidson<a href="tel:+15551234567">(555) 123-4567</a></div></div></div></div></section>
+
+<section class="navy faq" id="faq"><div class="wrap"><h2 class="rv">Do I Need A Professional Window Cleaner?</h2><p class="gsub rv">Understanding What A Careful Cleaning Includes</p>
+ <div class="acc rv">
+  <details open><summary>We Will Immediately Take Care Of:</summary><p>When you book SK, every part of the job is handled by the owner: the walk-around, the glass, the screens and the clean-up. You get one person who knows your home.</p></details>
+  <details><summary>Inspecting Your Windows:</summary><p>We look at the glass before we start, note hard water spots or damaged seals, and tell you what we see so you can decide what to do.</p></details>
+  <details><summary>Cleaning Inside And Out:</summary><p>Outside first, then inside, with drop cloths down and furniture handled with care.</p></details>
+  <details><summary>Screens And Tracks:</summary><p>Screens are removed, washed and put back where they came from. Tracks are wiped out by hand.</p></details>
+  <details><summary>How Pricing Works:</summary><p>Pricing depends on the number of windows, stories and add-ons. Use the estimate above, then Alex confirms the final price before work starts.</p></details>
+  <details><summary>Scheduling A Visit:</summary><p>Text or call (555) 123-4567. Alex replies with a time and texts again when he’s on the way.</p></details></div></div></section>
+
+<div class="emb" style="background:#000"><div class="tr" id="emb2" style="animation-duration:30s"></div></div>
+
+<footer data-syf><div class="wrap"><div class="fgr"><div><h5>Services</h5><ul><li>Window Cleaning</li><li>Screens</li><li>Tracks &amp; Sills</li><li>Tall Foyers</li><li>Gutters</li><li>Storefronts</li><li>New Builds</li><li>Hard Water</li></ul></div>
+ <div><h5>Quick Links</h5><ul><li><a href="#estimate">Estimate</a></li><li><a href="#owner">The Owner</a></li><li><a href="#insights">Before &amp; After</a></li><li><a href="#testimonials">Testimonials</a></li><li><a href="#areas">Areas</a></li></ul></div>
+ <div><h5>Contact</h5><p><a href="tel:+15551234567">(555) 123-4567</a><br><a href="mailto:hello@yourcompany.com">hello@yourcompany.com</a></p></div></div>
+ <div class="fbot"><a class="mono"><span class="hex">SK</span><span class="wm">Your Company</span></a><div><h6>Charlotte</h6><p>Charlotte, NC<br>(555) 123-4567</p></div><div><h6>Matthews</h6><p>Matthews &amp; Mint Hill<br>(555) 123-4567</p></div><div><h6>Huntersville</h6><p>Huntersville &amp; Lake Norman<br>(555) 123-4567</p></div></div>
+ <div class="legal"><span>© 2026 Your Company. All Rights Reserved.</span><span>Preview concept made for SK, not the official site yet.</span></div></div></footer>
+
+<div class="bar"> <div class="bl"><a href="tel:+15551234567">☎<span>CALL</span></a><a href="sms:+15551234567">✉<span>TEXT</span></a><a href="mailto:hello@yourcompany.com">@<span>EMAIL</span></a></div></div>
+<script>
+var R=[["Sample review 1", "Google", "Your best Google review goes here, word for word, with the customer’s first name."], ["Sample review 2", "Google", "Real reviews from your own customers fill this spot. They sell better than any headline."], ["Sample review 3", "Google", "Paste a review that mentions how careful you were with the home."], ["Sample review 4", "Google", "A short review about showing up on time and leaving the place clean."], ["Sample review 5", "Google", "A review that names a specific job: number of windows, tall glass, screens."], ["Sample review 6", "Google", "Customers who booked you twice: their words go here."], ["Sample review 7", "Google", "A review mentioning a fair price and a friendly owner."], ["Sample review 8", "Google", "Your longest five-star review can sit here and still look clean."], ["Sample review 9", "Google", "Your best Google review goes here, word for word, with the customer’s first name."], ["Sample review 10", "Google", "Real reviews from your own customers fill this spot. They sell better than any headline."], ["Sample review 11", "Google", "Paste a review that mentions how careful you were with the home."], ["Sample review 12", "Google", "A short review about showing up on time and leaving the place clean."], ["Sample review 13", "Google", "A review that names a specific job: number of windows, tall glass, screens."], ["Sample review 14", "Google", "Customers who booked you twice: their words go here."], ["Sample review 15", "Google", "A review mentioning a fair price and a friendly owner."], ["Sample review 16", "Google", "Your longest five-star review can sit here and still look clean."]];
+function rc(r){return '<div class="rc"><b>'+r[0]+'</b><span class="st">★★★★★<em>(5/5)</em></span><h3>Verified Google Review</h3></div>'}
+var a=R.slice(0,8).map(rc).join(''),b=R.slice(8).map(rc).join('');document.getElementById('r1').innerHTML=a+a;document.getElementById('r2').innerHTML=b+b;
+var E=[['Inside','+ Out'],['Screen','Care'],['Tall','Glass'],['Owner','Run'],['5.0','Google'],['Gutter','Clearing'],['Since','2021'],['Store','Fronts']],eh=E.map(function(e){return '<div class="badge"><span>'+e[0].toUpperCase().replace('5.0','')+(e[0]=='5.0'?'<b>5.0</b>':'')+'<b>'+(e[0]=='5.0'?'★':'✦')+'</b>'+e[1]+'</span></div>'}).join('');
+document.getElementById('emb').innerHTML=eh+eh+eh;document.getElementById('emb2').innerHTML=eh+eh+eh;
+/* hero job cards: swipe / drag / arrows, auto-advance until touched */
+(function(){var cw=document.getElementById('cw'),cards=document.getElementById('cards'),sc=[].slice.call(cards.children),dots=[].slice.call(document.querySelectorAll('#dots i')),auto=true,dn=false,sx=0,sl=0,moved=false;
+ function step(){return sc[1]?sc[1].offsetLeft-sc[0].offsetLeft:248}
+ function idx(){return Math.round(cw.scrollLeft/step())}
+ function go(i){i=Math.max(0,Math.min(sc.length-1,i));cw.scrollTo({left:i*step(),behavior:'smooth'})}
+ cw.addEventListener('scroll',function(){var i=idx();dots.forEach(function(d,k){d.classList.toggle('on',k==i)})},{passive:true});
+ document.getElementById('cl').onclick=function(){auto=false;go(idx()-1)};document.getElementById('cr2').onclick=function(){auto=false;go(idx()+1)};
+ dots.forEach(function(d,k){d.onclick=function(){auto=false;go(k)}});
+ cw.addEventListener('pointerdown',function(e){auto=false;if(e.pointerType!=='mouse')return;dn=true;moved=false;sx=e.clientX;sl=cw.scrollLeft;cw.classList.add('drag')});
+ addEventListener('pointermove',function(e){if(!dn)return;if(Math.abs(e.clientX-sx)>4)moved=true;cw.scrollLeft=sl-(e.clientX-sx)});
+ addEventListener('pointerup',function(){if(!dn)return;dn=false;cw.classList.remove('drag');go(idx())});
+ cw.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false}},true);
+ cw.addEventListener('touchstart',function(){auto=false},{passive:true});
+ setInterval(function(){if(!auto||document.hidden)return;var i=idx()+1;if(cw.scrollLeft+cw.clientWidth>=cw.scrollWidth-4)i=0;go(i)},3500)})();
+/* menu */
+(function(){var hb=document.getElementById('hb'),d=document.getElementById('drw');function set(o){d.classList.toggle('on',o);hb.classList.toggle('on',o);hb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
+ hb.onclick=function(){set(!d.classList.contains('on'))};d.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();
+var cf=[].slice.call(document.querySelectorAll('.cfi')),cur=2;function lay(){cf.forEach(function(e){var d=+e.dataset.i-cur,ad=Math.abs(d);e.style.transform=d==0?'translateX(0) translateZ(0)':'translateX('+(d*(innerWidth<900?26:34)+(d>0?14:-14))+'vw) translateZ(-'+(220+ad*80)+'px) rotateY('+(d>0?-38:38)+'deg)';e.style.zIndex=10-ad;e.style.opacity=ad>2?0:1;e.style.filter=d?'brightness(.55)':'none'})}lay();
+addEventListener('resize',lay);
+var ti=0,tq=document.getElementById('tq'),tn=document.getElementById('tn'),td=document.getElementById('td'),T=[0,1,2,3,6,9,11,13];td.innerHTML=T.map(function(){return '<i></i>'}).join('');var tdi=[].slice.call(td.children);
+var tv=document.querySelector('.tv');function sh(k,dir){dir=dir||1;ti=(k+T.length)%T.length;k=ti;var r=R[T[k]];tv.style.transition='transform .35s,opacity .35s';tv.style.transform='translateX('+(-40*dir)+'px)';tv.style.opacity=0;setTimeout(function(){tv.style.transition='none';tv.style.transform='translateX('+(40*dir)+'px)';var w=r[2].split(' ');tq.innerHTML='“'+w.slice(0,Math.ceil(w.length*.55)).join(' ')+' <b>'+w.slice(Math.ceil(w.length*.55)).join(' ')+'</b>”';tn.innerHTML=r[0]+'<small>Google ★★★★★</small>';tq.style.opacity=1;requestAnimationFrame(function(){tv.style.transition='transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s';tv.style.transform='none';tv.style.opacity=1})},300);tdi.forEach(function(d,j){d.classList.toggle('on',j==k)})}
+var tAuto=Date.now();tdi.forEach(function(d,j){d.onclick=function(){tAuto=Date.now();sh(j,j>ti?1:-1)}});sh(0);
+document.getElementById('tpv').onclick=function(){tAuto=Date.now();sh(ti-1,-1)};document.getElementById('tnx').onclick=function(){tAuto=Date.now();sh(ti+1,1)};
+(function(){var tw=document.getElementById('tw'),x0=null,y0=0;tw.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});tw.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){tAuto=Date.now();sh(ti+(dx<0?1:-1),dx<0?1:-1)}x0=null},{passive:true});
+ var dn=false,sx=0;tw.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&!e.target.closest('button,i')){dn=true;sx=e.clientX}});addEventListener('pointerup',function(e){if(!dn)return;dn=false;var dx=e.clientX-sx;if(Math.abs(dx)>50){tAuto=Date.now();sh(ti+(dx<0?1:-1),dx<0?1:-1)}})})();
+setInterval(function(){if(Date.now()-tAuto>5000&&!document.hidden)sh(ti+1,1)},6000);
+(function(){var RATE_OUT=7,RATE_IN=5,RATE_SCREEN=2,GUTTERS=120,MIN=150,STORY={1:1,2:1.15,3:1.35};
+var g=function(i){return document.getElementById(i)},win=g('win');if(!win)return;var out=g('winOut'),total=g('total'),send=g('send'),shown=0,raf;
+function anim(v){cancelAnimationFrame(raf);var f=shown,s=performance.now();(function st(t){var k=Math.min(1,(t-s)/450);k=1-Math.pow(1-k,3);shown=Math.round(f+(v-f)*k);total.textContent='$'+shown;if(k<1)raf=requestAnimationFrame(st)})(s)}
+function calc(){var n=+win.value,r=document.querySelector('input[name=st]:checked'),s=r?+r.value:1,sum=n*RATE_OUT;
+ if(g('aIn')&&g('aIn').checked)sum+=n*RATE_IN;if(g('aSc')&&g('aSc').checked)sum+=n*RATE_SCREEN;sum*=STORY[s];if(g('aGu')&&g('aGu').checked)sum+=GUTTERS;
+ var t=Math.max(MIN,Math.round(sum/5)*5);if(out)out.textContent=n;anim(t);
+ if(send)send.href='sms:+15551234567?&body='+encodeURIComponent('Hi there! I got a $'+t+' estimate on your site for '+n+' windows. When are you free?')}
+(win.form||document).addEventListener('input',calc);document.addEventListener('change',calc);calc()})();
+(function(){var cr=document.getElementById('cmpR');if(!cr)return;var dirty=document.getElementById('dirty'),clean=document.getElementById('clean'),hdl=document.getElementById('hdl');
+function setC(){dirty.style.clipPath='inset(0 '+(100-cr.value)+'% 0 0)';if(hdl)hdl.style.left=cr.value+'%'}cr.addEventListener('input',setC);setC();
+document.querySelectorAll('[data-dirty]').forEach(function(b){(new Image()).src=b.dataset.dirty;b.addEventListener('click',function(){document.querySelectorAll('[data-dirty]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});clean.src=b.dataset.src;dirty.src=b.dataset.dirty;cr.value=50;setC()})});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();var t0=performance.now();(function sw(t){var k=(t-t0)/2000;if(k>1){cr.value=50;setC();return}cr.value=50+Math.sin(k*Math.PI*2)*24;setC();requestAnimationFrame(sw)})(t0)}},{threshold:.5}).observe(cr.parentNode)})();
+(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})})();
+</script><script>(function(){
+var TH=false;var D={name:'Your Company',owner:'Alex',phone:'(555) 123-4567',city:'Charlotte',email:'hello@yourcompany.com',year:'2020',reviews:'100'};
+var C={};
+function cfg(){var c={};try{var h=decodeURIComponent(location.hash.slice(1));if(h)c=JSON.parse(h)}catch(e){}TH=!!c.thumb;C={};for(var k in D)C[k]=(c[k]&&String(c[k]).trim())||D[k];
+ var w=C.name.replace(/[^A-Za-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);C.init=(w.length>1?w[0][0]+w[1][0]:(w[0]||'YC').slice(0,2)).toUpperCase();C.digits=C.phone.replace(/\D/g,'');if(C.digits.length==10)C.digits='1'+C.digits}
+function cs(m,v){return m===m.toUpperCase()&&/[A-Z]/.test(m)?v.toUpperCase():v}
+function rep(t){if(!t||t.length<2)return t;
+ return t.replace(/Preview concept made for SK,?\s*not the official site yet\.?|PREVIEW CONCEPT MADE FOR SK,?\s*NOT THE OFFICIAL SITE YET\.?/g,function(m){return cs(m,'Sample design for '+C.name+'. Your photos and reviews go here.')})
+ .replace(/Preview concept/gi,function(m){return cs(m,'Sample design')})
+ .replace(/SK Professional Window Cleaning|Your Company/gi,function(m){return cs(m,C.name)})
+ .replace(/,?\s*LLC\b\.?/g,'')
+ .replace(/Sergey Kostenko|Kostenko/gi,function(m){return cs(m,C.owner)})
+ .replace(/\b(Serge(y)?|Alex)\b/gi,function(m){return cs(m,C.owner)})
+ .replace(/\bSK\b/g,C.init).replace(/\bsk\b/g,C.init.toLowerCase())
+ .replace(/skprowindowcleaning@gmail\.com|hello@yourcompany\.com/gi,function(m){return cs(m,C.email)})
+ .replace(/\(980\) 243-4063|980[-. ]243[-. ]4063|\(555\) 123-4567/g,C.phone)
+ .replace(/\bCharlotte\b/gi,function(m){return cs(m,C.city)})
+ .replace(/Over 100 Five-Star/g,C.reviews+' Five-Star').replace(/\b2021\b/g,C.year).replace(/\b109\b/g,C.reviews)}
+var orig=new WeakMap(),busy=false;
+function doNode(n){if(n.nodeType==3){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var o=orig.has(n)?orig.get(n):n.nodeValue;if(!orig.has(n))orig.set(n,o);var v=rep(o);if(n.nodeValue!==v)n.nodeValue=v}
+ else if(n.nodeType==1){['alt','title','aria-label','placeholder'].forEach(function(a){if(n.hasAttribute&&n.hasAttribute(a)){var k='data-o-'+a;if(!n.hasAttribute(k))n.setAttribute(k,n.getAttribute(a));n.setAttribute(a,rep(n.getAttribute(k)))}});
+  for(var c=n.firstChild;c;c=c.nextSibling)doNode(c)}}
+function apply(){busy=true;cfg();document.title=rep(document.documentElement.getAttribute('data-ot')||(document.documentElement.setAttribute('data-ot',document.title),document.title));doNode(document.body);busy=false}
+function fixHref(a){var h=a.getAttribute('href')||'';if(/^(tel|sms):/.test(h)){h=h.replace(/\+?1?(9802434063|5551234567)/g,'+'+C.digits);a.setAttribute('href',h)}else if(/^mailto:/.test(h)){a.setAttribute('href','mailto:'+C.email)}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)fixHref(a);if(document.designMode=='on'&&a){e.preventDefault()}},true);
+new MutationObserver(function(ms){if(busy)return;busy=true;ms.forEach(function(m){if(m.type=='characterData'){var n=m.target;if(document.designMode=='on'){orig.set(n,n.nodeValue);return}orig.delete(n);doNode(n)}else m.addedNodes.forEach(doNode)});busy=false}).observe(document.body,{childList:true,subtree:true,characterData:true});
+addEventListener('hashchange',apply);
+addEventListener('message',function(e){var d=e.data||{};if(d.sk==='edit'){document.designMode=d.on?'on':'off'}if(d.sk==='cfg'){history.replaceState(null,'','#'+encodeURIComponent(JSON.stringify(d.cfg)));apply()}});
+apply();
+if(TH){var st=document.createElement('style');st.textContent='html,body{scrollbar-width:none}::-webkit-scrollbar{display:none}*{cursor:default!important}';document.head.appendChild(st);
+ setTimeout(function(){var e=document.getElementById('enter');if(e)e.click();var i=document.getElementById('intro');if(i){i.classList.add('off');document.body.classList.add('go')}},350)}
+})();
+</script><script id="fix3">(function(){if(innerWidth>700)return;
+function own(e){for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType==3&&n.textContent.trim().length>1)return n.textContent.trim().length;return 0}
+function vis(e,cs){return cs.display!='none'&&cs.visibility!='hidden'}
+function scroller(e){for(var p=e.parentElement;p&&p!==document.body;p=p.parentElement){var c=getComputedStyle(p);if(c.overflowX=='auto'||c.overflowX=='scroll')return true;if(p.getAnimations&&p.getAnimations().length&&c.whiteSpace=='nowrap')return true;if(p.scrollWidth>innerWidth*2.2&&c.whiteSpace=='nowrap')return true}return false}
+window.__lowfx=1;function run(){var W=innerWidth;[].forEach.call(document.body.querySelectorAll('*'),function(e){if(e.closest('#gate,.intro'))return;var cs=getComputedStyle(e);if(!vis(e,cs))return;var L=own(e),fs=parseFloat(cs.fontSize);if(!e.dataset.pf){e.dataset.pf=1;var fl=cs.filter;if(fl&&fl!='none'){var mb=fl.match(/blur\(([\d.]+)px/);if(mb&&+mb[1]>=6)e.style.filter=fl.replace(/blur\([^)]*\)/,'')||'none'}var bg=cs.backgroundColor.match(/rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)/);if(bg&&+bg[4]>0.04&&+bg[4]<.7&&(cs.position=='fixed'||cs.position=='sticky'||e.getAttribute('class')&&/glass|panel|frost|hd|nav|header|bar/i.test(e.getAttribute('class')))){e.style.backgroundColor='rgba('+bg[1]+','+bg[2]+','+bg[3]+','+Math.min(.92,+bg[4]+.45)+')'}}
+ if(L&&!e.dataset.mf){if(fs<11.5){e.style.fontSize='12px';e.dataset.mf=1}else if(e.tagName=='P'&&L>60&&fs<14){e.style.fontSize='14px';e.dataset.mf=1}else if(e.tagName=='LI'&&L>18&&fs<13){e.style.fontSize='13px';e.dataset.mf=1}}
+ var t=e.tagName;if((t=='BUTTON'||t=='LABEL'||e.getAttribute('role')=='button')&&!e.dataset.mt){var b=e.getBoundingClientRect();if(b.height&&b.height<38&&b.height>10){e.style.minHeight='40px';if(cs.display=='inline'||cs.display=='inline-block'){e.style.display='inline-flex';e.style.alignItems='center';e.style.justifyContent='center'}e.dataset.mt=1}}
+ if(t=='A'&&!e.dataset.mt){var b2=e.getBoundingClientRect();if(b2.height&&b2.height<32){if(cs.position=='static')e.style.position='relative';var af=getComputedStyle(e,'::after').content,bf=getComputedStyle(e,'::before').content;if(af=='none'||af=='normal')e.classList.add('tapx');else if(bf=='none'||bf=='normal')e.classList.add('tapb');e.dataset.mt=1}}
+ if(L&&fs>=34&&!e.dataset.fit&&!scroller(e)){var r=e.getBoundingClientRect();if(r.width>W+2){var avail=W-Math.max(12,Math.min(r.left,24))*2,nf=Math.max(20,fs*avail/r.width);e.style.fontSize=nf+'px';e.dataset.fit=1}else if(cs.display!='inline'&&e.clientWidth>40&&e.scrollWidth>e.clientWidth+3&&cs.whiteSpace!='nowrap'){e.style.fontSize=Math.max(20,fs*(e.clientWidth-2)/e.scrollWidth)+'px';e.dataset.fit=1}}
+});}
+addEventListener('load',function(){setTimeout(run,300);setTimeout(run,1800)});
+})();</script></body></html>

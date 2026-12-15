@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en"><head><script id="perfh">(function(){if(innerWidth>700)return;var o=EventTarget.prototype.addEventListener;
+EventTarget.prototype.addEventListener=function(t,fn,opt){if((t==='scroll'||t==='resize')&&(this===window||this===document)&&typeof fn==='function'){var q=false,ev,me=this,w=function(e){ev=e;if(q)return;q=true;requestAnimationFrame(function(){q=false;fn.call(me,ev)})};fn.__w=w;if(t==='scroll')opt=typeof opt==='object'?Object.assign({},opt,{passive:true}):{passive:true,capture:!!opt};return o.call(this,t,w,opt)}return o.call(this,t,fn,opt)};
+var r=EventTarget.prototype.removeEventListener;EventTarget.prototype.removeEventListener=function(t,fn,opt){return r.call(this,t,fn&&fn.__w||fn,opt)};})();</script><script id="fix2">(function(){
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="sms:"],a[href^="mailto:"]');if(!a||document.designMode=='on')return;if(window.top!==window){e.preventDefault();var h=a.getAttribute('href');try{window.top.location.href=h}catch(x){location.href=h}}});
+function rng(r){if(r._rg)return;r._rg=1;r.style.touchAction='pan-y';var dn=false;function set(e){var b=r.getBoundingClientRect();if(!b.width)return;var v=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),mn=+r.min||0,mx=r.max===''?100:+r.max,st=+r.step||1,val=Math.round((mn+v*(mx-mn))/st)*st;if(String(val)!==r.value){r.value=val;r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}))}}
+r.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;dn=true;set(e)});r.addEventListener('pointermove',function(e){if(dn&&e.pointerType!=='mouse')set(e)});['pointerup','pointercancel','pointerleave'].forEach(function(t){r.addEventListener(t,function(){dn=false})})}
+function all(){[].forEach.call(document.querySelectorAll('input[type=range]'),rng)}
+document.addEventListener('DOMContentLoaded',all);addEventListener('load',all);
+})();</script><style id="mfix">html,body{overflow-x:clip!important;max-width:100%}</style><script id="thumbfix">(function(){try{var h=decodeURIComponent(location.hash);if(h.indexOf('"thumb":1')>0||h.indexOf('"thumb":true')>0){Element.prototype.scrollIntoView=function(){};var f=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(o){return f.call(this,{preventScroll:true})}}}catch(e){}})();</script><script src="../leads.js"></script><script id="leadimg">(function(){
+var c={};try{var h=decodeURIComponent(location.hash.slice(1));if(h)c=JSON.parse(h)}catch(e){}
+var L=(window.LEADS||{})[c.lead];if(!L)return;window.__LEAD=L;
+var P=L.photos||[];
+var K=['foyer','tall','stone','gable','sergey','ladder','bath','bonus','roof','brick','siding','yard','screen','store','park','spray'];
+var RX=/(?:\.\.\/)?img\/([a-z]+)(-d)?\.jpg/g;
+function map(s){if(!s||!P.length||s.indexOf('img/')<0)return s;return s.replace(RX,function(m,k,d){var i=K.indexOf(k);if(i<0)i=0;return P[i%P.length]+(innerWidth<760?'=w900':'=w1600')})}
+function isDirty(s){return /img\/[a-z]+-d\.jpg/.test(s||'')}
+var DF='blur(1.2px) sepia(.55) brightness(.72) contrast(.8) saturate(.7)';
+if(P.length){
+ var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+ Object.defineProperty(HTMLImageElement.prototype,'src',{get:function(){return d.get.call(this)},set:function(v){if(isDirty(v))this.style.filter=DF;d.set.call(this,map(v))},configurable:true});
+ var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(typeof v==='string'&&v.indexOf('img/')>=0){if(n==='src'&&isDirty(v)&&this.style)this.style.filter=DF;v=map(v)}return sa.call(this,n,v)};
+ var fix=function(el){if(el.nodeType!==1)return;
+  if(el.tagName==='IMG'){var s=el.getAttribute('src');if(s&&s.indexOf('img/')>=0){var ns=map(s);if(ns!==s){if(isDirty(s))el.style.filter=DF;sa.call(el,'src',ns)}}}
+  if(el.tagName==='STYLE'&&el.textContent.indexOf('img/')>=0){var nt=map(el.textContent);if(nt!==el.textContent)el.textContent=nt}
+  ['style','data-src','data-dirty','data-bg','srcset','poster','href'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('img/')>=0&&!(a==='href'&&el.tagName!=='LINK')){var nv=map(v);if(nv!==v)sa.call(el,a,nv)}})};
+ new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fix(m.target);else m.addedNodes.forEach(function(n){fix(n);if(n.querySelectorAll)[].forEach.call(n.querySelectorAll('img,style,[style],[data-src],[data-dirty],[data-bg]'),fix)})})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','data-src','data-dirty']});
+}
+function logo(){if(!L.logo)return;var w=(L.name||'').replace(/[^A-Za-z0-9 ]/g,' ').split(/\s+/).filter(Boolean),ini=(w.length>1?w[0][0]+w[1][0]:(w[0]||'').slice(0,2)).toUpperCase();
+ var all=document.body.querySelectorAll('*');for(var i=0;i<all.length;i++){var e=all[i];if(e.children.length||e.dataset.lg)continue;var t=(e.textContent||'').trim();if(t!==ini&&t!=='SK')continue;var r=e.getBoundingClientRect();if(!r.width||r.width>220||r.height>220)continue;
+  e.dataset.lg=1;e.textContent='';var im=document.createElement('img');im.src=L.logo+'=w400';im.alt=L.name;im.style.cssText='width:100%;height:100%;max-height:'+Math.max(r.height,40)+'px;object-fit:contain;background:#fff;border-radius:inherit;display:block;padding:2px;box-sizing:border-box';e.appendChild(im)}
+ if(!document.querySelector('[data-lg]')){var best=null;for(var j=0;j<all.length;j++){var x=all[j];var r2=x.getBoundingClientRect();if(r2.top>160||r2.bottom<0||!r2.width)continue;var tx=(x.textContent||'').trim();if(tx.length>60||!tx)continue;if(x.children.length>3)continue;if(tx.indexOf(L.name)>=0||tx.indexOf(ini)===0||/window|clean|wash/i.test(tx)&&r2.left<300){best=x;break}}
+  if(best){var im2=document.createElement('img');im2.src=L.logo+'=w300';im2.alt='';im2.dataset.lg=1;im2.style.cssText='height:1.9em;width:auto;max-height:52px;vertical-align:middle;margin-right:.45em;border-radius:6px;background:#fff;display:inline-block';best.insertBefore(im2,best.firstChild)}}
+ var f=document.querySelector('link[rel*=icon]')||document.createElement('link');f.rel='icon';f.href=L.logo+'=w64';document.head.appendChild(f)}
+addEventListener('load',function(){setTimeout(logo,600)});
+})();
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows by Alex | Window Cleaning Studio, Charlotte</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pinyon-script@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/libre-caslon-text@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<style>
+:root{--bl:#d9e6ec;--ink:#14212b;--sc:#3d9bff;--w:"Archivo Variable",Archivo,Arial Black,sans-serif;--p:"Pinyon Script",cursive;--s:"Libre Caslon Text",Georgia,serif;--f:Inter,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bl);color:var(--ink);font:400 13px/1.4 var(--f);overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.caps{font:400 15px/1.2 var(--s);text-transform:uppercase;letter-spacing:.01em}
+/* nav */
+nav.top{position:fixed;top:6px;left:6px;right:6px;z-index:50;display:flex;justify-content:space-between;align-items:center;font-size:11px}
+nav.top .l{display:flex;align-items:center;gap:2px;padding:3px;border-radius:4px;transition:background .4s}
+nav.top .l a{padding:4px 8px}nav.top .lg{width:26px;height:18px;display:grid;place-items:center}
+nav.top .lg svg{width:22px}
+nav.top .r{display:flex;align-items:center;gap:8px;padding:3px 3px 3px 10px;border-radius:4px;transition:background .4s}
+.sq{width:20px;height:20px;border-radius:3px;background:var(--ink);color:var(--bl);display:grid;place-items:center;font-size:11px}
+body.sc nav.top .l,body.sc nav.top .r{background:var(--bl)}
+/* hero */
+.hero{padding:48px 6px 0;overflow:hidden}
+.wm{display:flex;align-items:center;justify-content:flex-start;width:max-content;font:900 8vw/.86 var(--w);font-stretch:125%;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+.wm i{font:400 .7em/1 var(--p);text-transform:none;letter-spacing:0;font-style:normal;margin:0 -.1em 0 -.05em;transform:translateY(-.08em) rotate(-8deg);display:inline-block}
+.wm span{display:inline-block;transform:translateY(40%);opacity:0;animation:wu 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes wu{to{transform:none;opacity:1}}
+.sub{display:flex;justify-content:space-between;margin:20px 0 10px;font:400 clamp(16px,1.5vw,22px)/1.05 var(--s);text-transform:uppercase}.sub p:last-child{text-align:right}
+.hph{height:96vh;overflow:hidden;margin:0 -6px}.hph img{width:100%;height:118%;object-fit:cover;will-change:transform}
+/* studio */
+.dark{background:var(--ink);color:var(--bl);position:relative;overflow:hidden}
+.studio{padding:15vh 6vw 18vh;text-align:center}
+.lab{font:400 11px/1 var(--f);text-transform:uppercase;letter-spacing:.02em;margin-bottom:22px}
+.studio .caps{font-size:clamp(20px,2.1vw,32px);line-height:1.08;max-width:980px;margin:0 auto;position:relative;z-index:2}
+.drift{position:absolute;left:0;white-space:nowrap;font:400 clamp(180px,24vw,380px)/1 var(--p);color:var(--sc);pointer-events:none;z-index:1;will-change:transform}
+.studio .two{margin-top:42vh}
+.sphoto{display:flex;justify-content:center;margin-top:6vh}.sphoto img{width:min(380px,60vw);aspect-ratio:3/4;object-fit:cover}
+/* promo */
+.promo{position:relative;height:100vh;overflow:hidden}
+.promo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc{position:absolute;left:9%;right:9%;top:14vh;background:var(--bl);padding:14px 14px 0;display:grid;grid-template-columns:1fr 70px;gap:10px 20px}
+.pc .k{font:400 11px/1.3 var(--f);text-transform:uppercase}.pc .t{grid-column:1/2;font:400 clamp(24px,2.6vw,40px)/1 var(--s);text-transform:uppercase;margin-top:60px}
+.pc .th{grid-row:1/3;grid-column:2;width:70px;height:80px;object-fit:cover}
+.pc .ft{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);padding:10px 0 12px;margin-top:20px}
+/* projects */
+.proj{padding:12vh 6px 10vh;position:relative;overflow:hidden;text-align:center}
+.proj h2{font:400 clamp(30px,3.4vw,52px)/1 var(--s);text-transform:uppercase;position:relative;z-index:2}
+.proj .drift{top:16vh}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16vh;text-align:left;position:relative;z-index:2}
+.pj{cursor:pointer}.pj .im{overflow:hidden;aspect-ratio:1/1.05}.pj img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.pj:hover img{transform:scale(1.05)}
+.pj h3{font:400 13px/1 var(--f);text-transform:uppercase;margin-top:8px}.pj small{font-size:11px;opacity:.75}
+.pj:nth-child(-n+3){margin-bottom:34px}
+.more{display:inline-flex;gap:8px;align-items:center;margin-top:8vh;font-size:12px}
+/* dear sergey */
+.dear{padding:14vh 6px 8px;text-align:center}
+.dear h2{font:400 clamp(30px,3.4vw,52px)/1 var(--s);text-transform:uppercase;position:relative;z-index:2}
+.dear .drift{top:18vh}
+.dcard{position:relative;margin-top:22vh;height:86vh;text-align:left;z-index:2}
+.dmeta{position:absolute;left:12px;top:-30px;display:flex;gap:30px;font-size:11px}
+.cmp{position:absolute;inset:0;overflow:hidden}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .hdl{position:absolute;top:0;bottom:0;width:1px;background:var(--bl)}.cmp .hdl::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:32px;height:32px;background:var(--bl);color:var(--ink);display:grid;place-items:center;border-radius:3px;font-size:14px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.dtx{position:absolute;left:58px;bottom:44px;z-index:3;pointer-events:none;color:#fff}
+.dtx h3{font:400 clamp(28px,3vw,46px)/1 var(--s);text-transform:uppercase;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+.dtx p{font-size:12px;margin-top:6px}
+.bat{position:absolute;right:20px;bottom:20px;z-index:3;display:flex;gap:4px}.bat button{background:var(--bl);color:var(--ink);border:0;border-radius:3px;padding:6px 10px;font:400 11px var(--f);cursor:pointer;opacity:.7}.bat button[aria-pressed=true]{opacity:1}
+.rmore{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(217,230,236,.35);margin:8px 0 0;padding:10px 0 40px;font-size:12px;text-align:left}
+.rmore .sq{background:var(--bl);color:var(--ink)}
+.rvw{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 0 12vh;text-align:left}
+.rvw div{border-top:1px solid rgba(217,230,236,.35);padding:14px 0}.rvw p{font:400 18px/1.15 var(--s);text-transform:uppercase}.rvw small{display:block;margin-top:12px;font-size:11px;opacity:.7}
+/* contact */
+.ct{position:relative;min-height:110vh;overflow:hidden}
+.ct>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cpanel{position:absolute;left:9%;right:9%;top:6vh;background:var(--bl);padding:14px}
+.cpanel h2{font:400 clamp(26px,2.8vw,44px)/1 var(--s);text-transform:uppercase;margin:40px 0 30px}
+.cth{position:absolute;right:14px;top:14px;width:70px;height:80px;object-fit:cover}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);padding:9px 0;font-size:12px;gap:10px}
+.row b{font:400 26px/1 var(--s)}
+.calc input[type=range]{width:100%;accent-color:var(--ink)}
+.opt{display:flex;gap:3px}.opt input{display:none}.opt span{padding:4px 8px;border-radius:3px;border:1px solid var(--ink);cursor:pointer;font-size:11px}.opt input:checked+span{background:var(--ink);color:var(--bl)}
+.tot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding:14px 0 4px;margin-top:10px}
+.tot b{font:400 clamp(40px,5vw,72px)/1 var(--s)}
+.get{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);padding:10px 0 0;margin-top:14px;font-size:12px}
+.fine{font-size:10px;opacity:.7;margin-top:4px}
+/* footer */
+footer{background:var(--ink);color:var(--bl);padding:6px 6px 6px}
+.geo{display:grid;grid-template-columns:1.1fr .6fr 1.1fr;grid-template-rows:auto auto;gap:6px;height:70vh}
+.geo div{background:var(--bl)}
+.geo .a{grid-row:1/3}.geo .b{background:none;display:grid;grid-template-rows:1.6fr .1fr 1fr;gap:6px}.geo .b i{background:var(--bl)}.geo .b i:nth-child(2){background:none}
+.geo .c{grid-row:1/3;background:none;position:relative;overflow:hidden}.geo .c::before{content:"";position:absolute;left:0;top:0;width:200%;height:200%;border-radius:50%;background:var(--bl)}.geo .c::after{content:"";position:absolute;right:-12%;bottom:-20%;width:40%;aspect-ratio:1;border-radius:50%;background:var(--ink)}
+.fl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:16px 0;font-size:13px;line-height:1.5}
+.fl a{display:block;opacity:.8}.fl a:hover{opacity:1}
+.fb{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border-top:1px solid rgba(217,230,236,.3);padding:14px 0;font-size:12px}
+.leg{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(217,230,236,.3);padding-top:8px;font-size:10px;text-transform:uppercase}
+.leg span:last-child{background:var(--bl);color:var(--ink);padding:6px 10px;border-radius:3px;text-transform:none}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s}.rv.vis{opacity:1;transform:none}
+@media(max-width:860px){nav.top .l a:not(.lg){display:none}.sub{font-size:13px}.grid,.rvw,.calc,.fl,.fb{grid-template-columns:1fr}.pc,.cpanel{left:4%;right:4%}.geo{height:40vh}.dtx{left:20px}}
+</style><style id="mob">@media(max-width:700px){
+html{-webkit-text-size-adjust:100%}
+img,video{max-width:100%}
+input,select,textarea{font-size:16px!important}
+a[href^="tel:"],a[href^="sms:"]{white-space:nowrap}
+*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tapx:not([style*="absolute"]){}
+.tapx::after{content:"";position:absolute;inset:-12px -8px}
+.tapb::before{content:"";position:absolute;inset:-12px -8px}
+}@media(max-width:700px){}
+/* rhythm v1 */
+:root{--sy:120px;--syf:64px}
+@media(max-width:700px){:root{--sy:64px;--syf:48px}}
+[data-syt]{padding-top:var(--sy)!important}[data-syb]{padding-bottom:var(--sy)!important}[data-syt0]{padding-top:0!important}[data-syf]{padding-top:var(--syf)!important}
+/* ===== edits v4 (06) ===== */
+/* fine drawn arrow instead of the square sticker */
+.arw{position:relative;display:inline-block;width:22px;height:1px;background:currentColor;margin-left:10px;vertical-align:middle;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.arw::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+a:hover .arw,button:hover .arw{width:34px}
+.arw.dn{width:1px;height:16px;margin-left:12px}.arw.dn::after{right:auto;left:-3px;top:auto;bottom:0;transform:rotate(135deg)}
+.arw.dn.up{transform:rotate(180deg)}
+button:hover .arw.dn{width:1px;height:22px}
+.top .r{background:transparent!important;border:1px solid currentColor;border-radius:999px;padding:10px 18px!important;font:400 12px/1 var(--f);letter-spacing:.06em;text-transform:uppercase;gap:0!important;transition:background .3s,color .3s}
+.top .r:hover{background:var(--ink)!important;color:var(--bl)}
+.lnk{display:inline-flex;align-items:center;font:400 12px var(--f);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:4px}
+.more{background:none;border:0;border-bottom:1px solid currentColor;color:inherit;font:400 13px var(--f);letter-spacing:.06em;text-transform:uppercase;padding:0 0 6px;cursor:pointer;display:inline-flex;align-items:center}
+.get .arw,.rmore .arw{margin-left:16px}
+/* blue script drifts on its own */
+.drift{left:0!important;transform:none!important;overflow:visible}
+.drift .dtr{display:flex;width:max-content;animation:drift6 46s linear infinite}
+.drift.rev .dtr{animation-direction:reverse;animation-duration:52s}
+.drift .dtr span{padding-right:.35em}
+@keyframes drift6{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.drift .dtr{animation:none}}
+/* tighter studio block */
+.studio .two{margin-top:16vh!important}
+.dcard{margin-top:12vh!important}
+@media(max-width:700px){.studio .two{margin-top:10vh!important}}
+/* extra homes */
+.pj.extra{display:none}
+.grid.all .pj.extra{display:block;animation:pjin .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pjin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+/* before / after */
+.dcard{height:auto!important}
+.dbox{position:relative;height:80vh;max-height:760px}
+@media(max-width:700px){.dbox{height:auto;aspect-ratio:4/5}}
+.dcard .bat{position:static!important;justify-content:center;margin-top:16px;gap:8px!important}
+.dcard .bat button{padding:10px 16px!important;font-size:12px!important;letter-spacing:.04em;text-transform:uppercase;opacity:.55!important}
+.dcard .bat button[aria-pressed=true]{opacity:1!important}
+.cmp .bl{position:absolute;top:16px;z-index:3;background:var(--bl);color:var(--ink);font:400 11px var(--f);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:3px}
+.cmp .bl.b{left:16px}.cmp .bl.a{right:16px}
+</style></head><body><script id="smooth3">(function(){
+/* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
+var G=new Map(),MV=0;window.__VY=scrollY;
+function stickyUp(el){for(var e=el;e&&e!==document.body;e=e.parentElement){var p=getComputedStyle(e).position;if(p==='sticky'||p==='fixed')return true}return false}
+function measure(){G.clear();MV++}
+window.__vr=function(el){if(!el||!el.getBoundingClientRect)return {top:0,bottom:0,left:0,right:0,width:0,height:0,x:0,y:0};
+ var g=G.get(el);if(!g){var r=el.getBoundingClientRect(),st=stickyUp(el);g={st:st,t:r.top+scrollY,l:r.left,w:r.width,h:r.height};if(!st)G.set(el,g);else return r}
+ var t=g.t-window.__VY;return {top:t,bottom:t+g.h,left:g.l,right:g.l+g.w,width:g.w,height:g.h,x:g.l,y:t}};
+addEventListener('resize',measure);addEventListener('load',function(){measure();setTimeout(measure,600)});
+document.addEventListener('DOMContentLoaded',function(){if(window.ResizeObserver)new ResizeObserver(measure).observe(document.body)});
+document.addEventListener('toggle',measure,true);document.addEventListener('click',function(){setTimeout(measure,350)},true);
+setInterval(measure,2500);
+/* scroll listeners on window also run while the eased value is still catching up */
+var L=[],oa=EventTarget.prototype.addEventListener;
+window.__onVY=function(fn){if(L.indexOf(fn)<0)L.push(fn)};
+EventTarget.prototype.addEventListener=function(t,fn,o){if(t==='scroll'&&(this===window||this===document)&&typeof fn==='function')window.__onVY(fn);return oa.call(this,t,fn,o)};
+var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,v=window.__VY;
+ if(reduce)v=tg;else{var k=touch?.24:.16,a=1-Math.pow(1-k,dt/16.7);v+=(tg-v)*a;if(Math.abs(tg-v)<.35)v=tg}
+ var ch=v!==window.__VY;window.__VY=v;if(ch)for(var i=0;i<L.length;i++){try{L[i]()}catch(e){}}
+ requestAnimationFrame(tick)})(0);
+})();
+</script>
+<nav class="top"><div class="l"><a class="lg" href="#" aria-label="Home"><svg viewBox="0 0 22 16"><path d="M1 15V7Q1 1 7 1h3v14Z M12 15V1h9v6q0 8-9 8Z" fill="currentColor"/></svg></a><a href="#studio">Studio</a><a href="#projects">Homes</a><a href="#promo">Services</a><a href="#dear">Dear Alex</a><a href="#reviews">Reviews</a></div>
+ <a class="r" href="#contact">Get an Estimate <span class="arw" aria-hidden="true"></span></a></nav>
+
+<header class="hero"><h1 class="wm" aria-label="Windows by Alex"><span>Windows</span><span style="animation-delay:.12s"><i>by</i></span><span style="animation-delay:.2s">Alex</span></h1>
+ <div class="sub"><p>Windows, screens<br>&amp; tracks</p><p>cleaned<br>with pleasure</p></div>
+ <div class="hph"><img id="hp" src="../img/foyer.jpg" alt="A clean two-story foyer"></div></header>
+
+<section class="dark studio" id="studio" data-syt data-syb><div class="lab">Studio</div>
+ <p class="caps rv">Your Company is a one-man studio of window care born out of a desire to make Charlotte homes brighter</p>
+ <div class="drift" id="d1" style="top:24vh" aria-hidden="true"><div class="dtr"><span>Windows by Alex</span><span>Windows by Alex</span><span>Windows by Alex</span><span>Windows by Alex</span></div></div>
+ <p class="caps two rv">We have a taste for the spotless and a deep respect for detail</p>
+ <div class="sphoto rv"><img src="../img/sergey.jpg" alt="Alex"></div></section>
+
+<section class="promo" id="promo"><img src="../img/tall.jpg" alt="">
+ <div class="pc rv"><p class="k">A collaboration between pollen season and a careful squeegee, bringing new light to indoor living</p><img class="th" src="../img/screen.jpg" alt=""><p class="t">Book the spring clean with screens &amp; tracks included</p><div class="ft"><span>Windows, screens, tracks, gutters</span><a class="lnk" href="#contact">Book it<span class="arw" aria-hidden="true"></span></a></div></div></section>
+
+<section class="proj" id="projects" data-syt data-syb><div class="lab">Homes</div><h2 class="rv">Glass with story</h2><div class="drift rev" id="d2" aria-hidden="true"><div class="dtr"><span>Glass with story</span><span>Glass with story</span><span>Glass with story</span><span>Glass with story</span></div></div>
+ <div class="grid">
+  <div class="pj rv"><div class="im"><img src="../img/foyer.jpg" alt=""></div><h3>A study in light</h3><small>35.0527° N, 80.8481° W</small></div>
+  <div class="pj rv"><div class="im"><img src="../img/stone.jpg" alt=""></div><h3>Stone colonial</h3><small>35.1610° N, 80.8236° W</small></div>
+  <div class="pj rv"><div class="im"><img src="../img/gable.jpg" alt=""></div><h3>Heirloom gables</h3><small>35.1168° N, 80.7237° W</small></div>
+  <div class="pj rv"><div class="im"><img src="../img/brick.jpg" alt=""></div><h3>Painted brick</h3><small>35.4107° N, 80.8428° W</small></div>
+  <div class="pj rv"><div class="im"><img src="../img/siding.jpg" alt=""></div><h3>Quiet ranch</h3><small>35.1793° N, 80.6548° W</small></div>
+  <div class="pj rv"><div class="im"><img src="../img/bath.jpg" alt=""></div><h3>Picture window</h3><small>35.2271° N, 80.8431° W</small></div><div class="pj extra"><div class="im"><img loading="lazy" src="../img/roof.jpg" alt=""></div><h3>Porch &amp; dormers</h3><small>35.0996° N, 80.7790° W</small></div><div class="pj extra"><div class="im"><img loading="lazy" src="../img/tall.jpg" alt=""></div><h3>Garden glass wall</h3><small>35.3021° N, 80.7354° W</small></div><div class="pj extra"><div class="im"><img loading="lazy" src="../img/store.jpg" alt=""></div><h3>Corner storefront</h3><small>35.2196° N, 80.8129° W</small></div></div>
+ <button class="more" id="moreHomes" aria-expanded="false"><span>See more homes</span> <span class="arw dn" aria-hidden="true"></span></button></section>
+
+<section class="dark dear" id="dear" data-syt><div class="lab">A window column, unfiltered</div><h2 class="rv">Dear Alex</h2><div class="drift" id="d3" aria-hidden="true"><div class="dtr"><span>Dear Alex</span><span>Dear Alex</span><span>Dear Alex</span><span>Dear Alex</span></div></div>
+ <div class="dcard"><div class="dmeta"><span>N.012</span><span>Before / after · The pollen hangover</span></div>
+<div class="dbox"><div class="cmp"><img id="clean" src="../img/x/park-clean.jpg" alt="After"><img id="dirty" src="../img/x/park-dirty.jpg" alt="Before"><span class="bl b">Before</span><span class="bl a">After</span><div class="hdl" id="hdl"></div><input type="range" id="cmpR" min="0" max="100" value="50" aria-label="Before and after"></div></div>
+<div class="bat"><button aria-pressed="true" data-src="../img/x/park-clean.jpg" data-dirty="../img/x/park-dirty.jpg">Park view</button><button aria-pressed="false" data-src="../img/x/bonus-clean.jpg" data-dirty="../img/x/bonus-dirty.jpg">Bonus room</button><button aria-pressed="false" data-src="../img/x/yard-clean.jpg" data-dirty="../img/x/yard-dirty.jpg">Yard view</button></div></div>
+<div class="rmore" id="reviews"><span>Read the reviews</span><span class="arw" aria-hidden="true"></span></div>
+ <div class="rvw" id="rvw"></div></section>
+
+<section class="ct" id="contact"><img src="../img/ladder.jpg" alt="">
+ <div class="cpanel rv"><img class="cth" src="../img/bath.jpg" alt=""><h2>It would be a privilege<br>to clean your windows</h2>
+  <form class="calc" onsubmit="return false"><div><div class="row"><span>Windows</span><b id="winOut">18</b></div><input type="range" id="win" min="4" max="60" value="18" aria-label="Windows"></div>
+   <div><div class="row"><span>Stories</span><div class="opt"><label><input type="radio" name="st" value="1" checked><span>One</span></label><label><input type="radio" name="st" value="2"><span>Two</span></label><label><input type="radio" name="st" value="3"><span>Three</span></label></div></div><div class="row"><span>Add</span><div class="opt"><label><input type="checkbox" id="aIn" checked><span>Inside</span></label><label><input type="checkbox" id="aSc" checked><span>Screens</span></label><label><input type="checkbox" id="aGu"><span>Gutters</span></label></div></div></div>
+   <div class="tot"><span>Estimate</span><b id="total">$0</b></div></form>
+  <a class="get" id="send" href="sms:+15551234567"><span>Text it to Alex</span><span class="arw" aria-hidden="true"></span></a><p class="fine">Sample rates for this preview. Alex confirms the final price.</p></div></section>
+
+<footer><div class="fl"><div><a href="#studio">Studio</a><a href="#projects">Homes</a><a href="#promo">Services</a></div><div><a href="#dear">Dear Alex</a><a href="#reviews">Reviews</a><a href="#contact">Get an Estimate</a></div><div><a>Text</a><a href="sms:+15551234567">(555) 123-4567</a></div><div><a>Email</a><a href="mailto:hello@yourcompany.com">hello@yourcompany.com</a></div></div>
+ <div class="fb"><div>Charlotte, NC<br>+ Matthews, Mint Hill</div><div>Huntersville<br>+ Lake Norman</div><div></div><div>Preview concept made for SK,<br>not the official site yet</div></div>
+ <div class="leg"><span>© Your Company 2026 &nbsp; All rights reserved</span><span>Owner-run since 2021</span></div></footer>
+<script>
+var R=[["Sample review 1", "Google", "Your best Google review goes here, word for word, with the customer’s first name."], ["Sample review 2", "Google", "Real reviews from your own customers fill this spot. They sell better than any headline."], ["Sample review 3", "Google", "Paste a review that mentions how careful you were with the home."], ["Sample review 4", "Google", "A short review about showing up on time and leaving the place clean."], ["Sample review 5", "Google", "A review that names a specific job: number of windows, tall glass, screens."], ["Sample review 6", "Google", "Customers who booked you twice: their words go here."], ["Sample review 7", "Google", "A review mentioning a fair price and a friendly owner."], ["Sample review 8", "Google", "Your longest five-star review can sit here and still look clean."], ["Sample review 9", "Google", "Your best Google review goes here, word for word, with the customer’s first name."], ["Sample review 10", "Google", "Real reviews from your own customers fill this spot. They sell better than any headline."], ["Sample review 11", "Google", "Paste a review that mentions how careful you were with the home."], ["Sample review 12", "Google", "A short review about showing up on time and leaving the place clean."], ["Sample review 13", "Google", "A review that names a specific job: number of windows, tall glass, screens."], ["Sample review 14", "Google", "Customers who booked you twice: their words go here."], ["Sample review 15", "Google", "A review mentioning a fair price and a friendly owner."], ["Sample review 16", "Google", "Your longest five-star review can sit here and still look clean."]];document.getElementById('rvw').innerHTML=[0,2,13].map(function(i){return '<div class="rv"><p>“'+R[i][2]+'”</p><small>'+R[i][0]+' · Google</small></div>'}).join('');
+var wm=document.querySelector('.wm');function fit(){wm.style.fontSize='20px';var w=wm.scrollWidth,W=wm.parentNode.clientWidth;wm.style.fontSize=(20*W/w)+'px'}fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+var hp=document.getElementById('hp'),ds=['d1','d2','d3'].map(function(i){return document.getElementById(i)});
+function loop(){var y=__VY,H=innerHeight;document.body.classList.toggle('sc',y>40);hp.style.transform='translateY('+(-Math.min(y,H*1.2)*.12)+'px)';
+ requestAnimationFrame(loop)}loop();
+(function(){var b=document.getElementById('moreHomes');if(!b)return;var g=b.parentNode.querySelector('.grid');b.addEventListener('click',function(){var o=!g.classList.contains('all');g.classList.toggle('all',o);b.setAttribute('aria-expanded',o);b.firstElementChild.textContent=o?'Show fewer homes':'See more homes';b.lastElementChild.classList.toggle('up',o)})})();
+(function(){var RATE_OUT=7,RATE_IN=5,RATE_SCREEN=2,GUTTERS=120,MIN=150,STORY={1:1,2:1.15,3:1.35};
+var g=function(i){return document.getElementById(i)},win=g('win');if(!win)return;var out=g('winOut'),total=g('total'),send=g('send'),shown=0,raf;
+function anim(v){cancelAnimationFrame(raf);var f=shown,s=performance.now();(function st(t){var k=Math.min(1,(t-s)/450);k=1-Math.pow(1-k,3);shown=Math.round(f+(v-f)*k);total.textContent='$'+shown;if(k<1)raf=requestAnimationFrame(st)})(s)}
+function calc(){var n=+win.value,r=document.querySelector('input[name=st]:checked'),s=r?+r.value:1,sum=n*RATE_OUT;
+ if(g('aIn')&&g('aIn').checked)sum+=n*RATE_IN;if(g('aSc')&&g('aSc').checked)sum+=n*RATE_SCREEN;sum*=STORY[s];if(g('aGu')&&g('aGu').checked)sum+=GUTTERS;
+ var t=Math.max(MIN,Math.round(sum/5)*5);if(out)out.textContent=n;anim(t);
+ if(send)send.href='sms:+15551234567?&body='+encodeURIComponent('Hi there! I got a $'+t+' estimate on your site for '+n+' windows. When are you free?')}
+(win.form||document).addEventListener('input',calc);document.addEventListener('change',calc);calc()})();
+(function(){var cr=document.getElementById('cmpR');if(!cr)return;var dirty=document.getElementById('dirty'),clean=document.getElementById('clean'),hdl=document.getElementById('hdl');
+function setC(){dirty.style.clipPath='inset(0 '+(100-cr.value)+'% 0 0)';if(hdl)hdl.style.left=cr.value+'%'}cr.addEventListener('input',setC);setC();
+document.querySelectorAll('[data-dirty]').forEach(function(b){(new Image()).src=b.dataset.dirty;b.addEventListener('click',function(){document.querySelectorAll('[data-dirty]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});clean.src=b.dataset.src;dirty.src=b.dataset.dirty;cr.value=50;setC()})});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();var t0=performance.now();(function sw(t){var k=(t-t0)/2000;if(k>1){cr.value=50;setC();return}cr.value=50+Math.sin(k*Math.PI*2)*24;setC();requestAnimationFrame(sw)})(t0)}},{threshold:.5}).observe(cr.parentNode)})();
+(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})})();
+</script><script>(function(){
+var TH=false;var D={name:'Your Company',owner:'Alex',phone:'(555) 123-4567',city:'Charlotte',email:'hello@yourcompany.com',year:'2020',reviews:'100'};
+var C={};
+function cfg(){var c={};try{var h=decodeURIComponent(location.hash.slice(1));if(h)c=JSON.parse(h)}catch(e){}TH=!!c.thumb;C={};for(var k in D)C[k]=(c[k]&&String(c[k]).trim())||D[k];
+ var w=C.name.replace(/[^A-Za-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);C.init=(w.length>1?w[0][0]+w[1][0]:(w[0]||'YC').slice(0,2)).toUpperCase();C.digits=C.phone.replace(/\D/g,'');if(C.digits.length==10)C.digits='1'+C.digits}
+function cs(m,v){return m===m.toUpperCase()&&/[A-Z]/.test(m)?v.toUpperCase():v}
+function rep(t){if(!t||t.length<2)return t;
+ return t.replace(/Preview concept made for SK,?\s*not the official site yet\.?|PREVIEW CONCEPT MADE FOR SK,?\s*NOT THE OFFICIAL SITE YET\.?/g,function(m){return cs(m,'Sample design for '+C.name+'. Your photos and reviews go here.')})
+ .replace(/Preview concept/gi,function(m){return cs(m,'Sample design')})
+ .replace(/SK Professional Window Cleaning|Your Company/gi,function(m){return cs(m,C.name)})
+ .replace(/,?\s*LLC\b\.?/g,'')
+ .replace(/Sergey Kostenko|Kostenko/gi,function(m){return cs(m,C.owner)})
+ .replace(/\b(Serge(y)?|Alex)\b/gi,function(m){return cs(m,C.owner)})
+ .replace(/\bSK\b/g,C.init).replace(/\bsk\b/g,C.init.toLowerCase())
+ .replace(/skprowindowcleaning@gmail\.com|hello@yourcompany\.com/gi,function(m){return cs(m,C.email)})
+ .replace(/\(980\) 243-4063|980[-. ]243[-. ]4063|\(555\) 123-4567/g,C.phone)
+ .replace(/\bCharlotte\b/gi,function(m){return cs(m,C.city)})
+ .replace(/Over 100 Five-Star/g,C.reviews+' Five-Star').replace(/\b2021\b/g,C.year).replace(/\b109\b/g,C.reviews)}
+var orig=new WeakMap(),busy=false;
+function doNode(n){if(n.nodeType==3){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var o=orig.has(n)?orig.get(n):n.nodeValue;if(!orig.has(n))orig.set(n,o);var v=rep(o);if(n.nodeValue!==v)n.nodeValue=v}
+ else if(n.nodeType==1){['alt','title','aria-label','placeholder'].forEach(function(a){if(n.hasAttribute&&n.hasAttribute(a)){var k='data-o-'+a;if(!n.hasAttribute(k))n.setAttribute(k,n.getAttribute(a));n.setAttribute(a,rep(n.getAttribute(k)))}});
+  for(var c=n.firstChild;c;c=c.nextSibling)doNode(c)}}
+function apply(){busy=true;cfg();document.title=rep(document.documentElement.getAttribute('data-ot')||(document.documentElement.setAttribute('data-ot',document.title),document.title));doNode(document.body);busy=false}
+function fixHref(a){var h=a.getAttribute('href')||'';if(/^(tel|sms):/.test(h)){h=h.replace(/\+?1?(9802434063|5551234567)/g,'+'+C.digits);a.setAttribute('href',h)}else if(/^mailto:/.test(h)){a.setAttribute('href','mailto:'+C.email)}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)fixHref(a);if(document.designMode=='on'&&a){e.preventDefault()}},true);
+new MutationObserver(function(ms){if(busy)return;busy=true;ms.forEach(function(m){if(m.type=='characterData'){var n=m.target;if(document.designMode=='on'){orig.set(n,n.nodeValue);return}orig.delete(n);doNode(n)}else m.addedNodes.forEach(doNode)});busy=false}).observe(document.body,{childList:true,subtree:true,characterData:true});
+addEventListener('hashchange',apply);
+addEventListener('message',function(e){var d=e.data||{};if(d.sk==='edit'){document.designMode=d.on?'on':'off'}if(d.sk==='cfg'){history.replaceState(null,'','#'+encodeURIComponent(JSON.stringify(d.cfg)));apply()}});
+apply();
+if(TH){var st=document.createElement('style');st.textContent='html,body{scrollbar-width:none}::-webkit-scrollbar{display:none}*{cursor:default!important}';document.head.appendChild(st);
+ setTimeout(function(){var e=document.getElementById('enter');if(e)e.click();var i=document.getElementById('intro');if(i){i.classList.add('off');document.body.classList.add('go')}},350)}
+})();
+</script><script id="fix3">(function(){if(innerWidth>700)return;
+function own(e){for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType==3&&n.textContent.trim().length>1)return n.textContent.trim().length;return 0}
+function vis(e,cs){return cs.display!='none'&&cs.visibility!='hidden'}
+function scroller(e){for(var p=e.parentElement;p&&p!==document.body;p=p.parentElement){var c=getComputedStyle(p);if(c.overflowX=='auto'||c.overflowX=='scroll')return true;if(p.getAnimations&&p.getAnimations().length&&c.whiteSpace=='nowrap')return true;if(p.scrollWidth>innerWidth*2.2&&c.whiteSpace=='nowrap')return true}return false}
+window.__lowfx=1;function run(){var W=innerWidth;[].forEach.call(document.body.querySelectorAll('*'),function(e){if(e.closest('#gate,.intro'))return;var cs=getComputedStyle(e);if(!vis(e,cs))return;var L=own(e),fs=parseFloat(cs.fontSize);if(!e.dataset.pf){e.dataset.pf=1;var fl=cs.filter;if(fl&&fl!='none'){var mb=fl.match(/blur\(([\d.]+)px/);if(mb&&+mb[1]>=6)e.style.filter=fl.replace(/blur\([^)]*\)/,'')||'none'}var bg=cs.backgroundColor.match(/rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)/);if(bg&&+bg[4]>0.04&&+bg[4]<.7&&(cs.position=='fixed'||cs.position=='sticky'||e.getAttribute('class')&&/glass|panel|frost|hd|nav|header|bar/i.test(e.getAttribute('class')))){e.style.backgroundColor='rgba('+bg[1]+','+bg[2]+','+bg[3]+','+Math.min(.92,+bg[4]+.45)+')'}}
+ if(L&&!e.dataset.mf){if(fs<11.5){e.style.fontSize='12px';e.dataset.mf=1}else if(e.tagName=='P'&&L>60&&fs<14){e.style.fontSize='14px';e.dataset.mf=1}else if(e.tagName=='LI'&&L>18&&fs<13){e.style.fontSize='13px';e.dataset.mf=1}}
+ var t=e.tagName;if((t=='BUTTON'||t=='LABEL'||e.getAttribute('role')=='button')&&!e.dataset.mt){var b=e.getBoundingClientRect();if(b.height&&b.height<38&&b.height>10){e.style.minHeight='40px';if(cs.display=='inline'||cs.display=='inline-block'){e.style.display='inline-flex';e.style.alignItems='center';e.style.justifyContent='center'}e.dataset.mt=1}}
+ if(t=='A'&&!e.dataset.mt){var b2=e.getBoundingClientRect();if(b2.height&&b2.height<32){if(cs.position=='static')e.style.position='relative';var af=getComputedStyle(e,'::after').content,bf=getComputedStyle(e,'::before').content;if(af=='none'||af=='normal')e.classList.add('tapx');else if(bf=='none'||bf=='normal')e.classList.add('tapb');e.dataset.mt=1}}
+ if(L&&fs>=34&&!e.dataset.fit&&!scroller(e)){var r=e.getBoundingClientRect();if(r.width>W+2){var avail=W-Math.max(12,Math.min(r.left,24))*2,nf=Math.max(20,fs*avail/r.width);e.style.fontSize=nf+'px';e.dataset.fit=1}else if(cs.display!='inline'&&e.clientWidth>40&&e.scrollWidth>e.clientWidth+3&&cs.whiteSpace!='nowrap'){e.style.fontSize=Math.max(20,fs*(e.clientWidth-2)/e.scrollWidth)+'px';e.dataset.fit=1}}
+});}
+addEventListener('load',function(){setTimeout(run,300);setTimeout(run,1800)});
+})();</script></body></html>
