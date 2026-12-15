@@ -360,4 +360,5 @@ function open(){return h.classList.contains('open')||!!document.querySelector('[
 function f(){var v=Y(),t=T(),d=ly<0?0:v-ly;ly=v;var bg=v>t;if(bg!==h.classList.contains('hs-bg'))h.classList.toggle('hs-bg',bg);
 if(!bg||open()){acc=0;h.classList.remove('hs-hide')}else if(d){acc=(d>0)===(acc>0)?acc+d:d;if(acc>14)h.classList.add('hs-hide');else if(acc<-10)h.classList.remove('hs-hide')}
 requestAnimationFrame(f)}requestAnimationFrame(f)})();</script>
+<script>/* vertical ladder photo on phones */(function(){if(window.__LEAD||innerWidth>=760)return;var i=document.querySelector('#sc1>img');if(i&&/img\/ladder\.jpg$/.test(i.getAttribute('src')||''))i.setAttribute('src','../img/x/ladder-v.jpg')})();</script>
 </body></html>
