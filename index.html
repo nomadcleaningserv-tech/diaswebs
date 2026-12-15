@@ -237,6 +237,20 @@ html,body{overflow-x:clip}
  .stage{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 }
 .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+
+.tb{max-width:1240px;margin:18px auto 0;padding:0 24px}
+.tb ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tb li{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;font-weight:600;color:var(--ink)}
+.tb svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ab2 .kick{display:block}
+.ab2 b{display:block;line-height:1.08}
+.abg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;text-align:left}
+.abg div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.abg strong{display:block;font-size:15px;margin-bottom:4px}
+.abg span{color:var(--mut);font-size:14px}
+.ab2 .abt{margin-top:18px}
+@media(max-width:900px){.tb ul{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.tb li{font-size:13px;padding:12px}.abg{grid-template-columns:1fr}}
 </style></head><body>
 <div class="ob" id="ob"><span class="obt">Pay $0 until your site is live</span><span class="obs">Ready in 24 hours · No monthly fees</span><button id="obx" aria-label="Close">×</button></div>
 <nav class="nb"><div class="nbi"><span class="mk"><i></i>Dias <em>Web Design · Charlotte</em></span><a class="nbc" id="nbc" href="#">Text Dias</a></div></nav>
@@ -257,6 +271,12 @@ html,body{overflow-x:clip}
  <label>City<input id="city" placeholder="Charlotte"></label>
  <div class="more"><label>Email<input id="email" placeholder="you@email.com" inputmode="email"></label><label>Year you started<input id="year" placeholder="2020" inputmode="numeric"></label><label>Google reviews<input id="reviews" placeholder="100" inputmode="numeric"></label></div>
  <div class="tg"><span>Nothing is saved or sent anywhere. It only changes what you see.</span><button id="mo" type="button">More fields</button></div></div></section>
+<section class="tb" aria-label="How it works"><ul>
+ <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>See your site before you pay</li>
+ <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Pay only after it’s live</li>
+ <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>You own your domain and site</li>
+ <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>No contracts</li>
+</ul></section>
 <div class="mq" aria-hidden="true"><div class="mqt"><span>Dark Atelier</span><i>✦</i><span>Black and Gold</span><i>✦</i><span>Blue Bubbles</span><i>✦</i><span>Rain on Glass</span><i>✦</i><span>Cartoon Poster</span><i>✦</i><span>Soft Editorial</span><i>✦</i><span>Mini Planet Game</span><i>✦</i><span>Glass Dome</span><i>✦</i><span>Cream Arch</span><i>✦</i><span>Grey Grid Glass</span><i>✦</i><span>Rounded Cards</span><i>✦</i><span>Dark Atelier</span><i>✦</i><span>Black and Gold</span><i>✦</i><span>Blue Bubbles</span><i>✦</i><span>Rain on Glass</span><i>✦</i><span>Cartoon Poster</span><i>✦</i><span>Soft Editorial</span><i>✦</i><span>Mini Planet Game</span><i>✦</i><span>Glass Dome</span><i>✦</i><span>Cream Arch</span><i>✦</i><span>Grey Grid Glass</span><i>✦</i><span>Rounded Cards</span><i>✦</i></div></div>
 <section class="pm" id="pm" hidden><div class="pmh"><h2>Your work. Front and center.</h2><div class="pmn"><p>These photos are from your Google Maps listing, already placed in every design.</p><ul><li><b>Have better ones you took yourself?</b> Send them over and your site will look even better.</li><li><b>Don’t love these?</b> Every photo can be swapped. I can use yours, or pick photos that fit your design, and you approve them first.</li></ul></div></div><div class="pmr"><div class="pmt" id="pmt"></div></div></section>
 <section class="mp rv" id="mp" hidden><div class="mpi"><div class="mpt"><span class="kick">My pick for you</span><h2 id="mpn"></h2><p id="mpw"></p><div class="cta"><button class="go" id="mpo" type="button">Open my pick</button><a class="gh2" href="#gt">See all 10</a></div></div><div class="mpv"><iframe class="hx" id="mpf" tabindex="-1" aria-hidden="true"></iframe></div></div></section>
@@ -284,7 +304,9 @@ html,body{overflow-x:clip}
 <details><summary>Can I change things later?</summary><p>Yes. Changes are free for the first 30 days after your site goes live: prices, photos, services, anything. After that, updates cost a small fee that I tell you upfront before doing anything. Just text me.</p></details>
 </div></section>
 <section class="fc rv"><h2>Like one?<br>I’ll build it today.</h2><p>Open a design and press “I like this one”. It opens a text to me. No payment now: I confirm details, your site is live in 24 hours, you pay only if you like it.</p><a class="go" href="#gt">Pick my design</a></section>
-<section class="ab2 rv"><b>Hi, I’m Dias.</b><p>A web designer here in Charlotte. I build websites for local service businesses, so customers who find you on Google can call, text or ask for a quote in one tap. <a href="#" id="abc">Text me any question.</a></p></section>
+<section class="ab2 rv"><span class="kick">Why work with me</span><b>I run a cleaning business in Charlotte myself.</b><p>So I know which buttons bring in calls and which ones customers ignore. Every design here is built around that: a big phone number, an instant quote and a text to your phone when a lead comes in.</p>
+ <div class="abg"><div><strong>Built for phones first</strong><span>Most of your customers will find you on their phone.</span></div><div><strong>30 days of free edits</strong><span>Not happy with something? I fix it.</span></div></div>
+ <p class="abt"><a href="#" id="abc">Text me any question.</a></p></section>
 <footer class="ft"><div><b>Dias</b> · Web design for local businesses in Charlotte</div><div>$497 one time · Live in 24 hours · No monthly fees · <a id="ftc" href="#">Text me</a></div><p>Prices in the calculators are examples. Reviews shown are from Google or labeled as samples.</p></footer>
 
 <div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="Design preview">
