@@ -173,6 +173,15 @@ header.hs-bg{background:#fbf1e8!important;-webkit-backdrop-filter:blur(12px);bac
 
 /* hero CTA + phone */
 .hc8{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:22px;white-space:nowrap}.hc8b{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:30px;background:var(--or);color:#fff;font:600 13px var(--f);letter-spacing:.14em;text-transform:uppercase}.hc8t{display:inline-flex;align-items:center;min-height:44px;color:var(--cr);font:600 15px var(--f);letter-spacing:.08em;border-bottom:1px solid currentColor}@media(max-width:860px){.hc8{top:100px;bottom:auto;gap:16px}.hc8b{padding:0 20px;font-size:12px}.hc8t{color:var(--dome)}}
+
+/* dome: half the scroll distance; whole words on the ring */
+.wheel{height:300vh!important}
+@media(max-width:700px){.wheel{height:180vh!important}}
+.ring text{font-size:100px!important;letter-spacing:4px!important}
+@media(max-width:860px){.scr{color:var(--dome)!important;top:160px;bottom:auto!important;font-size:11px!important}}
+
+#ba{padding-bottom:56px!important}
+#faq{padding-top:64px!important}
 </style></head><body><script id="smooth3">(function(){
 /* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
@@ -203,7 +212,7 @@ var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,
 
 <section class="wheel" id="wheel"><div class="st">
  <div class="dome"></div>
- <div class="ring" id="ring"><svg viewBox="-600 -600 1200 1200"><defs><path id="circ" d="M0,-470 a470,470 0 1,1 -0.1,0"/></defs><text><textPath href="#circ">Hand clean · Inside and out · Screens and tracks · Charlotte · Since 2021 · </textPath></text></svg></div>
+ <div class="ring" id="ring"><svg viewBox="-600 -600 1200 1200"><defs><path id="circ" d="M0,-470 a470,470 0 1,1 -0.1,0"/></defs><text transform="rotate(-38)" textLength="2940" lengthAdjust="spacingAndGlyphs"><textPath href="#circ" textLength="2940" lengthAdjust="spacingAndGlyphs">Hand clean · Inside and out · Screens &amp; tracks · </textPath></text></svg></div>
  <div id="items"></div>
  <div class="cap" id="cap"><p id="capt">Glass, frames and sills, by hand.</p></div>
  <div class="hc8"><a class="hc8b" href="#price">Get a price</a><a class="hc8t" href="tel:+15551234567">(555) 123-4567</a></div>
