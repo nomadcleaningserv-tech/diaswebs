@@ -151,7 +151,7 @@ a[href^="tel:"],a[href^="sms:"]{white-space:nowrap}
  <div class="ph"><img src="../img/sergey.jpg" alt="Alex with a squeegee"><img src="../img/ladder.jpg" alt="Alex on a ladder"></div>
  <p>Up to three stories, with ladders and water-fed poles. And a walk-through with you before I leave.</p><button class="sk y" data-open="price">Get a price</button></section>
 
-<section class="panel" id="revs"><button class="x" aria-label="Close">×</button><h2>109 five-star reviews</h2><div class="rq" id="rq"></div>
+<section class="panel" id="revs"><button class="x" aria-label="Close">×</button><h2>100 five-star reviews</h2><div class="rq" id="rq"></div>
  <div class="nav2"><button class="sk" id="rp">← back</button><span id="ri" style="font-family:var(--h)"></span><button class="sk" id="rn">next →</button></div></section>
 
 <section class="panel" id="price"><button class="x" aria-label="Close">×</button><h2>Your house next?</h2>
@@ -185,7 +185,7 @@ document.getElementById('skip').onclick=function(){start();openP('about')};
 (function(){var body=document.getElementById('gcBody'),go=document.getElementById('gcGo'),last=false;
 var CARDS={
  review:function(){return '<div class="gk">★ A neighbor says</div><h2>“Your best Google review goes here, word for word.”</h2><p class="who">— Sample review, Google ★★★★★</p><p>Real reviews from your customers fill this card in the final site.</p>'},
- review2:function(){return '<div class="gk">★ Another neighbor</div><h2>“Showed up on time and left the place cleaner than he found it.”</h2><p class="who">— Sample review, Google ★★★★★</p><p>109 five-star reviews and counting.</p>'},
+ review2:function(){return '<div class="gk">★ Another neighbor</div><h2>“Showed up on time and left the place cleaner than he found it.”</h2><p class="who">— Sample review, Google ★★★★★</p><p>100 five-star reviews and counting.</p>'},
  ba:function(){return '<div class="gk">★ Before / after</div><h2>Drag the line</h2><div class="cmp gcmp"><img src="../img/x/bonus-clean.jpg" alt="After"><img class="gd" src="../img/x/bonus-dirty.jpg" alt="Before"><div class="hdl gh"></div><input type="range" min="0" max="100" value="50" aria-label="Before and after"></div><p>Same room, a few minutes apart.</p>'},
  about:function(){return '<div class="gk">★ Meet the owner</div><h2>Hi, I’m Alex</h2><div class="ph"><img src="../img/sergey.jpg" alt="Alex"><img src="../img/ladder.jpg" alt="Alex on a ladder"></div><p>I do every job myself, since 2021. No crews, no call center.</p>'},
  services:function(){return '<div class="gk">★ What I clean</div><h2>Every pane, every track</h2><ul class="svl"><li>Windows inside &amp; out</li><li>Screens washed &amp; rehung</li><li>Tracks &amp; sills wiped</li><li>Gutters cleared by hand</li><li>Storefronts on a schedule</li><li>Up to 3 stories</li></ul>'}
@@ -281,7 +281,7 @@ function rep(t){if(!t||t.length<2)return t;
  .replace(/skprowindowcleaning@gmail\.com|hello@yourcompany\.com/gi,function(m){return cs(m,C.email)})
  .replace(/\(980\) 243-4063|980[-. ]243[-. ]4063|\(555\) 123-4567/g,C.phone)
  .replace(/\bCharlotte\b/gi,function(m){return cs(m,C.city)})
- .replace(/Over 100 Five-Star/g,C.reviews+' Five-Star').replace(/\b2021\b/g,C.year).replace(/\b109\b/g,C.reviews)}
+ .replace(/Over 100 Five-Star/g,C.reviews+' Five-Star').replace(/\b2021\b/g,C.year).replace(/\b(?:100|109)(?= (?:five-star|of them|reviews))/g,C.reviews)}
 var orig=new WeakMap(),busy=false;
 function doNode(n){if(n.nodeType==3){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var o=orig.has(n)?orig.get(n):n.nodeValue;if(!orig.has(n))orig.set(n,o);var v=rep(o);if(n.nodeValue!==v)n.nodeValue=v}
  else if(n.nodeType==1){['alt','title','aria-label','placeholder'].forEach(function(a){if(n.hasAttribute&&n.hasAttribute(a)){var k='data-o-'+a;if(!n.hasAttribute(k))n.setAttribute(k,n.getAttribute(a));n.setAttribute(a,rep(n.getAttribute(k)))}});

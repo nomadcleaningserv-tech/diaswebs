@@ -222,7 +222,7 @@ var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,
 <section class="story" id="story" data-syt data-syb><div class="rv"><div class="k">Our story</div><h2>Hand-cleaned glass, <i>the Charlotte way</i></h2><p>Your Company is owner-run by Alex. Since 2021 he has cleaned Charlotte homes the slow, careful way: by hand, pane by pane, screens and tracks included, then a walk-through in daylight before he leaves.</p><a class="pl" href="#price">Get your price <i>→</i></a></div>
  <div class="arch rv"><img src="../img/sergey.jpg" alt="Alex with a squeegee"></div></section>
 
-<section class="sec" id="reviews" data-syt0 data-syb><div class="k rv">Reviews</div><h2 class="rv">109 reviews, <i>all five stars</i></h2><div class="rg" id="rg"></div></section>
+<section class="sec" id="reviews" data-syt0 data-syb><div class="k rv">Reviews</div><h2 class="rv">100 reviews, <i>all five stars</i></h2><div class="rg" id="rg"></div></section>
 
 <section class="sec ba8" id="ba" data-syt data-syb><div class="k rv">Before / after</div><h2 class="rv">Same window, <i>minutes apart</i></h2>
 <div class="cmpw rv"><div class="cmp"><img id="clean" src="../img/x/park-clean.jpg" alt="After"><img id="dirty" src="../img/x/park-dirty.jpg" alt="Before"><span class="bl b">Before</span><span class="bl a">After</span><div class="hdl" id="hdl"></div><input type="range" id="cmpR" min="0" max="100" value="50" aria-label="Before and after"></div>
@@ -287,7 +287,7 @@ function rep(t){if(!t||t.length<2)return t;
  .replace(/skprowindowcleaning@gmail\.com|hello@yourcompany\.com/gi,function(m){return cs(m,C.email)})
  .replace(/\(980\) 243-4063|980[-. ]243[-. ]4063|\(555\) 123-4567/g,C.phone)
  .replace(/\bCharlotte\b/gi,function(m){return cs(m,C.city)})
- .replace(/Over 100 Five-Star/g,C.reviews+' Five-Star').replace(/\b2021\b/g,C.year).replace(/\b109\b/g,C.reviews)}
+ .replace(/Over 100 Five-Star/g,C.reviews+' Five-Star').replace(/\b2021\b/g,C.year).replace(/\b(?:100|109)(?= (?:five-star|of them|reviews))/g,C.reviews)}
 var orig=new WeakMap(),busy=false;
 function doNode(n){if(n.nodeType==3){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var o=orig.has(n)?orig.get(n):n.nodeValue;if(!orig.has(n))orig.set(n,o);var v=rep(o);if(n.nodeValue!==v)n.nodeValue=v}
  else if(n.nodeType==1){['alt','title','aria-label','placeholder'].forEach(function(a){if(n.hasAttribute&&n.hasAttribute(a)){var k='data-o-'+a;if(!n.hasAttribute(k))n.setAttribute(k,n.getAttribute(a));n.setAttribute(a,rep(n.getAttribute(k)))}});
