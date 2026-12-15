@@ -522,6 +522,19 @@ footer{padding-top:32px;padding-bottom:32px}
 .hs.hs-hide{transform:translateY(calc(-100% - 48px))!important}
 @media(prefers-reduced-motion:reduce){.hs{transition:none!important}}
 #nav.hs-bg{mix-blend-mode:normal;background:#0c0d0f;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#e9e4da;box-shadow:0 1px 0 rgba(233,228,218,.08)}
+
+/* header readability: larger text, scrim instead of blend mode */
+.nav{mix-blend-mode:normal!important;color:#fff}
+.nav::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-36px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.22) 60%,rgba(0,0,0,0));pointer-events:none;z-index:-1;transition:opacity .3s}
+.nav.hs-bg::before{opacity:0}
+.nav .l,.nav .r{font-size:13px!important;letter-spacing:.14em!important;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.nav .l svg,.nav .l img{width:18px!important;height:18px!important}
+.nav .l a,.nav .r>*{min-height:44px;display:inline-flex;align-items:center}
+/* shorter page: less scroll distance on pinned sections (progress is relative, animations keep their order) */
+#hero{height:260vh!important}
+#slides{height:200vh!important}
+@media(min-width:861px){.svc{min-height:56vh!important;padding:6vh var(--pad)!important}}
+@media(max-width:700px){#hero{height:240vh!important}#slides{height:220vh!important}}
 </style></head>
 <body>
 <svg class="grain" aria-hidden="true"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix id="gm" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .075 0"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
