@@ -535,7 +535,20 @@ footer{padding-top:32px;padding-bottom:32px}
 #slides{height:200vh!important}
 @media(min-width:861px){.svc{min-height:56vh!important;padding:6vh var(--pad)!important}}
 @media(max-width:700px){#hero{height:240vh!important}#slides{height:220vh!important}}
-</style></head>
+</style><style id="ptcss">.pt{grid-column:1/-1;margin:14px 0 16px;width:100%}
+.pt-l{font-size:12px;opacity:.75;margin:14px 0 8px;letter-spacing:normal;text-transform:none}
+.pt-l:first-child{margin-top:0}.pt-l em{font-style:normal;opacity:.7}
+.pt input[type=radio]{position:absolute!important;opacity:0;width:1px;height:1px;pointer-events:none;display:inline-block!important}
+.pt label>span{min-height:44px;display:inline-flex!important;align-items:center;box-sizing:border-box}
+.pt input:focus-visible+span,.pt input:focus-visible+label{outline:2px solid currentColor;outline-offset:2px}
+.pt-date{display:block;margin-top:8px;min-height:44px;padding:0 12px;font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;box-sizing:border-box;max-width:240px}
+.pt-date[hidden]{display:none}
+.pt-help{font-size:12px;opacity:.7;margin:10px 0 0;line-height:1.4;text-transform:none;letter-spacing:normal}
+.pt .seg{gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:0}
+.pt .seg label{border-left:0;background:var(--bg2,var(--bg));padding:10px 4px;font-size:13px;line-height:1.25;display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box}
+.pt .seg input:checked+label{background:var(--ink);color:var(--bg)}
+.pt .pt-days{grid-template-columns:repeat(4,1fr)}.pt .pt-tod{grid-template-columns:repeat(3,1fr)}</style>
+</head>
 <body>
 <svg class="grain" aria-hidden="true"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix id="gm" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .075 0"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
 
@@ -723,7 +736,7 @@ footer{padding-top:32px;padding-bottom:32px}
       <label>Screens and tracks <input type="checkbox" id="aSc" checked></label>
       <label>Gutters <input type="checkbox" id="aGu"></label>
     </div>
-    <div class="tot"><div><small>Your estimate</small><div class="v" id="total">$0</div></div><a class="btn solid" id="send" href="sms:+15551234567"><span>Send to Alex</span></a></div>
+    <div class="pt" data-pt data-d01><div class="pt-l">Preferred day <em>(optional)</em></div><div class="seg pt-days" role="radiogroup" aria-label="Preferred day"></div><input type="date" class="pt-date" aria-label="Pick another date" hidden><div class="pt-l">Time of day <em>(optional)</em></div><div class="seg pt-tod" role="radiogroup" aria-label="Time of day"></div><p class="pt-help">Pick a time that works. Alex confirms by text.</p></div> <div class="tot"><div><small>Your estimate</small><div class="v" id="total">$0</div></div><a class="btn solid" id="send" href="sms:+15551234567"><span>Send to Alex</span></a></div>
     <p class="fine">Sample rates for this preview. Alex confirms the final price before the job.</p>
   </form>
 </section>
@@ -1071,5 +1084,23 @@ function open(){return h.classList.contains('open')||!!document.querySelector('[
 function f(){var v=Y(),t=T(),d=ly<0?0:v-ly;ly=v;var bg=v>t;if(bg!==h.classList.contains('hs-bg'))h.classList.toggle('hs-bg',bg);
 if(!bg||open()){acc=0;h.classList.remove('hs-hide')}else if(d){acc=(d>0)===(acc>0)?acc+d:d;if(acc>14)h.classList.add('hs-hide');else if(acc<-10)h.classList.remove('hs-hide')}
 requestAnimationFrame(f)}requestAnimationFrame(f)})();</script>
+<script id="ptjs">(function(){var box=document.querySelector('[data-pt]');if(!box)return;
+var D01=box.hasAttribute('data-d01'),days=box.querySelector('.pt-days'),tod=box.querySelector('.pt-tod'),dt=box.querySelector('.pt-date'),last={};
+function chip(name,val,txt,i){if(D01){var id='pt'+name+i;return '<input type="radio" name="'+name+'" id="'+id+'" value="'+val+'"><label for="'+id+'">'+txt+'</label>'}return '<label><input type="radio" name="'+name+'" value="'+val+'"><span>'+txt+'</span></label>'}
+function fmt(d,c){var w=d.toLocaleDateString('en-US',{weekday:'short'}),m=d.toLocaleDateString('en-US',{month:'short'});return w+(c?', ':' ')+m+' '+d.getDate()}
+var t=new Date();t.setHours(12,0,0,0);var h='',n=0,k=1,first=null;while(n<7){var d=new Date(t);d.setDate(t.getDate()+k++);if(d.getDay()===0)continue;if(!first)first=d;h+=chip('ptd',d.toISOString().slice(0,10),fmt(d,1),n);n++}
+h+=chip('ptd','other','Other date',7);days.innerHTML=h;
+tod.innerHTML=[['morning','Morning'],['afternoon','Afternoon'],['evening','Evening']].map(function(x,i){return chip('ptt',x[0],x[1],i)}).join('');
+dt.min=first.toISOString().slice(0,10);
+try{var c=getComputedStyle(box).color.match(/\d+/g);if(c&&(+c[0]*.3+ +c[1]*.59+ +c[2]*.11)>140)dt.style.colorScheme='dark'}catch(e){}
+function val(nm){var r=box.querySelector('input[name='+nm+']:checked');return r?r.value:''}
+function pref(){var dv=val('ptd'),tv=val('ptt'),ds='';if(dv==='other'){if(dt.value){var p=dt.value.split('-');ds=fmt(new Date(+p[0],+p[1]-1,+p[2],12),0)}}else if(dv){var q=dv.split('-');ds=fmt(new Date(+q[0],+q[1]-1,+q[2],12),0)}return [ds,tv].filter(Boolean).join(', ')}
+function upd(){var a=document.getElementById('send');if(!a)return;var hr=a.getAttribute('href')||'',i=hr.indexOf('body=');if(i<0)return;var b;try{b=decodeURIComponent(hr.slice(i+5))}catch(e){return}
+b=b.replace(/\s*Preferred: [^.]*\.$/,' When are you free?');var p=pref();if(p){b=/When are you free\?/.test(b)?b.replace('When are you free?','Preferred: '+p+'.'):b+' Preferred: '+p+'.'}a.setAttribute('href',hr.slice(0,i+5)+encodeURIComponent(b))}
+box.addEventListener('click',function(e){var r=e.target;if(!r||r.type!=='radio')return;if(last[r.name]===r.value){r.checked=false;last[r.name]=''}else last[r.name]=r.value;dt.hidden=val('ptd')!=='other';if(!dt.hidden&&e.isTrusted)setTimeout(function(){try{dt.focus()}catch(x){}},50);setTimeout(upd,0)});
+dt.addEventListener('change',upd);dt.addEventListener('input',upd);
+var f=box.closest('form');if(f){f.addEventListener('input',function(){setTimeout(upd,0)});f.addEventListener('change',function(){setTimeout(upd,0)})}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#send'))upd()},true);
+setTimeout(upd,500)})();</script>
 </body>
 </html>

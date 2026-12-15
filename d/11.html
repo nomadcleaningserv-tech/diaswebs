@@ -275,7 +275,17 @@ header.hs-bg{background:#efe6da;-webkit-backdrop-filter:blur(14px);backdrop-filt
 @media(max-width:700px){.wall .fp{width:20vw!important}.wall .bk{margin-top:26px}.wall .bk b{font-size:17px;padding:16px 26px}}
 
 @media(max-width:860px){.hero h1{bottom:calc(94px + env(safe-area-inset-bottom))!important}}
-</style></head><body><script id="smooth3">(function(){
+</style><style id="ptcss">.pt{grid-column:1/-1;margin:14px 0 16px;width:100%}
+.pt-l{font-size:12px;opacity:.75;margin:14px 0 8px;letter-spacing:normal;text-transform:none}
+.pt-l:first-child{margin-top:0}.pt-l em{font-style:normal;opacity:.7}
+.pt input[type=radio]{position:absolute!important;opacity:0;width:1px;height:1px;pointer-events:none;display:inline-block!important}
+.pt label>span{min-height:44px;display:inline-flex!important;align-items:center;box-sizing:border-box}
+.pt input:focus-visible+span,.pt input:focus-visible+label{outline:2px solid currentColor;outline-offset:2px}
+.pt-date{display:block;margin-top:8px;min-height:44px;padding:0 12px;font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;box-sizing:border-box;max-width:240px}
+.pt-date[hidden]{display:none}
+.pt-help{font-size:12px;opacity:.7;margin:10px 0 0;line-height:1.4;text-transform:none;letter-spacing:normal}
+</style>
+</head><body><script id="smooth3">(function(){
 /* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
 var G=new Map(),MV=0;window.__VY=scrollY;
@@ -343,7 +353,7 @@ var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,
  <form class="f" onsubmit="return false"><div class="ln"><span>Windows</span><b id="winOut">18</b></div><input type="range" id="win" min="4" max="60" value="18" aria-label="Windows">
   <div class="ln"><span>Stories</span><div class="pl"><label><input type="radio" name="st" value="1" checked><span>One</span></label><label><input type="radio" name="st" value="2"><span>Two</span></label><label><input type="radio" name="st" value="3"><span>Three</span></label></div></div>
   <div class="ln"><span>Add</span><div class="pl"><label><input type="checkbox" id="aIn" checked><span>Inside</span></label><label><input type="checkbox" id="aSc" checked><span>Screens</span></label><label><input type="checkbox" id="aGu"><span>Gutters</span></label></div></div>
-  <div class="tot"><b id="total">$0</b><a class="cta" id="send" href="sms:+15551234567"><b>Send to Alex<span class="ar11" aria-hidden="true">→</span></b></a></div><p style="font-size:12px;opacity:.6;margin-top:10px">Sample rates for this preview</p></form></section>
+  <div class="pt" data-pt><div class="pt-l">Preferred day <em>(optional)</em></div><div class="pl pt-days" role="radiogroup" aria-label="Preferred day"></div><input type="date" class="pt-date" aria-label="Pick another date" hidden><div class="pt-l">Time of day <em>(optional)</em></div><div class="pl pt-tod" role="radiogroup" aria-label="Time of day"></div><p class="pt-help">Pick a time that works. Alex confirms by text.</p></div> <div class="tot"><b id="total">$0</b><a class="cta" id="send" href="sms:+15551234567"><b>Send to Alex<span class="ar11" aria-hidden="true">→</span></b></a></div><p style="font-size:12px;opacity:.6;margin-top:10px">Sample rates for this preview</p></form></section>
 
 <footer data-syf><div class="f11"><div class="f11g"><div><div class="lg">Charlotte by SK</div><p>The owner-run window cleaner of Charlotte, NC. Every pane by hand, since 2021.</p></div>
 <div><h6>Contact</h6><a href="tel:+15551234567">(555) 123-4567</a><a href="sms:+15551234567">Text Alex</a><a href="mailto:hello@yourcompany.com">hello@yourcompany.com</a></div>
@@ -433,4 +443,22 @@ function f(){var v=Y(),t=T(),d=ly<0?0:v-ly;ly=v;var bg=v>t;if(bg!==h.classList.c
 if(!bg||open()){acc=0;h.classList.remove('hs-hide')}else if(d){acc=(d>0)===(acc>0)?acc+d:d;if(acc>14)h.classList.add('hs-hide');else if(acc<-10)h.classList.remove('hs-hide')}
 requestAnimationFrame(f)}requestAnimationFrame(f)})();</script>
 <script>/* vertical ladder photo on phones */(function(){if(window.__LEAD||innerWidth>=760)return;var i=document.querySelector('#heroImg');if(i&&/img\/ladder\.jpg$/.test(i.getAttribute('src')||''))i.setAttribute('src','../img/x/ladder-v.jpg')})();</script>
+<script id="ptjs">(function(){var box=document.querySelector('[data-pt]');if(!box)return;
+var D01=box.hasAttribute('data-d01'),days=box.querySelector('.pt-days'),tod=box.querySelector('.pt-tod'),dt=box.querySelector('.pt-date'),last={};
+function chip(name,val,txt,i){if(D01){var id='pt'+name+i;return '<input type="radio" name="'+name+'" id="'+id+'" value="'+val+'"><label for="'+id+'">'+txt+'</label>'}return '<label><input type="radio" name="'+name+'" value="'+val+'"><span>'+txt+'</span></label>'}
+function fmt(d,c){var w=d.toLocaleDateString('en-US',{weekday:'short'}),m=d.toLocaleDateString('en-US',{month:'short'});return w+(c?', ':' ')+m+' '+d.getDate()}
+var t=new Date();t.setHours(12,0,0,0);var h='',n=0,k=1,first=null;while(n<7){var d=new Date(t);d.setDate(t.getDate()+k++);if(d.getDay()===0)continue;if(!first)first=d;h+=chip('ptd',d.toISOString().slice(0,10),fmt(d,1),n);n++}
+h+=chip('ptd','other','Other date',7);days.innerHTML=h;
+tod.innerHTML=[['morning','Morning'],['afternoon','Afternoon'],['evening','Evening']].map(function(x,i){return chip('ptt',x[0],x[1],i)}).join('');
+dt.min=first.toISOString().slice(0,10);
+try{var c=getComputedStyle(box).color.match(/\d+/g);if(c&&(+c[0]*.3+ +c[1]*.59+ +c[2]*.11)>140)dt.style.colorScheme='dark'}catch(e){}
+function val(nm){var r=box.querySelector('input[name='+nm+']:checked');return r?r.value:''}
+function pref(){var dv=val('ptd'),tv=val('ptt'),ds='';if(dv==='other'){if(dt.value){var p=dt.value.split('-');ds=fmt(new Date(+p[0],+p[1]-1,+p[2],12),0)}}else if(dv){var q=dv.split('-');ds=fmt(new Date(+q[0],+q[1]-1,+q[2],12),0)}return [ds,tv].filter(Boolean).join(', ')}
+function upd(){var a=document.getElementById('send');if(!a)return;var hr=a.getAttribute('href')||'',i=hr.indexOf('body=');if(i<0)return;var b;try{b=decodeURIComponent(hr.slice(i+5))}catch(e){return}
+b=b.replace(/\s*Preferred: [^.]*\.$/,' When are you free?');var p=pref();if(p){b=/When are you free\?/.test(b)?b.replace('When are you free?','Preferred: '+p+'.'):b+' Preferred: '+p+'.'}a.setAttribute('href',hr.slice(0,i+5)+encodeURIComponent(b))}
+box.addEventListener('click',function(e){var r=e.target;if(!r||r.type!=='radio')return;if(last[r.name]===r.value){r.checked=false;last[r.name]=''}else last[r.name]=r.value;dt.hidden=val('ptd')!=='other';if(!dt.hidden&&e.isTrusted)setTimeout(function(){try{dt.focus()}catch(x){}},50);setTimeout(upd,0)});
+dt.addEventListener('change',upd);dt.addEventListener('input',upd);
+var f=box.closest('form');if(f){f.addEventListener('input',function(){setTimeout(upd,0)});f.addEventListener('change',function(){setTimeout(upd,0)})}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#send'))upd()},true);
+setTimeout(upd,500)})();</script>
 </body></html>
