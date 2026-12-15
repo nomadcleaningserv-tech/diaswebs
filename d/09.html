@@ -211,6 +211,14 @@ header.hs-bg{mix-blend-mode:normal;background:#fdf7ec;-webkit-backdrop-filter:bl
 
 /* hero CTA + phone */
 .arch .tx .hcta{font:500 15px/1 var(--f)!important;padding:16px 22px!important;min-height:48px}.htel9{display:inline-flex;align-items:center;min-height:44px;margin:24px 0 0 22px;font:500 16px var(--f);color:inherit;border-bottom:1px solid currentColor;vertical-align:middle}@media(max-width:600px){.htel9{display:flex;justify-content:center;width:max-content;margin:14px auto 0}}
+
+/* reviews: one consistent style */
+.lg8 .f1,.lg8 .f2,.lg8 .f3,.lg8 .f4{font:400 26px/1.15 var(--s)!important;font-style:normal!important;letter-spacing:-.01em!important;text-transform:none!important}
+@media(max-width:860px){.lg8 .f1,.lg8 .f2,.lg8 .f3,.lg8 .f4{font-size:20px!important}}
+/* header logo: color follows the section under it (no blend mode) */
+header:not(.hs-bg){mix-blend-mode:normal!important;transition:color .3s}
+header.ondk:not(.hs-bg){color:#fff}
+header.onlt:not(.hs-bg){color:var(--ink)}
 </style></head><body><script id="smooth3">(function(){
 /* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
@@ -263,7 +271,7 @@ var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,
 
 <section class="press2" id="words" data-syt data-syb><h2 class="rv">In their words</h2><div class="lg8" id="lg8"></div></section>
 
-<section class="real" data-syt data-syb><h2 class="rv">Real glass, real clear.</h2><p class="rv">All the windows you love, just cleaned the careful way.</p>
+<section class="real" data-syt data-syb><h2 class="rv">Real glass. Real clear.</h2><p class="rv">All the windows you love, just cleaned the careful way.</p>
  <div class="stack"><img class="rv" src="../img/foyer.jpg" alt=""><img class="rv" src="../img/brick.jpg" alt=""><img class="rv" src="../img/siding.jpg" alt=""></div></section>
 
 <section class="fut" id="fut"><img id="futi" src="../img/tall.jpg" alt=""><h2><span><i>The view</i></span><span><i>looks clearer.</i></span></h2></section>
@@ -295,7 +303,7 @@ function sc(){var H=innerHeight,W=innerWidth,r=__vr(arch),p=Math.max(0,Math.min(
  scenes.forEach(function(s){var b=__vr(s),q=Math.max(0,Math.min(1,(H*.7-b.top)/(b.height*.6)));
   var it=s.querySelectorAll('.sitem'),N=it.length;it.forEach(function(e,i){e.classList.toggle('on',q>.08+i*(.62/N))})})}
 addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);sc();
-var R=[["Sample review 1", "Google", "Your best Google review goes here, word for word, with the customer’s first name."], ["Sample review 2", "Google", "Real reviews from your own customers fill this spot. They sell better than any headline."], ["Sample review 3", "Google", "Paste a review that mentions how careful you were with the home."], ["Sample review 4", "Google", "A short review about showing up on time and leaving the place clean."], ["Sample review 5", "Google", "A review that names a specific job: number of windows, tall glass, screens."], ["Sample review 6", "Google", "Customers who booked you twice: their words go here."], ["Sample review 7", "Google", "A review mentioning a fair price and a friendly owner."], ["Sample review 8", "Google", "Your longest five-star review can sit here and still look clean."], ["Sample review 9", "Google", "Your best Google review goes here, word for word, with the customer’s first name."], ["Sample review 10", "Google", "Real reviews from your own customers fill this spot. They sell better than any headline."], ["Sample review 11", "Google", "Paste a review that mentions how careful you were with the home."], ["Sample review 12", "Google", "A short review about showing up on time and leaving the place clean."], ["Sample review 13", "Google", "A review that names a specific job: number of windows, tall glass, screens."], ["Sample review 14", "Google", "Customers who booked you twice: their words go here."], ["Sample review 15", "Google", "A review mentioning a fair price and a friendly owner."], ["Sample review 16", "Google", "Your longest five-star review can sit here and still look clean."]];var L=[[0,'f1'],[1,'f2'],[2,'f3'],[3,'f4'],[4,'f2'],[5,'f1'],[13,'f4'],[11,'f3']];document.getElementById('lg8').innerHTML=L.map(function(x){var r=R[x[0]];return '<div class="rv '+x[1]+'">“'+r[2].split(/[.!,]/)[0].split(' ').slice(0,5).join(' ')+'”<b>'+r[0]+'</b></div>'}).join('');
+var R=[["Sample review 1", "Google", "Your best Google review goes here, word for word, with the customer’s first name."], ["Sample review 2", "Google", "Real reviews from your own customers fill this spot. They sell better than any headline."], ["Sample review 3", "Google", "Paste a review that mentions how careful you were with the home."], ["Sample review 4", "Google", "A short review about showing up on time and leaving the place clean."], ["Sample review 5", "Google", "A review that names a specific job: number of windows, tall glass, screens."], ["Sample review 6", "Google", "Customers who booked you twice: their words go here."], ["Sample review 7", "Google", "A review mentioning a fair price and a friendly owner."], ["Sample review 8", "Google", "Your longest five-star review can sit here and still look clean."], ["Sample review 9", "Google", "Your best Google review goes here, word for word, with the customer’s first name."], ["Sample review 10", "Google", "Real reviews from your own customers fill this spot. They sell better than any headline."], ["Sample review 11", "Google", "Paste a review that mentions how careful you were with the home."], ["Sample review 12", "Google", "A short review about showing up on time and leaving the place clean."], ["Sample review 13", "Google", "A review that names a specific job: number of windows, tall glass, screens."], ["Sample review 14", "Google", "Customers who booked you twice: their words go here."], ["Sample review 15", "Google", "A review mentioning a fair price and a friendly owner."], ["Sample review 16", "Google", "Your longest five-star review can sit here and still look clean."]];var L=[[0,'f1'],[1,'f2'],[2,'f3'],[3,'f4'],[4,'f2'],[5,'f1'],[13,'f4'],[11,'f3']];document.getElementById('lg8').innerHTML=L.map(function(x){var r=R[x[0]];return '<div class="rv '+x[1]+'">“'+(function(t){t=t.split(/[.!?]/)[0];var w=t.split(' ');t=w.length>7?w.slice(0,7).join(' ')+'…':t;return t.replace(/[,:;]+(…?)$/,'$1')})(r[2])+'”<b>'+r[0]+'</b></div>'}).join('');
 var fut=document.getElementById('fut'),futi=document.getElementById('futi');new IntersectionObserver(function(e){if(e[0].isIntersecting)fut.classList.add('vis')},{threshold:.4}).observe(fut);addEventListener('scroll',function(){var r=__vr(fut);futi.style.transform='translateY('+(-(innerHeight-r.top)/(innerHeight+r.height)*12)+'%)'},{passive:true});
 (document.getElementById('pr')||{}).innerHTML=[0,2,13].map(function(i){var r=R[i];return '<div class="rv"><p>“'+r[2]+'”</p><b>'+r[0]+' · Google</b></div>'}).join('');
 (function(){var RATE_OUT=7,RATE_IN=5,RATE_SCREEN=2,GUTTERS=120,MIN=150,STORY={1:1,2:1.15,3:1.35};
@@ -361,4 +369,11 @@ function f(){var v=Y(),t=T(),d=ly<0?0:v-ly;ly=v;var bg=v>t;if(bg!==h.classList.c
 if(!bg||open()){acc=0;h.classList.remove('hs-hide')}else if(d){acc=(d>0)===(acc>0)?acc+d:d;if(acc>14)h.classList.add('hs-hide');else if(acc<-10)h.classList.remove('hs-hide')}
 requestAnimationFrame(f)}requestAnimationFrame(f)})();</script>
 <script>/* vertical ladder photo on phones */(function(){if(window.__LEAD||innerWidth>=760)return;var i=document.querySelector('#sc1>img');if(i&&/img\/ladder\.jpg$/.test(i.getAttribute('src')||''))i.setAttribute('src','../img/x/ladder-v.jpg')})();</script>
+<script>/* header color by section under it */(function(){var h=document.querySelector('body>header');if(!h)return;
+function lum(c){var m=c.match(/[\d.]+/g);if(!m)return null;if(m.length>3&&+m[3]<.5)return null;return (.2126*m[0]+.7152*m[1]+.0722*m[2])/255}
+function check(){if(!h.classList.contains('hs-bg')){var r=h.querySelector('.lg')||h;var b=r.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
+ var els=document.elementsFromPoint(x,y).filter(function(e){return !h.contains(e)});var dark=false;
+ for(var i=0;i<els.length;i++){var e=els[i];if(e.tagName=='IMG'||e.tagName=='VIDEO'||e.tagName=='CANVAS'){dark=true;break}var cs=getComputedStyle(e);if(cs.backgroundImage&&cs.backgroundImage.indexOf('url(')>=0){dark=true;break}var L=lum(cs.backgroundColor);if(L!==null){dark=L<.5;break}}
+ h.classList.toggle('ondk',dark);h.classList.toggle('onlt',!dark)}setTimeout(check,150)}
+check()})();</script>
 </body></html>
