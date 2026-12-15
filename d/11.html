@@ -247,6 +247,16 @@ body:has(.drw11.on) header{color:var(--ink)}
 .hs.hs-hide{transform:translateY(calc(-100% - 48px))!important}
 @media(prefers-reduced-motion:reduce){.hs{transition:none!important}}
 header.hs-bg{background:#efe6da;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);border-radius:999px;padding:6px 8px;box-shadow:0 6px 24px rgba(28,26,31,.08)}
+
+/* mobile sticky bottom bar */
+.sbar{display:none}
+@media(max-width:860px){
+ .sbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 12px calc(10px + env(safe-area-inset-bottom));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+ .sbar a{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;text-decoration:none;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .sbar{background:var(--bg);border-top:1px solid rgba(28,26,31,.1)}.sbar a{border-radius:40px;font:500 14px var(--f);background:#fff;color:var(--ink)}.sbar a.p{background:var(--coral);color:var(--ink)}body:has(#hb11[aria-expanded="true"]) .sbar{transform:translateY(110%)}
+}
 </style></head><body><script id="smooth3">(function(){
 /* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
@@ -354,7 +364,8 @@ function setC(){dirty.style.clipPath='inset(0 '+(100-cr.value)+'% 0 0)';if(hdl)h
 document.querySelectorAll('[data-dirty]').forEach(function(b){(new Image()).src=b.dataset.dirty;b.addEventListener('click',function(){document.querySelectorAll('[data-dirty]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});clean.src=b.dataset.src;dirty.src=b.dataset.dirty;cr.value=50;setC()})});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();var t0=performance.now();(function sw(t){var k=(t-t0)/2000;if(k>1){cr.value=50;setC();return}cr.value=50+Math.sin(k*Math.PI*2)*24;setC();requestAnimationFrame(sw)})(t0)}},{threshold:.5}).observe(cr.parentNode)})();
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})})();
-</script><script>(function(){
+</script><div class="sbar" role="navigation" aria-label="Quick contact"><a href="tel:+15551234567">Call</a><a class="p" href="#book">Get a price</a></div>
+<script>(function(){
 var TH=false;var D={name:'Your Company',owner:'Alex',phone:'(555) 123-4567',city:'Charlotte',email:'hello@yourcompany.com',year:'2020',reviews:'100'};
 var C={};
 function cfg(){var c={};try{var h=decodeURIComponent(location.hash.slice(1));if(h)c=JSON.parse(h)}catch(e){}TH=!!c.thumb;C={};for(var k in D)C[k]=(c[k]&&String(c[k]).trim())||D[k];

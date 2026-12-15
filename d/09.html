@@ -198,6 +198,16 @@ a[href^="tel:"],a[href^="sms:"]{white-space:nowrap}
 .hs.hs-hide{transform:translateY(calc(-100% - 48px))!important}
 @media(prefers-reduced-motion:reduce){.hs{transition:none!important}}
 header.hs-bg{mix-blend-mode:normal;background:#fdf7ec;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 rgba(42,33,24,.08)}
+
+/* mobile sticky bottom bar */
+.sbar{display:none}
+@media(max-width:860px){
+ .sbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 12px calc(10px + env(safe-area-inset-bottom));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+ .sbar a{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;text-decoration:none;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .sbar{background:var(--cr);border-top:1px solid rgba(42,33,24,.12)}.sbar a{border-radius:3px;font:500 13px var(--f);border:1px solid var(--ink);color:var(--ink)}.sbar a.p{background:var(--ink);color:var(--cr)}
+}
 </style></head><body><script id="smooth3">(function(){
 /* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
@@ -272,6 +282,7 @@ var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,
  <div><h6>Area</h6><span>Charlotte</span><span>Matthews</span><span>Mint Hill</span><span>Huntersville</span></div>
  <div><h6>Hours</h6><span>Mon–Sat</span><span>8am – 6pm</span></div></div>
  <div class="big">sk</div><div class="leg"><span>©Your Company 2026.</span><span>Preview concept made for SK, not the official site yet.</span></div></div></footer>
+<div class="sbar" role="navigation" aria-label="Quick contact"><a href="tel:+15551234567">Call</a><a class="p" href="#price">Get your price</a></div>
 <script>
 var aim=document.getElementById('aim'),arch=document.querySelector('.arch'),atx=document.getElementById('atx');
 var paths=[].slice.call(document.querySelectorAll('[data-l]'));paths.forEach(function(p){p._L=p.getTotalLength();p.style.strokeDasharray=p.classList.contains('d')?'6 7':p._L;if(!p.classList.contains('d'))p.style.strokeDashoffset=p._L});

@@ -210,6 +210,16 @@ button.vt{background:none;color:var(--c);cursor:pointer;font:400 11px var(--f)}
 .acc3 p{padding:0 0 24px;font-size:16px;line-height:1.6;max-width:640px}
 .scene{will-change:auto!important}
 @media(max-width:700px){.bubs-all .bub:nth-child(n+9){display:none}}
+
+/* mobile sticky bottom bar */
+.sbar{display:none}
+@media(max-width:860px){
+ .sbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 12px calc(10px + env(safe-area-inset-bottom));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+ .sbar a{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;text-decoration:none;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .sbar{background:var(--c);border-top:1.5px solid rgba(244,239,230,.25)}.sbar a{border-radius:16px;font:500 12px var(--f);letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--cr);color:var(--cr)}.sbar a.p{background:var(--cr);color:var(--c)}
+}
 </style></head><body><script id="smooth3">(function(){
 /* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
@@ -302,6 +312,7 @@ var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,
 
 <footer data-syf><div class="fcols"><div><h6>Navigation</h6><a href="#services">Services</a><br><a href="#people">My people</a><br><a href="#ba">Before / after</a><br><a href="#contact">Estimate</a></div><div><h6>Areas</h6>Charlotte<br>Matthews<br>Mint Hill<br>Huntersville</div><div><h6>Contact</h6><a href="tel:+15551234567">(555) 123-4567</a><br><a href="mailto:hello@yourcompany.com">hello@yourcompany.com</a></div><p class="r">2026 © Your Company. Owner-run in Charlotte, NC.<br><br>Preview concept made for SK, not the official site yet.</p></div>
  <div class="big"><small>SK</small>Clean</div><div class="reg">S</div></footer>
+<div class="sbar" role="navigation" aria-label="Quick contact"><a href="tel:+15551234567">Call</a><a class="p" href="#contact">Get my price</a></div>
 <script>
 document.querySelectorAll('.bubs').forEach(function(b){var n=+b.dataset.n;for(var i=0;i<n;i++){var s=document.createElement('span'),z=18+Math.random()*70;s.className='bub';s.style.width=s.style.height=z+'px';s.style.left=Math.random()*96+'%';s.style.top=(80+Math.random()*60)+'%';s.style.animationDuration=(9+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*18)+'s';b.appendChild(s)}});
 (function(){var cs=[].slice.call(document.querySelectorAll('#svcCards .card'));cs.forEach(function(c){function pop(){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}c.addEventListener('click',pop);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pop()}})});

@@ -425,9 +425,9 @@ footer a{color:var(--mute)}
   .final .top{top:13vh}
   .final .trio .s{width:24vw}.final .trio .c{width:38vw}
   .final .trio{bottom:11vh;gap:2vw}
-  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;gap:8px;transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.8,.1,1)}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:60;gap:8px;transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.8,.1,1)}
   .mbar.show{transform:none}
-  .mbar a{height:52px;background:var(--bg)}
+  .mbar a{height:52px;background:var(--bg)} body{padding-bottom:calc(72px + env(safe-area-inset-bottom))} html{scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .mbar a.solid{background:var(--ink)}
   footer{padding-bottom:96px}
 }

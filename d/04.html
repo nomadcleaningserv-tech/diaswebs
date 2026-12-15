@@ -222,6 +222,16 @@ a[href^="tel:"],a[href^="sms:"]{white-space:nowrap}
 .hs.hs-hide{transform:translateY(calc(-100% - 48px))!important}
 @media(prefers-reduced-motion:reduce){.hs{transition:none!important}}
 header.hs-bg{background:#0d0f1c;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff}header.hs-bg.light{background:#fff;color:#111}
+
+/* mobile sticky bottom bar */
+.sbar{display:none}
+@media(max-width:860px){
+ .sbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 12px calc(10px + env(safe-area-inset-bottom));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+ .sbar a{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;text-decoration:none;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .sbar{background:var(--navy);border-top:1px solid rgba(255,255,255,.12)}.sbar a{border-radius:60px;font:600 13px var(--f);border:1px solid rgba(255,255,255,.6);color:#fff}.sbar a.p{background:#fff;color:#111;border-color:#fff}
+}
 </style></head><body><script id="smooth3">(function(){
 /* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
@@ -295,6 +305,7 @@ var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,
  <div><ul><li>Charlotte</li><li>Matthews</li><li>Mint Hill</li></ul><span class="lab">Contact</span><ul class="mut"><li><a href="tel:+15551234567">(555) 123-4567</a></li><li><a href="mailto:hello@yourcompany.com">Email</a></li></ul></div>
  <div><ul><li>Reviews</li><li>Pricing</li></ul></div></div>
  <div class="leg"><span>©Your Company 2026</span><span>Preview concept made for SK, not the official site yet.</span></div></footer>
+<div class="sbar" role="navigation" aria-label="Quick contact"><a href="tel:+15551234567">Call</a><a class="p" href="#price">Get your price</a></div>
 <script>
 /* intro: rain hits the glass, a squeegee wipes it clear, then the page moves on */
 (function(){var cv=document.getElementById('rain'),ctx=cv.getContext('2d'),img=new Image(),blur=document.createElement('canvas'),bx=blur.getContext('2d'),sharp=document.createElement('canvas'),sx=sharp.getContext('2d'),mask=document.createElement('canvas'),kx=mask.getContext('2d'),mix=document.createElement('canvas'),mx=mix.getContext('2d');

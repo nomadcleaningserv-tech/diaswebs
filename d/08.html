@@ -160,6 +160,16 @@ a[href^="tel:"],a[href^="sms:"]{white-space:nowrap}
 .hs.hs-hide{transform:translateY(calc(-100% - 48px))!important}
 @media(prefers-reduced-motion:reduce){.hs{transition:none!important}}
 header.hs-bg{background:#fbf1e8!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);min-height:92px;box-shadow:0 1px 0 rgba(29,49,87,.08)}
+
+/* mobile sticky bottom bar */
+.sbar{display:none}
+@media(max-width:860px){
+ .sbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 12px calc(10px + env(safe-area-inset-bottom));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+ .sbar a{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;text-decoration:none;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .sbar{background:var(--cr);border-top:1px solid rgba(29,49,87,.12)}.sbar a{border-radius:30px;font:600 11px var(--f);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--dome);color:var(--dome)}.sbar a.p{background:var(--or);border-color:var(--or);color:#fff}body:has(#hb8[aria-expanded="true"]) .sbar{transform:translateY(110%)}
+}
 </style></head><body><script id="smooth3">(function(){
 /* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
@@ -220,6 +230,7 @@ var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,
   <div class="tot"><b id="total">$0</b><a class="pl" id="send" href="sms:+15551234567">Send to Alex <i>→</i></a></div><p class="fine">Sample rates for this preview. Alex confirms the final price.</p></form></div></section>
 
 <footer data-syf><h2 class="rv">Let the <i>light</i> in</h2><div class="fg"><a href="tel:+15551234567">(555) 123-4567</a><a href="mailto:hello@yourcompany.com">Email Alex</a><span>Charlotte · Matthews · Mint Hill</span></div><p class="leg">Your Company · Preview concept made for SK, not the official site yet.</p></footer>
+<div class="sbar" role="navigation" aria-label="Quick contact"><a href="tel:+15551234567">Call</a><a class="p" href="#price">Get a price</a></div>
 <script>
 var S=[["Windows","Inside & out","#e86f3a","../img/ladder.jpg","Glass, frames and sills, by hand, one to three stories."],["Screens","& tracks","#3a7f6d","../img/bonus.jpg","Washed, wiped and back in place every visit."],["Gutters","Cleared by hand","#b0453f","../img/roof.jpg","Rain runs off the way it should. The mess leaves with us."],["High glass","Up to 3 stories","#2f5ea8","../img/stone.jpg","Ladders and water-fed poles for foyers and gables."],["Storefronts","Monthly","#7a4fa0","../img/sergey.jpg","Regular visits around your opening hours."],["New builds","Dust & stickers","#c48a1c","../img/foyer.jpg","Construction dust off before you move in."],["Bath views","Outside glass","#2d8a9e","../img/bath.jpg","The picture window you actually look through."],["Brick homes","Every pane","#8a5a2b","../img/brick.jpg","Painted brick, black frames, no streaks."]];
 var box=document.getElementById('items');box.innerHTML=S.map(function(s){return '<div class="item"><div class="win" style="--c:'+s[2]+'"><div class="gl"><img src="'+s[3]+'" alt=""></div><div class="x"></div><div class="lb"><b>'+s[0]+'</b><small>'+s[1]+'</small></div></div></div>'}).join('');

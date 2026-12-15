@@ -189,6 +189,16 @@ button:hover .arw.dn{width:1px;height:22px}
 .hs.hs-hide{transform:translateY(calc(-100% - 48px))!important}
 @media(prefers-reduced-motion:reduce){.hs{transition:none!important}}
 body.sc nav.top .r{background:var(--bl)!important}nav.top.hs-bg{background:var(--bl);border-radius:6px;box-shadow:0 0 0 6px var(--bl)}body.sc nav.top .r:hover{background:var(--ink)!important;color:var(--bl)}
+
+/* mobile sticky bottom bar */
+.sbar{display:none}
+@media(max-width:860px){
+ .sbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 12px calc(10px + env(safe-area-inset-bottom));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+ .sbar a{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;text-decoration:none;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .sbar{background:var(--bl);border-top:1px solid rgba(20,33,43,.15)}.sbar a{border-radius:999px;font:400 12px var(--f);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);color:var(--ink)}.sbar a.p{background:var(--ink);color:var(--bl)}
+}
 </style></head><body><script id="smooth3">(function(){
 /* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
@@ -255,6 +265,7 @@ var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,
 <footer><div class="fl"><div><a href="#studio">Studio</a><a href="#projects">Homes</a><a href="#promo">Services</a></div><div><a href="#dear">Dear Alex</a><a href="#reviews">Reviews</a><a href="#contact">Get an Estimate</a></div><div><a>Text</a><a href="sms:+15551234567">(555) 123-4567</a></div><div><a>Email</a><a href="mailto:hello@yourcompany.com">hello@yourcompany.com</a></div></div>
  <div class="fb"><div>Charlotte, NC<br>+ Matthews, Mint Hill</div><div>Huntersville<br>+ Lake Norman</div><div></div><div>Preview concept made for SK,<br>not the official site yet</div></div>
  <div class="leg"><span>© Your Company 2026 &nbsp; All rights reserved</span><span>Owner-run since 2021</span></div></footer>
+<div class="sbar" role="navigation" aria-label="Quick contact"><a href="tel:+15551234567">Call</a><a class="p" href="#contact">Get an Estimate</a></div>
 <script>
 var R=[["Sample review 1", "Google", "Your best Google review goes here, word for word, with the customer’s first name."], ["Sample review 2", "Google", "Real reviews from your own customers fill this spot. They sell better than any headline."], ["Sample review 3", "Google", "Paste a review that mentions how careful you were with the home."], ["Sample review 4", "Google", "A short review about showing up on time and leaving the place clean."], ["Sample review 5", "Google", "A review that names a specific job: number of windows, tall glass, screens."], ["Sample review 6", "Google", "Customers who booked you twice: their words go here."], ["Sample review 7", "Google", "A review mentioning a fair price and a friendly owner."], ["Sample review 8", "Google", "Your longest five-star review can sit here and still look clean."], ["Sample review 9", "Google", "Your best Google review goes here, word for word, with the customer’s first name."], ["Sample review 10", "Google", "Real reviews from your own customers fill this spot. They sell better than any headline."], ["Sample review 11", "Google", "Paste a review that mentions how careful you were with the home."], ["Sample review 12", "Google", "A short review about showing up on time and leaving the place clean."], ["Sample review 13", "Google", "A review that names a specific job: number of windows, tall glass, screens."], ["Sample review 14", "Google", "Customers who booked you twice: their words go here."], ["Sample review 15", "Google", "A review mentioning a fair price and a friendly owner."], ["Sample review 16", "Google", "Your longest five-star review can sit here and still look clean."]];document.getElementById('rvw').innerHTML=[0,2,13].map(function(i){return '<div class="rv"><p>“'+R[i][2]+'”</p><small>'+R[i][0]+' · Google</small></div>'}).join('');
 var wm=document.querySelector('.wm');function fit(){wm.style.fontSize='20px';var w=wm.scrollWidth,W=wm.parentNode.clientWidth;wm.style.fontSize=(20*W/w)+'px'}fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
