@@ -223,6 +223,20 @@ button.vt{background:none;color:var(--c);cursor:pointer;font:400 11px var(--f)}
 
 /* hero CTA + phone */
 .hero{grid-template-rows:1fr auto 1fr}.hero h1{grid-row:2}.hc3{grid-row:3;align-self:start;position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 22px;margin-top:40px;opacity:0;animation:hc3 .8s .5s ease forwards}.hc3b{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:16px;background:var(--cr);color:var(--c);font:500 14px var(--f);letter-spacing:.06em;text-transform:uppercase;transition:transform .3s}.hc3b:hover{transform:translateY(-2px)}.hc3t{display:inline-flex;align-items:center;min-height:44px;color:var(--cr);font:500 17px var(--f);letter-spacing:.04em;border-bottom:1.5px solid currentColor}@keyframes hc3{to{opacity:1}}@media(prefers-reduced-motion:reduce){.hc3{animation:none;opacity:1}}@media(max-width:860px){.hc3{margin-top:32px}}
+
+/* bubbles stay behind text: bubble layer under the page sections */
+.bubs-all{z-index:1!important}
+body>section,body>footer{z-index:2}
+.hero h1{z-index:3}
+/* shine: shorter, with content */
+.shine{height:140vh!important}
+.shx{position:absolute;left:5vw;top:calc(12vh + clamp(90px,9vw,150px));z-index:3;max-width:440px;color:var(--cr)}
+.shx p{font:400 17px/1.5 var(--f);margin:0}
+.shx ul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.shx li{border:1.5px solid rgba(244,239,230,.7);border-radius:16px;padding:8px 14px;font:500 12px/1 var(--f);letter-spacing:.06em;text-transform:uppercase}
+.shx .shb{margin-top:26px;min-height:46px;display:inline-flex;align-items:center;font-size:13px;background:var(--cr);color:var(--c)}
+@media(max-width:860px){.shine{height:120vh!important}.shx{left:20px;right:20px;top:calc(12vh + 100px)}.shx p{font-size:16px}
+ .reg{position:relative!important;right:auto!important;bottom:auto!important;margin:8px 20px 0 auto;width:44px!important;height:44px!important;font-size:22px!important}}
 </style></head><body><script id="smooth3">(function(){
 /* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
@@ -292,7 +306,7 @@ var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,
  <div class="hand" id="hand"><svg viewBox="0 0 620 700" aria-hidden="true"><path class="fill" d="M150 700 Q120 560 170 470 Q200 410 260 400 L470 380 Q520 376 520 420 Q520 450 480 456 L540 470 Q580 480 572 520 Q566 548 530 548 L560 560 Q596 574 584 612 Q574 640 540 636 L520 640 Q548 656 538 684 L530 700Z"/><path class="ln" d="M150 700 Q120 560 170 470 Q200 410 260 400 L470 380 Q520 376 520 420 Q520 450 480 456 L540 470 Q580 480 572 520 Q566 548 530 548 L560 560 Q596 574 584 612 Q574 640 540 636 L520 640 Q548 656 538 684 L530 700"/><path class="ln" d="M480 456 L400 462 M530 548 L430 540 M540 636 L450 620"/><path class="ln" d="M220 520 q30 30 20 80 M260 560 q20 30 6 70"/></svg>
   <div class="phone"><div class="scr" id="scr"><div class="bars" id="bars"></div><div class="av">SK</div></div></div></div></div></section>
 
-<section class="shine"><div class="st"><h2>And yes, it has to shine</h2>
+<section class="shine"><div class="st"><h2>And yes, it has to shine</h2><div class="shx"><p>Every pane gets a last look in daylight before Alex packs up. If a streak shows, he redoes it right there.</p><ul><li>Daylight check</li><li>Streak-free or redone</li><li>Screens back in place</li></ul><a class="pill shb" href="#contact">Get my price</a></div>
  <svg class="sq" id="sq2" viewBox="0 0 300 760" aria-hidden="true"><rect x="122" y="250" width="56" height="490" rx="28" fill="url(#gl)" stroke="#f4efe6" stroke-width="5"/><path d="M30 120 H270 Q286 120 286 136 V214 Q286 230 270 230 H30 Q14 230 14 214 V136 Q14 120 30 120Z" fill="url(#gl)" stroke="#f4efe6" stroke-width="5"/><rect x="8" y="88" width="284" height="38" rx="10" fill="#f4efe6"/><rect x="132" y="230" width="36" height="34" fill="#f4efe6"/><text x="150" y="190" text-anchor="middle" font-family="Yellowtail,cursive" font-size="54" fill="#f4efe6">SK</text></svg></div></section>
 
 <section class="cream faq3" id="faq" data-syt data-syb><h2 class="rv">Good<br>questions</h2><p class="lead rv">The things neighbors ask before they book.</p>
