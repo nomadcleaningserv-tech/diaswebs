@@ -189,6 +189,17 @@ a[href^="tel:"],a[href^="sms:"]{white-space:nowrap}
 
 /* hero CTA + phone */
 .hc5{position:relative;z-index:6;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 22px;margin-top:22px}.hc5b.chip{height:auto;min-height:52px;padding:0 30px;background:var(--y);color:var(--b);border:3px solid var(--b);box-shadow:4px 4px 0 var(--b);font-size:15px}.hc5t{display:inline-flex;align-items:center;min-height:44px;font:400 17px var(--blk);color:var(--b);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+
+/* hero: mascot no longer covers the headline */
+@media(min-width:861px){.mascot{width:min(270px,19vw)!important;margin:6px auto 0!important}}
+/* tighter spacing after reviews and under before/after */
+#reviews{padding-bottom:48px!important}
+#results{padding-top:56px!important;padding-bottom:56px!important}
+#results+section{padding-top:64px!important}
+/* readable reviews */
+.rr p{font-size:16px!important;line-height:1.45}
+.rr b{font-size:13px}
+@media(max-width:860px){.ba h2{line-height:.98!important}}
 </style></head><body><script id="smooth3">(function(){
 /* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
