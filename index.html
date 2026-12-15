@@ -409,13 +409,13 @@ var f=document.getElementById('mpf');function fit(){if(!f.parentNode)return;f.st
 var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){f.onload=function(){setTimeout(function(){freeze(f)},5000)};f.src=tsrc(ix);io2.disconnect();window.__mpr=function(){setSrc(f,tsrc(ix))}}},{rootMargin:'300px'});
 document.getElementById('mpo').onclick=function(){open_(ix)};document.getElementById('mp').hidden=false;fit();io2.observe(f.parentNode);
 window.__pix=ix;var c=document.querySelector('.card[data-i="'+ix+'"]');if(c)c.classList.add('pk')})();
-;(function(){if(!MOB)return;var key=(window.__lead||'_');function shot(i){return 'shots/'+key+'-'+DS[i][0]+'.jpg'}
+;(function(){if(!MOB)return;var key=(window.__lead||'_');function shot(i){return 'shots/'+key+'-'+DS[i][0]+'.jpg?v=2'}
 function swap(f,i){if(!f)return;var im=document.createElement('img');im.src=shot(i);im.alt='';im.loading='lazy';im.className='shot';f.parentNode.replaceChild(im,f);return im}
 lvs.forEach(function(f){io.unobserve(f);var ld=f.previousElementSibling;var im=swap(f,+f.dataset.i);im.onload=function(){if(ld)ld.style.display='none'}});lvs=[];q=[];
 
 var mp=document.getElementById('mpf');if(mp&&window.__pix!=null){swap(mp,window.__pix)}
 window.__mpr=null;})();
-;(function(){if(MOB)return;var key=(window.__lead||'_'),f=document.querySelector('.lv[data-i="6"]');if(!f)return;io.unobserve(f);var ld=f.previousElementSibling,im=document.createElement('img');im.src='shots/'+key+'-07.jpg';im.alt='';im.className='shot';f.parentNode.replaceChild(im,f);im.onload=function(){if(ld)ld.style.display='none'};lvs=lvs.filter(function(x){return x!==f})})();
+;(function(){if(MOB)return;var key=(window.__lead||'_'),f=document.querySelector('.lv[data-i="6"]');if(!f)return;io.unobserve(f);var ld=f.previousElementSibling,im=document.createElement('img');im.src='shots/'+key+'-07.jpg?v=2';im.alt='';im.className='shot';f.parentNode.replaceChild(im,f);im.onload=function(){if(ld)ld.style.display='none'};lvs=lvs.filter(function(x){return x!==f})})();
 var tt;function refreshThumbs(){clearTimeout(tt);tt=setTimeout(function(){lvs.forEach(function(f){if(f.src)try{f.contentWindow.postMessage({sk:'cfg',cfg:Object.assign({},cfg,{thumb:1})},'*')}catch(e){}})},400)}
 F.forEach(function(k){document.getElementById(k).addEventListener('input',refreshThumbs)});
 /* pick */
