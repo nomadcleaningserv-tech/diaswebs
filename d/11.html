@@ -257,6 +257,16 @@ header.hs-bg{background:#efe6da;-webkit-backdrop-filter:blur(14px);backdrop-filt
  html{scroll-padding-bottom:calc(68px + env(safe-area-inset-bottom))}
  .sbar{background:var(--bg);border-top:1px solid rgba(28,26,31,.1)}.sbar a{border-radius:40px;font:500 14px var(--f);background:#fff;color:var(--ink)}.sbar a.p{background:var(--coral);color:var(--ink)}body:has(#hb11[aria-expanded="true"]) .sbar{transform:translateY(110%)}
 }
+
+/* intro chooser: bigger cards, spacing, hint line */
+.intro{display:flex!important;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px}
+.intro p{position:static!important;font-size:clamp(24px,2.6vw,34px)!important}
+.intro .ich{display:block;color:rgba(255,255,255,.72);font:400 15px/1.5 var(--f);text-align:center;max-width:36ch;margin:14px 0 clamp(32px,5vh,52px)}
+.intro .pair{gap:clamp(28px,3.5vw,56px)!important}
+.intro .ic{width:min(300px,24vw)}
+.intro .ic h2{font-size:clamp(34px,3vw,48px)!important;padding:0 10px}
+.intro .ic small{font-size:12px!important;bottom:18px}
+@media(max-width:700px){.intro .pair{gap:18px!important}.intro .ic{width:calc((100vw - 52px)/2);max-width:220px}.intro .ic h2{font-size:26px!important}.intro .ich{font-size:15px}}
 </style></head><body><script id="smooth3">(function(){
 /* smooth v3 shim: eased virtual scroll (__VY) + cached geometry (__vr) for scroll-linked scenes */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
@@ -280,7 +290,7 @@ var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,
  requestAnimationFrame(tick)})(0);
 })();
 </script>
-<div class="intro" id="intro"><p>Where will your clear view begin?</p><div class="pair">
+<div class="intro" id="intro"><p>Where will your clear view begin?</p><span class="ich">Pick one. The site opens with photos and words for your kind of place.</span><div class="pair">
  <div class="ic" data-go="home"><img src="../img/foyer.jpg" alt=""><h2>Home</h2><small>Charlotte by SK</small></div>
  <div class="ic" data-go="store"><img src="../img/sergey.jpg" alt=""><h2>Storefront</h2><small>Uptown by SK</small></div></div></div>
 

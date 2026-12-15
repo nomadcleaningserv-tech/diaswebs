@@ -800,12 +800,12 @@ if(window.Lenis&&!reduce&&!touch){lenis=new Lenis({lerp:.085,wheelMultiplier:.9}
 function go(h){var el=h==='#top'?document.body:document.querySelector(h);if(!el)return;if(lenis)lenis.scrollTo(el,{duration:1.6});else el.scrollIntoView({behavior:reduce?'auto':'smooth'})}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();setMenu(false);go(a.getAttribute('href'))});
 
-/* gate: Enter, or auto after 3.2s; then the lights come on */
+/* gate: Enter, any scroll/tap, or auto after 2s; then the lights come on */
 var gate=$('#gate'),entered=false;
 function enter(){if(entered)return;entered=true;document.documentElement.style.overflow='';gate.classList.add('done');document.body.classList.add('on');if(lenis)lenis.start()}
 $('#enter').addEventListener('click',enter);
 if(!reduce&&!lenis)document.documentElement.style.overflow='hidden';
-if(reduce)enter();else setTimeout(enter,3200);
+if(reduce)enter();else setTimeout(enter,2000); ['wheel','touchstart','pointerdown','keydown'].forEach(function(t){addEventListener(t,function g(){removeEventListener(t,g);enter()},{passive:true})});
 
 /* menu */
 var nav=$('#nav'),menu=$('#menu'),bg=$('#burger');

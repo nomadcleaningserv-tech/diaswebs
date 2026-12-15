@@ -310,7 +310,7 @@ var lt=0;(function tick(t){var dt=lt?Math.min(64,t-lt):16.7;lt=t;var tg=scrollY,
 /* intro: rain hits the glass, a squeegee wipes it clear, then the page moves on */
 (function(){var cv=document.getElementById('rain'),ctx=cv.getContext('2d'),img=new Image(),blur=document.createElement('canvas'),bx=blur.getContext('2d'),sharp=document.createElement('canvas'),sx=sharp.getContext('2d'),mask=document.createElement('canvas'),kx=mask.getContext('2d'),mix=document.createElement('canvas'),mx=mix.getContext('2d');
 img.src='../img/bath.jpg';var W,H,drops=[],t0=0,dpr=Math.min(devicePixelRatio||1,1.5),cap=document.querySelector('.hero .cap'),vb=document.getElementById('vb'),done=false,moved=false,last=null;
-var T_RAIN=900,T_WIPE=1500,T_END=3600;
+var T_RAIN=350,T_WIPE=900,T_END=1700;
 function cover(x){var s=Math.max(W/img.width,H/img.height),w=img.width*s,h=img.height*s;x.drawImage(img,(W-w)/2,(H-h)/2,w,h)}
 function size(){W=cv.clientWidth;H=cv.clientHeight;[cv,blur,sharp,mask,mix].forEach(function(c){c.width=W*dpr;c.height=H*dpr});[ctx,bx,sx,kx,mx].forEach(function(x){x.setTransform(dpr,0,0,dpr,0,0)});bx.filter='blur(16px) brightness(.5) saturate(.8)';cover(bx);bx.filter='none';sx.filter='brightness(.95) contrast(1.05)';cover(sx);sx.filter='none'}
 function mk(top){return{x:Math.random()*W,y:top?-20-Math.random()*H*.3:Math.random()*H,r:1.5+Math.random()*Math.random()*9,v:6+Math.random()*10}}
@@ -343,7 +343,7 @@ function loop(now){var t=now-t0;if(t>T_END+1500&&(__VY>innerHeight*.9||document.
  if(wp>0&&wp<1)blade(bxp);
  ctx.restore();
  vb.style.width=Math.min(100,t/T_END*100)+'%';var skp=document.getElementById('skp');if(skp)skp.style.strokeDashoffset=(125.7*(1-Math.min(1,t/T_END))).toFixed(1);
- if(t>T_END+900&&!moved&&__VY<10&&!window.__auto){window.__auto=1;var s=document.getElementById('slides');if(s)s.scrollIntoView({behavior:'smooth'})}
+ if(t>T_END+300&&!moved&&__VY<10&&!window.__auto){window.__auto=1;var s=document.getElementById('slides');if(s)s.scrollIntoView({behavior:'smooth'})}
  requestAnimationFrame(loop)}})();
 /* header colour */
 var hd=document.getElementById('hd');addEventListener('scroll',function(){var a=__vr(document.querySelector('#services')).top<60;hd.classList.toggle('light',a)},{passive:true});
