@@ -1,0 +1,53 @@
+{
+ "name": "A.S.A.P Quick & Fresh Lawn Care",
+ "niche": "lawn",
+ "owner": "Terrell",
+ "phone": "(704) 449-8274",
+ "city": "Charlotte",
+ "reviewsCount": 105,
+ "rating": 4.9,
+ "services": [
+  "Lawn mowing",
+  "Bush trimming",
+  "Leaf cleanup",
+  "Yard cleanups"
+ ],
+ "areas": [
+  "Charlotte"
+ ],
+ "reviews": [
+  {
+   "name": "Meredith Sullivan",
+   "date": "4 days ago",
+   "text": "We had a wonderful experience! Terrell came out the very same day to trim our bushes and worked through the rain until dark to get the job done. He even came back the following day to check on everything and make sure the cleanup was taken care of. His responsiveness, hard work, and attention to detail really impressed us. We have used him twice & will continue to do so. Excellent service, and we would absolutely recommend him!"
+  },
+  {
+   "name": "Debbie Booth",
+   "date": "5 days ago",
+   "text": "I saw a neighbours property that had just been cleared of leaves and I was very impressed, it was immaculate.  I asked for a quote and within a few hours my front yard was completely cleared of leaves. I can highly recommend this business, Terrell is very hard working  and takes great pride in his work, I was very pleased with the results."
+  },
+  {
+   "name": "Riley Nerenberg",
+   "date": "a month ago",
+   "text": "I recently hired this company for yard and property cleanup, and I couldn't be more impressed! He is a true one-man band who works incredibly hard and takes immense pride in his craftsmanship. His attention to detail is top-notch, and he even went above and beyond by cleaning out my gutters. Everything was left spotless and exceeded all of my expectations. If you need reliable, meticulous work done, look no further. Highly recommended . HONEST WORK IS HARD TO FIND THESE DAYS"
+  },
+  {
+   "name": "Stewart Parkhurst",
+   "date": "9 months ago",
+   "text": "Terrell is amazing!! He took our yard from a complete dump and within one afternoon transformed it all by himself. He is very hard working, very kind and does really good work! I would highly recommend to anyone in need of a lawn service."
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb42RrCVqr-AA7m0krYek53WcLtssq5RGaR65p9TYdDKAXRp2ilS7mke4hKlyb4KTrabSFme_spt9k7ry7r1A6KLzVFXAPDyQ24SWhtrPtQ9jtjJeaKh7acrXZ7XjK14Tgx5Q0-p",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7y4lgLtepQ2Qhp-xjny1Vz8YZHVd8SmMzASw38-JQ455_EaBwXDo0xwtfIwjEQLlwpfIHNYHqnniB8C6dU-qA7JemGml1ba1T2_p6fWOcocWaF74mB8TCy5mo6yiEnF_J9HXGmnA",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5YbW0Qq-lKckYiBTKBE2Ksxev-r7LmLUrDKgK8OLy8DeBkhAcb_qQ6xD5DYaL2YAHDqjD88lqgErSZiSD_bFdw_iawBZmeyEk02mVhaFqAkUTtsPSxfVzaP1jg-4-suAKe9LiM",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7XoNHUQ7MCGedfXYrvZm6luEOhoGpxAfTtrLikbOg7aOiAJUDgeuzZ3juQED4u2dKaT61JyFmkx7XFAzNc6n1034fkOa5D0-gR2HrIirNwsHFwvWkf4ELURw0u9MPJpdUjjXFi",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6ygEfaY_1i9ea3aiC0FV87C4U8Jcl7ASX2JEgCHLl62IqhNFUHkeVlIRa00cw-DgkYtBP0elJs1u7tPR56Vb1wOcrGTEo6n83fsCM4Og2qbvCtaolEHPfKc9ELdQ8Ix6yaFCyHaQ",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb65r2MvYqjXVL838XY9q_75HdEVwpk04Fkl-liIIBOhlkFmxAC3JswqSW1tULWUFLfvUrqQtG2G1l0bhJ_Q6zZCwfb_i1eYz6PHgMwwba4h6Ne1teR66Grj3NI2dnVY2-bAp8gS_UbdfiA1"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb42RrCVqr-AA7m0krYek53WcLtssq5RGaR65p9TYdDKAXRp2ilS7mke4hKlyb4KTrabSFme_spt9k7ry7r1A6KLzVFXAPDyQ24SWhtrPtQ9jtjJeaKh7acrXZ7XjK14Tgx5Q0-p",
+ "picks": [
+  "09",
+  "02"
+ ]
+}

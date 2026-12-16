@@ -1,0 +1,54 @@
+{
+ "name": "Junk Amigos",
+ "niche": "junk",
+ "phone": "(704) 651-5107",
+ "city": "Charlotte",
+ "reviewsCount": 116,
+ "rating": 5.0,
+ "services": [
+  "Junk removal",
+  "Garage cleanouts",
+  "Storage unit cleanouts",
+  "Construction debris removal"
+ ],
+ "areas": [
+  "Charlotte"
+ ],
+ "reviews": [
+  {
+   "name": "Veronica Hunter",
+   "date": "a day ago",
+   "text": "Job well done. Fast and reliable service and reasonably priced for the amount of things I needed to get rid of. I will definitely be using Junk Amigos again."
+  },
+  {
+   "name": "Sean Medrano",
+   "date": "a month ago",
+   "text": "Great guys! They assisted me in my Junk removal job, I now have my garage clean of all clutter. Definitely will hire again."
+  },
+  {
+   "name": "Roberto Rebolledo",
+   "date": "a month ago",
+   "text": "These guys were great! I was doing a demolition of my kitchen, they were able to haul away all the junk."
+  },
+  {
+   "name": "Kiara Vasquez",
+   "date": "3 months ago",
+   "text": "Amazing experience from start to finish! They were professional, friendly, responsive, and made the whole process so easy. They showed up on time, worked quickly, and did a great job clearing everything out. I highly recommend -great service and great people!"
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7gbuzZqkGO-0ObJqwq8k4oOWAu4JGn-6xI7GTtRZSA2reb_fAAmMQ-rWRhPboDrCPIaVTLgS-xpnaCPYV-qNz6e_b1paq3NeiMTyfiSOVTvzW2LJ1q6pIGQErmvdhk-ue5-o7KU8lEaBAC",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6u_HCdTV8oCAockK3Fs4AoYgyYO8t5X4I1JB9NXTMkzKJOkD15YQ2kD2Ypy3_IFUJtKrpTos0ijdfGnE6hBn4GUy_m2HH02OjUidMcl6F3qEMkkc18EWmutWTDtbZC6B41iD7hTtDcVI_m",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5kXZbwMCDztqjO6YSH2tnM_IUEBUdm68EE61W1bpOH8qsuKvY6eJtIAF7sozH4pMdjSRZ8QqKGrKwd9uDwvRBoWq7BeOnGk0mG6zmHDQ6hXYIXqwXebSMMAB8DIUuqqAStmXIszKpKs8eq",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6DmLve8eV8e6mOWUBKccfLPkUc0DNKi-1D32Z1w0w6jfAsUf2k8Iv3tvRtjA4lHmUV293cC7_Rq26veDkiSKKEtG4diUHp67hIr7abgKUTqMv_3HB08n8gPJDu3JKE-nE7Cl8",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb57sKeWhn11OCJSrV1ENh7SEP8M4GnV8GSz9nWhrfFg5IV1QjA3CrOy38oI8NiOGFEioBLgKxhx7dkiNO6dlFm0i9o_kQDlvHs3D91WBPVJsdRRCM22rrBpCxJ9dbOsal8jyjyHqBx6nygx",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6ZPhnFNlR-fEztaWkEwo5CECGhyK9Cal13IE2cL3r7b7GvbTuupuqw_C4JVBonV5WxGu2SsQv8Oofu66zwFBu4wZvBAPGoUi8j7OqVjKGWlBr88Nv6jNBcZS1T-tN2OrzDMum5",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6um-cD6A_t4OW1hvyRWoKamy7tk1XIioWvQUuIDvn6ZGEPcjsrRKsBmM7J_r5vPqLApVGfcCfLmql76DHVsYh1pOlE4YIUjb3VbulCt3FQspkBKUBufrknln2uyG0ssnyMG6bUbw",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6NuYNZyJcWL6QMIb5KTV2ADQoOJz7QSZlOqbc1L8arpQYMUb7xo8Pcc4Z-JlydkQKJVGjV9LO-jvOh6QTB_2nD8efOfzSml0PPCszhZJGpFvDml45dMvyK_syKsJG7tQMonpL_3KwtD0U"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7gbuzZqkGO-0ObJqwq8k4oOWAu4JGn-6xI7GTtRZSA2reb_fAAmMQ-rWRhPboDrCPIaVTLgS-xpnaCPYV-qNz6e_b1paq3NeiMTyfiSOVTvzW2LJ1q6pIGQErmvdhk-ue5-o7KU8lEaBAC",
+ "picks": [
+  "09",
+  "02"
+ ]
+}

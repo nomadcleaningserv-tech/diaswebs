@@ -1,0 +1,56 @@
+{
+ "name": "Gizmos Painting",
+ "niche": "painting",
+ "owner": "Gizmo",
+ "phone": "(704) 492-8292",
+ "city": "Charlotte",
+ "reviewsCount": 74,
+ "rating": 4.9,
+ "services": [
+  "Interior painting",
+  "Exterior painting",
+  "Wallpaper removal",
+  "Drywall repair",
+  "Wood staining"
+ ],
+ "areas": [
+  "Charlotte"
+ ],
+ "reviews": [
+  {
+   "name": "Michaela Okuda",
+   "date": "a year ago",
+   "text": "You can’t get better than Gizmo and his team. The best in the business. I needed a home painted and he got it done immediately. 10/10 stars. Also helped fix drywall and hang light fixtures. Thanks Gizmo, definitely keeping your number for the future!"
+  },
+  {
+   "name": "Bob Plyler",
+   "date": "4 months ago",
+   "text": "Did a great job removing wall paper in the kitchen last winter.  Skimmed the walls and painted.  Also re-stained and polyurethaned the baseboards and back splash.  A wonderful experience.   Nice company."
+  },
+  {
+   "name": "Christina Weber",
+   "date": "6 months ago",
+   "text": "Gizmo is fantastic! Not only does our house look great, but it’s exactly what we envisioned. We had some tricky issues trying to match new/old wood with stain and Gizmo was beyond communicative and patient to ensure we got the look we wanted. Highly recommend Gizmo and his team!"
+  },
+  {
+   "name": "Gina Straga",
+   "date": "a year ago",
+   "text": "I met with Gizmo to get a quote on 2 bedrooms for our house. He was able to meet us quickly and gave a very competitive price for our project. I would recommend him to anyone in the Charlotte area."
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7_2VnNb2jRQKtrCSkLG3IG20ii9Rpdpjm8DF1GpaRDQi9AnqZB3P9WsnigTc9Ts5S1beFCnc7oHiDCIueL_Qzc31e2LjYrHM5fzdzvyJUh2Gs5Evm_jw39n0Htd4Wp_pmGX79M2g",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6oopVqrc4JzOCax5GBOIp5A8B-HugGAbxPKEiEAwlGQx3Qyse_FV--V3eLB_04ydHGmzMc38L6KdxHa9XcKWPsjpUcxFW7h1awB0ZnDrdYs8Dg5eXDLTmj07tzl5seT0_O0hkhKuF9Z50",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4kcWvj2ZV7Duc9JzaHzRCezIGH9znJkxhjMoF2J-XC7IyiQbqzxXhxJ_EU7Il7ggmmbIBFmINO3CJn5R2SWHpc4DhI0R25owDF34BdI8fDHd-dg3wOtuoQda1g85UuVL0IiNHT",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb427q9R6YW-nNzlmLJBe4XXoMyuR709W3iGIfa0x_SWctPXm-S0rslyvTJD3Ht3eUIQLEABsI2wkc7vu2T-Oo9689RV75yZfq_9RUbYoGrD2R7--ixXEAxCmZBK-_3P17H_AGMR",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7WXQGH8IbLWQYNeWAQjvt1ZG23_Xh-YMPpDzu60QHdCtYYYaznUYxlEsLkozAoxM9U1E-ei2v_IImzwi88ghCnpyAL-Hi94H0v1N9z4k1iBi_mQeuvrnj18nlMmBIi2b7bOjy2",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4qLD8GmRcjX6kOAk7yjLQ90o8dPE8Wd1qAwLVeIuNohTxNS-exdrRCDzfdXpixtVkjzGWRSLjmtA8EVMf0iE-z-2zPmtf2wQejHFPu20-S3OY9Y2YUCk2chhuSWb3dgEkt5z3x",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6SsmCojekMVrpcI6bIQEaWVQQMZZh4FomvRkRRPwe1_S6jE6TjD3CkHm0J6ravyB7B4LXgDaC6UEzny8t9yQfNltEAJxbPQSlt3xMnl1G2z-KW3kXvmntux54D9ge3XwE6DcIUNA",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7RA-T_vtXnQeUTTI_i9u1O_a7L-U3xnH1uODV-5Dd02yF_JLGhjTUMSBC-WZvBEWAPc1yyrDwQfTbJH12sSp8CxHdZW1UPW0uZmN16a2fVejmmSgrKwtt_NSfTNRzQpW9Q7r8i"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7_2VnNb2jRQKtrCSkLG3IG20ii9Rpdpjm8DF1GpaRDQi9AnqZB3P9WsnigTc9Ts5S1beFCnc7oHiDCIueL_Qzc31e2LjYrHM5fzdzvyJUh2Gs5Evm_jw39n0Htd4Wp_pmGX79M2g",
+ "picks": [
+  "09",
+  "02"
+ ]
+}

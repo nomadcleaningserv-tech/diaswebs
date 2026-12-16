@@ -1,0 +1,55 @@
+{
+ "name": "Praises From Above",
+ "niche": "painting",
+ "owner": "Jeff",
+ "phone": "(704) 726-8769",
+ "city": "Charlotte",
+ "reviewsCount": 108,
+ "rating": 5.0,
+ "services": [
+  "Interior painting",
+  "Accent walls",
+  "Drywall repair",
+  "Deck restoration"
+ ],
+ "areas": [
+  "Charlotte"
+ ],
+ "reviews": [
+  {
+   "name": "Tameca Baxter",
+   "date": "3 weeks ago",
+   "text": "I can't say enough great things about Jeff with Praises From Above! He did an amazing job transforming my outdoor deck, and the difference is truly remarkable. His professionalism, attention to detail, and dedication to his craft really showed throughout.\nHe brought it back to life and made it a space I can truly enjoy and be proud of. If you're looking for a professional who takes pride in his work and delivers beautiful results, I highly recommend Jeff!\nThank you, Jeff, for an outstanding job!"
+  },
+  {
+   "name": "DB (Del)",
+   "date": "2 months ago",
+   "text": "Jeff was great, quick, helpful and easy to work with. I think he was fair with his pricing, he was communicative, and I’d definitely use him again if I need painting in the future."
+  },
+  {
+   "name": "Robert Pettigrew",
+   "date": "a year ago",
+   "text": "Jeff did a fantastic job!! He did all sorts of repairs, fixed our baseboards, and did a full paint job in our house and garage. He was honest, reliable, and extremely smart about the work. A good man with talent to boot, 10/10 recommend!"
+  },
+  {
+   "name": "Kaitlyn Waid",
+   "date": "11 months ago",
+   "text": "Jeff is so hard working and did an excellent job! He works fast and he’s reliable and so great to work with. We would absolutely hire him again!"
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7LnGkuH4Tyv_2RN1dvWcQOHsZKQUiaewB2_sRPxNzwpvw-MO5de2zeztzh3Oz57xgfbAe8nt7it5x4k0m6DsTVE-BkfE08HA3FWjhGjw3ZVHQmrt73SohIOJJ9ZO8YhYPLlizA-g",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7cwsCR1O0qcsA4lRSeZrU2BmAzcLR_eXKYM2VWN14cRD5V9sopQbRcSyVswRRLFdISSp__4VeJiYIigN6gmGy_hoGjk1Y2QrZ3TsKAMwTFyFYBKiDMh_BhrUTdTOlpe9PEpj_dTg",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5D4SqvtOeFapkbvGd1DG6MEzTBDGi9V8xErqkRL9DE7RKfAms92KT63P1tlLZo54qmtmTNgqrH1MZ4IF9rjLm0SxGzq-LEFNri1ASOpGSGR1YvqbL2U-nKpeoVQbzUU7BRqLl4",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5MR7BZQBfl_oPjfxsbksVdq_KaRNQoy5SfgLnenosGEZT_ifJlijof1yQ9GlInnBheDIo8roOUc6eXLi91QmtqFndDWSPhHK40HhpMf4RniEpLcdM84bZ2igJC9uLDq9iiq9Yg",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6KLE69VXbWJ-B2XAq6WUM4c8gAdfdYsTmPAp853EIxic8ZvlFdIg3p1LNMLh4xwh3r984Buctws5nX1J9aB6hkuh8aXBiH0UNzAq0gQPMU5cOGYRVj7dI4L5WgRAGSMiZw6o7C",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7SBEWZzq5FE8LHz-TgemWo9OW7mq7BPKrSsX5MpGg_JC1wtMuFT8SizYJ-ScDecJP4RN7w4FP9-8q_hudOlZG4Ee2SIsZ4RvgnF-3d3IIyN5dY_CVRFqY4-gzk8f_y99G5dGXEIQ",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6v3tTsA_wLVsBB89WHVu4fbQndfJBXDrlZksQnkZ-CJljmKtSHgIVex3SoE6Pfyh3cDBNpYclMOfXNyVInG6Tb6TaVGaUP0haMYUNH3tppyHDe10L3WRMssbaIqjXNfCM5frva_Q",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4N94JaMtJHXEKDs2fEL6E7PAvSAgcIeRI7xLLHv8ymY-fqom2L_9hmkuqTocpeFAFS8zDCCX3mKmnGY3HSLyQUrqZZauw7nfcR7joXw80OPEp1SnZRI4gcSckYQh9eLwXLKV_XQ1Y-Hbc"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7LnGkuH4Tyv_2RN1dvWcQOHsZKQUiaewB2_sRPxNzwpvw-MO5de2zeztzh3Oz57xgfbAe8nt7it5x4k0m6DsTVE-BkfE08HA3FWjhGjw3ZVHQmrt73SohIOJJ9ZO8YhYPLlizA-g",
+ "picks": [
+  "09",
+  "02"
+ ]
+}
