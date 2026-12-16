@@ -377,6 +377,54 @@ P.list=function(sel,vals,o){o=o||{};P.$(sel).forEach(function(box){if(!vals.leng
 P.has=function(k){return P.svc.some(function(s){return P.key(s)===k})};
 /* remove a sample element tied to an extra service the prospect does not list (screens, gutters, storefronts, new builds) */
 P.prune=function(el,text){var k=P.key(text==null?el.textContent:text);if(['screens','gutters','store','build'].indexOf(k)>=0&&!P.has(k)){el.remove();return true}return false};
+
+/* no owner name in the prospect file: rewrite owner sentences into "we" voice (runs before name replacement) */
+P.noOwner=!String(D.owner==null?'':D.owner).trim();
+var OW=[
+[/by the owner himself/g,'by hand'],
+[/by owner Alex\./g,'by Alex.'],
+[/Owner, and the person who shows up\. He quotes the job, does the work and walks the house with you before he leaves\./g,'Owner-run, and the ones who show up. We quote the job, do the work and walk the house with you before we leave.'],
+[/treated like his own\. Before he leaves, Alex walks the house with you\./g,'treated like our own. Before we leave, we walk the house with you.'],
+[/Alex cleans it by hand, then checks every pane in daylight before he calls it done\./g,'We clean it by hand, then check every pane in daylight before we call it done.'],
+[/Alex’s Google profile/g,'our Google profile'],
+[/Alex’s regular area/g,'our regular area'],
+[/Alex started Your Company in (\d{4})\. No call centers and no rotating crews\. You text Alex, he gives you the price, and he’s the one who shows up\./g,'Your Company started in $1. No call centers and no rotating crews. You text us, we give you the price, and we’re the ones who show up.'],
+[/^He remembers your home/g,'We remember your home'],
+[/^Before he leaves$/g,'Before we leave'],
+[/Alex fixes it before he packs up/g,'we fix it before we pack up'],
+[/Alex brings ladders/g,'We bring ladders'],
+[/someone needs to let Alex in\. For outside-only cleans, just let him know/g,'someone needs to let us in. For outside-only cleans, just let us know'],
+[/Alex will text you/g,'we will text you'],
+[/Call or text Alex at ([^,]+), or get your price above and send it to him in one tap\./g,'Call or text us at $1, or get your price above and send it to us in one tap.'],
+[/At Your Company, Alex cleans for/g,'At Your Company, we clean for'],
+[/^Alex on every job$/g,'The owner on every job'],
+[/you get Alex, not a stranger sent from a call center\. He shows up when scheduled and tells you when he’s on the way\./g,'you get the owner, not a stranger sent from a call center. We show up when scheduled and tell you when we’re on the way.'],
+[/spotless when he leaves/g,'spotless when we leave'],
+[/because he pointed them out/g,'because we pointed them out'],
+[/^Alex does every job himself$/g,'The owner does every job'],
+[/^He texts his arrival time before he comes$/g,'We text our arrival time before we come'],
+[/Owner and the one who shows up\. He has cleaned (.+?) since (\d{4})\./g,'Owner-run, and the ones who show up. We have cleaned $1 since $2.'],
+[/before Alex packs up\. If a streak shows, he redoes it right there\./g,'before we pack up. If a streak shows, we redo it right there.'],
+[/Since (\d{4}), Alex has cleaned/g,'Since $1, we have cleaned'],
+[/Alex texts you when he is done/g,'we text you when we’re done'],
+[/text Alex and he will take a look/g,'text us and we will take a look'],
+[/It opens a text to Alex, and he replies with a day that works\./g,'It opens a text to us, and we reply with a day that works.'],
+[/Send it to Alex and he’ll text you back with a day\./g,'Send it to us and we’ll text you back with a day.'],
+[/Alex replies with a time and texts again when he’s on the way\./g,'We reply with a time and text again when we’re on the way.'],
+[/^Hi, I’m Alex$/g,'Hi, we’re Your Company'],
+[/I run Your Company in ([^.]+?)\. I’ve been cleaning homes since (\d{4}), and I do every job myself:/g,'We’re based in $1. We’ve been cleaning homes since $2, and the owner does every job:'],
+[/before I leave\./g,'before we leave.'],
+[/^I do every job myself, since (\d{4})\./g,'The owner does every job, since $1.'],
+[/Your Company is owner-run by Alex\. Since (\d{4}) he has cleaned (.+) before he leaves\./g,'Your Company is owner-run. Since $1 we have cleaned $2 before we leave.'],
+[/before Alex leaves\./g,'before we leave.'],
+[/Alex’s schedule/g,'our schedule'],
+[/send it to Alex in one tap\. He replies with/g,'send it to us in one tap. We reply with'],
+[/(^|[.!?] )Alex confirms/g,'$1We confirm'],
+[/Alex confirms/g,'we confirm']
+];
+P.ownerText=function(v){OW.forEach(function(r){v=v.replace(r[0],r[1])});return v};
+if(P.noOwner){var owT=/Alex|\b(he|He|his|him|himself|I’m|I run|I do|I leave)\b/,owGo=function(root){var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t,l=[];while((t=tw.nextNode()))if(owT.test(t.nodeValue))l.push(t);l.forEach(function(t){var p=t.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var raw=t.nodeValue,lead=raw.match(/^\s*/)[0],tail=raw.match(/\s*$/)[0],core=raw.trim(),nv=P.ownerText(core);if(nv!==core)t.nodeValue=lead+nv+tail})};
+ owGo(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1)owGo(x);else if(x.nodeType===3&&x.parentNode)owGo(x.parentNode)})})}).observe(document.body,{childList:true,subtree:true})}
 window.PP=P;
 })();
 </script><script id="ppcfg">(function(){var P=window.PP;if(!P)return;var n=P.n,r=P.r;
