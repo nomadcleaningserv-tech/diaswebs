@@ -1,0 +1,58 @@
+{
+ "name": "Flexible Washing",
+ "owner": "Stan",
+ "phone": "(704) 956-5841",
+ "city": "Charlotte",
+ "reviewsCount": 81,
+ "rating": 5.0,
+ "services": [
+  "Window cleaning",
+  "Pressure washing",
+  "Patio and porch cleaning",
+  "Siding cleaning",
+  "Gutter cleaning"
+ ],
+ "reviews": [
+  {
+   "name": "Wayne Werner",
+   "date": "a month ago",
+   "text": "Arrived on time, did a great job. Communicated options well. He was honest enough to talk me out of doing extra work and spending more money. I have rental properties and he will be my go to person. I also like the fact that he is a small business. Can't go wrong when you \"SPARKLE AND SHINE WITH STAN THE MAN!!\""
+  },
+  {
+   "name": "Adalberto Perez Jr.",
+   "date": "2 months ago",
+   "text": "Great experience from start to finish! I was looking for someone who could do a same-day job, and he delivered! He was very professional, friendly, and punctual. He took his time and didn’t rush the job, and the house looks so much better! I’m extremely satisfied with the work and will definitely be calling again in the future. Highly recommend!"
+  },
+  {
+   "name": "Mark Whalen",
+   "date": "3 months ago",
+   "text": "Stan arrived promptly and did a fantastic job on my driveway & patio. Thorough and well worth the money"
+  },
+  {
+   "name": "John Brader",
+   "date": "5 months ago",
+   "text": "Experience for external window cleaning what great from end to end.  Quote, booking, and execution were easy and thorough.\nWill use Flexible Washing again!"
+  },
+  {
+   "name": "Liz Buie",
+   "date": "3 months ago",
+   "text": "Best pressure washer I’ve used! He was thorough and really made sure each area was fully cleaned. Excellent! I’ll use him again for pressure washing and for gutter cleaning!"
+  },
+  {
+   "name": "Tim Lynch",
+   "date": "7 months ago",
+   "text": "Stan did an outstanding job power washing our home - everything looks fresh, clean, and like new again. He was professional, efficient, and took great care with every detail; we highly recommend him!!"
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5LTCguvUfAGN4UQ7ni_jIGoAU9pvccAVh2qXw-zyDs1kfl2CcZPkwfIHuSc0vTUxuyxalQvMb0xr6Ig-lt3oHPpHnJksMA4lYNQ6CJYDX9s5h5X8vxAXxr3Kw2DDFMRT3f6j8hEuI21GsH",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb48hXAz0l91sWM3bezsHgGNqRwuBcldWPweDgy5BUpblv8fO6gJKqy-3QXN4lUwPtescvvLQDivnFwoxX_JUpnAV9sJRddZ-xYoD8jO-8gXFAjldKbnwi-WrTCNGi8i9bzM_ZZRtg4DbU0H",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6VLLdaM80lMW9YYLG47TNaL7msyVroIczhtjZ8O0P3sNS5hiXwFXbM_-01GpbgGcrCs3PzCQn9-7rzzB7iR-xageCUeK2H2soU7xAL4Z_BQi7cmqr2M4lA1cvLPg7Hye3AxvDI5w",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb61Gi06wF8KJG8WyLgzgvu_dHVj1epYOnslyIa8tYFmU1n2Kot6WFnd0gyJPia2KJkvece8sUvuWNlmExGRAanyVjtgMxtGrq6vLFCeZNcsjd1yypq4ZDMwsSstyy67wUKBiv7FAqCUjZO9",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb43mYz6WgNQqya_6JDticGgVlmFZ9ROpHB2nU0unf6cddBftTDy0KSn5Yio68ZmdPtEbsg2nJHGgm1zCFEVTIjEY7Fj9akfFyPgX6pRuJ58pAnMjzQIUJ7TcAB8x7yEdZk-ny4O"
+ ],
+ "picks": [
+  "02",
+  "11"
+ ]
+}

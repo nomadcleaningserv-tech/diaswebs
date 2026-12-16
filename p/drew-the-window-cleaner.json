@@ -1,0 +1,58 @@
+{
+ "name": "Drew The Window Cleaner",
+ "owner": "Drew",
+ "phone": "(704) 771-8447",
+ "city": "Charlotte",
+ "reviewsCount": 67,
+ "rating": 5.0,
+ "services": [
+  "Window cleaning",
+  "Screen cleaning",
+  "Pressure washing"
+ ],
+ "reviews": [
+  {
+   "name": "Kari Yeagley",
+   "date": "9 months ago",
+   "text": "Drew did a phenomenal job on the interior and exterior windows of our house.  He did beautiful, detailed work.  He showed up on time, stayed late until the job was done, worked efficiently, and provided excellent customer service.  Would highly recommend!!! Thanks, Drew!"
+  },
+  {
+   "name": "Sydney Price",
+   "date": "11 months ago",
+   "text": "Great customer service, respectful  and did great job on my windows!!"
+  },
+  {
+   "name": "Luke Chiarenza",
+   "date": "a year ago",
+   "text": "My grandmas HOA sent a letter about a dirty side of the house, he was able to come out that week clean the side of the house and do a spectacular job on the driveway aswell and all for a great price. Would recommend he does great work."
+  },
+  {
+   "name": "Margaret Derrick",
+   "date": "a year ago",
+   "text": "Drew & crew did a great job with my windows & driveway. Very professional, polite & wanting the customer to be pleased!"
+  },
+  {
+   "name": "John Davis",
+   "date": "a year ago",
+   "text": "Drew did an excellent job. My property: the walkway, driveway and the house siding never looked so clean. Thanks to Drew."
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/grass-cs/AL4_8Wgz_an2lI2OGrbmThTUYdcAKt3QKegP0OGf_XY78ZoP7yG6FwbAQMSqw9mxn2kovB6AGqXW6CZ1R1jW62RZwfT5PVTiuKBUG5CF6bxslP27CPJWFU8OmRWkmi3TEd8N69prAzPw",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb51Fjpto2-IG3j3Vy9AQBmafdY1emstBuQYmk8fEud482wWaUtTEy5zm8n0F1iAwMFLVzpLYl2lmgYyj5V7536p0tWsHvufJQZOIW8Rxmj_HdiOTHcbgnRgAIexhDrpq7R-pxi-",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6_-Oz-OgZOxcLwOw5NcQprzRLMqh6bGSz5Ke_3M7RnMlG2UmkgVMGEyUd8CRq3JBsPAncKkGD-Fp8COAzCqBc-HE_RNjiO-7ROr2wtUBcAjwJoccIxZwpWDyg-7KcqY-cKptk",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb51DbUUdfOeS8OpjshOJPW-uD7SDw9svD03NqNtIzzvMtZKUlDpBmPfyfrQ4apkX0vNK2IXKPhFf_apCokducoPdjRx-fB9N7rDc0n_xNkFktIStIMBg8sQLUqYEVSsPjnIS0U-9Q",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb48noaCEWB2M8JFqBHLku4V-63fcAaY4Xsdrt83EgUk_nRHw7u585QQw3tocKqvoA6EDi_QUZ4JcUVTUpF8JlUQp0oRAKHrrYJuBXzCqLinV4XSGbi6xcLZa2pf17Y66ejR1iRz",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7QsuiHx1pX2qNs7SzmmofaYoB6budvfpJO9fM8XQNolvrgENgjEz6JWSlgM7y_k5kdvqYMmcfXKUhF1FyJR5HZmG-GRvpwS05aqnuIpOpMEFofh0fTp0DKHztE_sqlrj_lBqJ6lw",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5ToD1zwFp6BYit-6UON0jxZ7xm2wBBu7c1KCdFOCmfjrMnkShmbNMIKS05hhNEacRCo-VcG1pE5jFSgNckhE8E9b6ZLvccyWi0ErMG5WZuwWFgpS55bcbN0Hl3PTM8sKKcsd5p",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7vYYzVTkSpR7ACL3KmGSc8lrbes0qtAt1Z7mujSyUHl_fE88p9BRbSnSL-Kl5at2uR67kIfFZHsxkfsAkHMpmzS8qIEECJLVCx1rLX9_rTTmXQFr9tvLYhnHwyixNvJOFawntk",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7rcYz9QozdjAcTLiYq6I0jXGfdA7fc5WKffQzwVzn8X7nm3suKUUPPqrXm4E93C-Slw7BcyQevCfqUJL_FSUNNGf0C1oUz1jBcFZyTG3lbkV2SbJxNp7IHfSTzBsV2GXafAjph",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6u0RYW5Dum6w9TykFuk95hdFwIMas532_26ZB2WYjuVedirmh5JjZ27XWdmyG8puFUbX8TSnx47aAC_WOmaXUktVynVBAKlxY3JxINL3TjONTPXxCets-d0I6TWkNEx1mr_-vd",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb52sQZKrl0AsRcRwe2qBSEz_8SL3I2kRduwQjTutmZS0JJKt-s3YBc_xSLi6h6Ok-kMkOYpVAYI6Yd5nhNvTSzZDOQEeBLFp7d3UixCGQbhC7nOG1gtqiO3n9EQCbMZAEm6bDU",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6oO-w9Av403SZTIYj2T-MSDdI-wmsanAiJ9PrvpoV0BzD2AkmGHoSeXEvGgXaEsddnu0PrLvWi0kCQFjPYw5IomfgmvWc4rQq5yBgYuzEIwVEprqFqenfSHl6cMGBUEDiRJvq1CQ"
+ ],
+ "picks": [
+  "02",
+  "11"
+ ]
+}
