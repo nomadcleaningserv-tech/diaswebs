@@ -1,0 +1,48 @@
+{
+ "name": "SK Professional Window Cleaning",
+ "owner": "Sergey",
+ "phone": "(980) 243-4063",
+ "city": "Charlotte",
+ "reviewsCount": 108,
+ "rating": 5.0,
+ "services": [
+  "Window cleaning",
+  "Screen cleaning"
+ ],
+ "reviews": [
+  {
+   "name": "Emily Tucker",
+   "date": "5 months ago",
+   "text": "Sergey did an amazing job! His attention to detail and pride in workmanship was evident from our first phone contact to the finishing touches he did to make sure the job was done right. The price was reasonable for the work that was done. Would highly recommend!"
+  },
+  {
+   "name": "Kathy Kurek",
+   "date": "6 months ago",
+   "text": "Great job by Serge. I’ve been using him for three years. Very happy with his work."
+  },
+  {
+   "name": "Andre Antoniuk",
+   "date": "2 years ago",
+   "text": "Serge did a great job cleaning my windows. He is honest, hardworking and outgoing young man. He has a complete set of professional equipment which allows him to perform job quickly, qualitatively and safely. Can’t find words to recommend him more."
+  },
+  {
+   "name": "Margo Kostenko",
+   "date": "2 years ago",
+   "text": "Serge recently washed the windows and I almost crashed into my glass door, it was so clean that I didn't even see it. I recommend this wonderful company."
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5KkjkhgWHQXQPY_5JS2lHV-unLspqHOEpc44d2wSKLVmuspMWejU77OeJEtXZxOWT_CMDx06GFaYYOgYbmWUCWZ7SYj43eGJDKTZLCPUh7PjGOjViyfNf0__trasFLHj6CDwY",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7gnSdDzpNLK7nmy0OyJ8PB2JP_Pyy_tklDPJzzUakssSIFYWWsM0qJvX4QQAjiQbJzmqaf05DXGMdamTcW6TzuJw4vqxpSHksvsCrXmyfm2ic2-q90gKSQhpVfa4QcCXwNCCVqRg",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7Es22-9yQ1qbuyfZvLIK7t6AQxrT0wyX-A28vZMuiQT7doDV4cGpL9W9pPI2c8Hs3O_mjeUXT8bYxGxOv-FSGaLLMOTCVzeHzaemXUmnUG48GZjxh_sT7iiEx9-cPrMtu_PzcZ",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4fsSk39U6D-Z3Mh0YiARgCteTFodPl6g5DSXM6tgMF9G_sMaKZsTiElC9aW2aMEi4sv_1SiZFNQFgQb7jfdcRfSlOsmOHpuTePfulLrGRb1wyIA08vb7jiwuYgkLUShjF-UWNu",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6erz-cgFYdNl1rnd-oDapaZr8o8dXtRNMcoKCBoB90NI2TzU2booFnnXgUOmCy_w9zA5TCkkgQjhOUYdt3fmlceJ_4J0mR0WvQchMK5f04hs1BEJ1kMMDD1QO5WSgvXHwJ1O4w",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb42nbR4RzmRFLCyLrXcYseNgKoj34JMKS8A-RdgcYf_n4VoprAerv2_HzIGfrMtdAmipAIfdSYkS-8UIddTIul4eHUCjyuqVFzl-4PcBAm23byU1Q8lOgTizF2Az-ezkCEk4LZF",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7x2hj3tyqsgOVW25dDJ4i3Mu-MbwW3Hk0iJKDMUX_6gD-uoqFU9n_CTR0HTbFiGrL4Neighd0mePywZFP84x47TKKeE1RuC93r7yPNRWndAAjwhPODSAVLZqDXU8V54m2XsVX-"
+ ],
+ "logo": "",
+ "picks": [
+  "02",
+  "01"
+ ]
+}

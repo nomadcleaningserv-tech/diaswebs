@@ -1,0 +1,39 @@
+{
+ "name": "Pressure Washing-Windows and Floor Cleaners",
+ "niche": "pressure",
+ "owner": "Mr. Jacobs",
+ "phone": "(252) 258-4798",
+ "city": "Charlotte",
+ "reviewsCount": 40,
+ "rating": 5.0,
+ "services": [
+  "House washing",
+  "Window cleaning",
+  "Driveway cleaning",
+  "Deck and fence cleaning",
+  "Gutter cleaning"
+ ],
+ "reviews": [
+  {
+   "name": "Tierra Myers",
+   "date": "3 months ago",
+   "text": "Such a great job the house is brand new. It’s amazing. Five stars 10 out of 10. Highly recommend!"
+  },
+  {
+   "name": "Gabrielle Rabon",
+   "date": "a year ago",
+   "text": "I am very pleased with the profession services we received. The owner took his time and did a thorough job cleaning the outside of our house as well as the fence, deck and driveway. I can’t believe how bright our driveway is now. I would highly recommend his services and look forward to using them in the future."
+  },
+  {
+   "name": "Wyoma Moses",
+   "date": "3 years ago",
+   "text": "I knew the house was very dirty outside and Mr Jacobs cam and saw the house. I could not believe my eyes. The house looks brand new, windows, doors were gleaming in the sun, especially where the trees block the sun. Excellent service."
+  }
+ ],
+ "photos": [],
+ "logo": "",
+ "picks": [
+  "02",
+  "11"
+ ]
+}

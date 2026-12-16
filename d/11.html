@@ -7,7 +7,7 @@ function rng(r){if(r._rg)return;r._rg=1;r.style.touchAction='pan-y';var dn=false
 r.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;dn=true;set(e)});r.addEventListener('pointermove',function(e){if(dn&&e.pointerType!=='mouse')set(e)});['pointerup','pointercancel','pointerleave'].forEach(function(t){r.addEventListener(t,function(){dn=false})})}
 function all(){[].forEach.call(document.querySelectorAll('input[type=range]'),rng)}
 document.addEventListener('DOMContentLoaded',all);addEventListener('load',all);
-})();</script><style id="mfix">html,body{overflow-x:clip!important;max-width:100%}</style><script id="thumbfix">(function(){try{var h=decodeURIComponent(location.hash);if(h.indexOf('"thumb":1')>0||h.indexOf('"thumb":true')>0){Element.prototype.scrollIntoView=function(){};var f=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(o){return f.call(this,{preventScroll:true})}}}catch(e){}})();</script><script src="../leads.js"></script><script id="leadimg">(function(){ window.__RV=function(R){try{var P=window.__LEAD;if(!P||!P.reviews||!P.reviews.length)return R;var E=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};var a=P.reviews.filter(function(x){return x&&x.text}).map(function(x){return [E(x.name||'Google customer'),E(x.date||'Google'),E(x.text)]});if(!a.length)return R;var n=R.length,o=[];for(var i=0;i<n;i++)o.push(a[i%a.length]);return o}catch(e){return R}}; 
+})();</script><style id="mfix">html,body{overflow-x:clip!important;max-width:100%}</style><script id="thumbfix">(function(){try{var h=decodeURIComponent(location.hash);if(h.indexOf('"thumb":1')>0||h.indexOf('"thumb":true')>0){Element.prototype.scrollIntoView=function(){};var f=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(o){return f.call(this,{preventScroll:true})}}}catch(e){}})();</script><script src="../leads.js"></script><script id="leadimg">(function(){ window.__RV=function(R){try{var P=window.__LEAD;if(!P||!P.reviews||!P.reviews.length)return R;var E=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};var a=P.reviews.filter(function(x){return x&&x.text}).map(function(x){var J=function(t){return String(t==null?'':t).replace(/\b([A-Za-z0-9])(?=[A-Za-z0-9])/g,'$1\u2060')};return [E(J(x.name||'Google customer')),E(J(x.date||'Google')),E(J(x.text))]});if(!a.length)return R;var n=R.length,o=[];for(var i=0;i<n;i++)o.push(a[i%a.length]);return o}catch(e){return R}}; 
 var c={};try{var h=decodeURIComponent(location.hash.slice(1));if(h)c=JSON.parse(h)}catch(e){}
 var L=(window.LEADS||{})[c.lead]||(c.pd&&typeof c.pd==='object'?c.pd:null);if(!L)return;var GS=function(u,z){return /googleusercontent\.com/.test(u||'')?u+z:u};window.__LEAD=L;
 var P=L.photos||[];
@@ -448,6 +448,26 @@ P.has=function(k){return P.svc.some(function(s){return P.key(s)===k})};
 /* remove a sample element tied to an extra service the prospect does not list (screens, gutters, storefronts, new builds) */
 P.prune=function(el,text){var k=P.key(text==null?el.textContent:text);if(['screens','gutters','store','build'].indexOf(k)>=0&&!P.has(k)){el.remove();return true}return false};
 
+
+/* niche: "pressure" swaps the window-only hero lines for pressure washing wording */
+P.niche=String(D.niche||'').toLowerCase();
+if(P.niche==='pressure'){
+ var NX=[ // [exact node text, replacement, optional scope]
+  ['Glass you forget','Grime you forget'],['is even there.','was ever there.'],
+  ['Never Settle For Streaks','Never Settle For Grime'],
+  ['SQUEEGEE','WASHDOWN','h1'],
+  ['Every drop off.','Every stain off.','h1'],['Every pane clear.','Every surface clean.','h1'],
+  ['Windows','Washed','h1'],
+  ['It’s a small town, but someone’s gotta clean the windows.','It’s a small town, but someone’s gotta wash the driveways.'],
+  ['Hand clean · Inside and out · Screens & tracks ·','Soft wash · Siding and roofs · Driveways & decks ·'],
+  ['Hand-cleaned glass,','Hand-washed homes,','h2'],
+  ['Clear glass,','Clean homes,','h1'],
+  ['Spotless glass,','Spotless siding,','h1'],['cleaned by hand,','driveways and decks,','h1'],['inside and out','washed right','h1']
+ ],NR=[[/Window cleaning in Charlotte\. Inside and out, screens and tracks,/g,'Pressure washing in Charlotte. Siding, roofs, driveways and decks,'],[/\bWindow cleaning in Charlotte\b/g,'Pressure washing in Charlotte']];
+ var nGo=function(root){var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t,l=[];while((t=tw.nextNode()))l.push(t);l.forEach(function(t){var p=t.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var raw=t.nodeValue,core=raw.trim();if(!core)return;var nv=core;
+  NX.forEach(function(x){if(nv===x[0]&&(!x[2]||(p.closest&&p.closest(x[2]))))nv=x[1]});NR.forEach(function(r){nv=nv.replace(r[0],r[1])});if(nv!==core)t.nodeValue=raw.replace(core,nv)})};
+ nGo(document.body);var dt=document.title;NR.forEach(function(r){dt=dt.replace(r[0],r[1])});document.title=dt.replace('gotta clean the windows','gotta wash the driveways');
+ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1)nGo(x)})})}).observe(document.body,{childList:true,subtree:true})}
 /* no owner name in the prospect file: rewrite owner sentences into "we" voice (runs before name replacement) */
 P.noOwner=!String(D.owner==null?'':D.owner).trim();
 var OW=[
@@ -509,7 +529,7 @@ P.$('h6').forEach(function(h){if(h.textContent.trim()!=='Area')return;var d=h.pa
 var TH=false;var D={name:'Your Company',owner:'Alex',phone:'(555) 123-4567',city:'Charlotte',email:'hello@yourcompany.com',year:'2020',reviews:'100'};
 var C={};
 function cfg(){var c={};try{var h=decodeURIComponent(location.hash.slice(1));if(h)c=JSON.parse(h)}catch(e){}TH=!!c.thumb;C={};for(var k in D)C[k]=(c[k]&&String(c[k]).trim())||D[k];
- var w=C.name.replace(/[^A-Za-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);C.init=(w.length>1?w[0][0]+w[1][0]:(w[0]||'YC').slice(0,2)).toUpperCase();C.digits=C.phone.replace(/\D/g,'');if(C.digits.length==10)C.digits='1'+C.digits}
+ var w=C.name.replace(/[^A-Za-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);C.init=(/^[A-Z]{2,3}$/.test(w[0]||'')?w[0]:(w.length>1?w[0][0]+w[1][0]:(w[0]||'YC').slice(0,2))).toUpperCase();C.digits=C.phone.replace(/\D/g,'');if(C.digits.length==10)C.digits='1'+C.digits}
 function cs(m,v){return m===m.toUpperCase()&&/[A-Z]/.test(m)?v.toUpperCase():v}
 function rep(t){if(!t||t.length<2)return t;
  return t.replace(/Preview concept made for SK,?\s*not the official site yet\.?|PREVIEW CONCEPT MADE FOR SK,?\s*NOT THE OFFICIAL SITE YET\.?/g,function(m){return cs(m,'Sample design for '+C.name+'. Your photos and reviews go here.')})
