@@ -355,7 +355,7 @@ if(PD){(function(){var base=new URL('./',location.href).href,ab=function(u){u=St
  var m=document.createElement('meta');m.name='robots';m.content='noindex,nofollow';document.head.appendChild(m);document.documentElement.classList.add('isp')})()}
 var F=['name','owner','phone','city','email','year','reviews'],cfg={};
 var qs=new URLSearchParams(location.search);var saved={};try{saved=JSON.parse(localStorage.getItem('skDemoCfg')||'{}')}catch(e){}
-F.forEach(function(k){var el=document.getElementById(k);el.value=PD?String((k==='reviews'?PD.reviewsCount:PD[k])||''):(qs.get(k)||saved[k]||'');el.addEventListener('input',upd)});
+F.forEach(function(k){var el=document.getElementById(k);el.value=PD?String((k==='reviews'?PD.reviewsCount:k==='owner'?(PD.owner||PD.name):PD[k])||''):(qs.get(k)||saved[k]||'');el.addEventListener('input',upd)});
 document.getElementById('mo').onclick=function(){var b=document.getElementById('fbox');b.classList.toggle('open');this.textContent=b.classList.contains('open')?'Fewer fields':'More fields'};
 function upd(){cfg={};F.forEach(function(k){var v=document.getElementById(k).value.trim();if(v)cfg[k]=v});if(window.__lead)cfg.lead=window.__lead;if(PX)cfg.pd=PX;else try{localStorage.setItem('skDemoCfg',JSON.stringify(cfg))}catch(e){}
  if(vw.classList.contains('on'))try{fr.contentWindow.postMessage({sk:'cfg',cfg:cfg},'*')}catch(e){}}
