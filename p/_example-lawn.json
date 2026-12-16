@@ -1,0 +1,45 @@
+{
+ "name": "Example Lawn Co",
+ "niche": "lawn",
+ "owner": "Chris",
+ "phone": "(704) 555-0150",
+ "city": "Charlotte",
+ "reviewsCount": 42,
+ "rating": 4.8,
+ "services": [
+  "Mowing",
+  "Edging and trimming",
+  "Leaf cleanup",
+  "Mulch and beds"
+ ],
+ "areas": [
+  "Charlotte",
+  "Matthews",
+  "Pineville"
+ ],
+ "reviews": [
+  {
+   "name": "Example customer A",
+   "date": "2 weeks ago",
+   "text": "Example review text. Paste a real Google review here, word for word."
+  },
+  {
+   "name": "Example customer B",
+   "date": "a month ago",
+   "text": "Example review text about showing up on time and leaving the yard tidy."
+  },
+  {
+   "name": "Example customer C",
+   "date": "3 months ago",
+   "text": "Example review text that mentions a specific job, like a big fall cleanup."
+  }
+ ],
+ "photos": [
+  "photo1.svg",
+  "photo2.svg",
+  "photo3.svg",
+  "photo4.svg",
+  "photo5.svg"
+ ],
+ "_readme": "Test file with made-up data and placeholder photos. See p/_example.json for field notes."
+}

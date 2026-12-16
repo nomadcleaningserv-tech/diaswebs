@@ -12,7 +12,7 @@
     "beforeAfter: optional [{before, after, label}]; without it the sample before/after blocks are hidden.",
     "photos, logo: file names of images in p/<slug>/ (e.g. photo1.jpg), or full https URLs.",
     "picks: design ids in the order you want them shown first, e.g. [\"02\",\"11\"]. Ids: 01 02 03 04 05 06 07 08 09 11.",
-    "niche: optional. \"pressure\" swaps the window-only headlines for pressure washing wording.",
+    "niche: optional. \"pressure\" swaps the window-only headlines for pressure washing wording. \"lawn\", \"junk\" and \"painting\" rewrite designs 02 and 09 for that trade and show only those two unless only is set.",
     "Keys starting with '_' are ignored. This example uses placeholder text, not real reviews."
   ],
   "name": "Example Window Cleaning",

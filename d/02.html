@@ -9,6 +9,7 @@ function all(){[].forEach.call(document.querySelectorAll('input[type=range]'),rn
 document.addEventListener('DOMContentLoaded',all);addEventListener('load',all);
 })();</script><style id="mfix">html,body{overflow-x:clip!important;max-width:100%}</style><script id="thumbfix">(function(){try{var h=decodeURIComponent(location.hash);if(h.indexOf('"thumb":1')>0||h.indexOf('"thumb":true')>0){Element.prototype.scrollIntoView=function(){};var f=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(o){return f.call(this,{preventScroll:true})}}}catch(e){}})();</script><script src="../leads.js"></script><script id="leadimg">(function(){ window.__RV=function(R){try{var P=window.__LEAD;if(!P||!P.reviews||!P.reviews.length)return R;var E=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};var a=P.reviews.filter(function(x){return x&&x.text}).map(function(x){var J=function(t){return String(t==null?'':t).replace(/\b([A-Za-z0-9])(?=[A-Za-z0-9])/g,'$1\u2060')};return [E(J(x.name||'Google customer')),E(J(x.date||'Google')),E(J(x.text))]});if(!a.length)return R;var n=R.length,o=[];for(var i=0;i<n;i++)o.push(a[i%a.length]);return o}catch(e){return R}}; 
 var c={};try{var h=decodeURIComponent(location.hash.slice(1));if(h)c=JSON.parse(h)}catch(e){}
+if(c.pd&&typeof c.pd==='object'){document.documentElement.classList.add('ppw');var ss=document.createElement('style');ss.textContent='html.ppw body{opacity:0!important}';(document.head||document.documentElement).appendChild(ss);var un=function(){document.documentElement.classList.remove('ppw')};document.addEventListener('DOMContentLoaded',function(){setTimeout(un,0)});setTimeout(un,2500)}
 var L=(window.LEADS||{})[c.lead]||(c.pd&&typeof c.pd==='object'?c.pd:null);if(!L)return;var GS=function(u,z){return /googleusercontent\.com/.test(u||'')?u+z:u};window.__LEAD=L;
 var P=L.photos||[];
 var K=['foyer','tall','stone','gable','sergey','ladder','bath','bonus','roof','brick','siding','yard','screen','store','park','spray'];
@@ -522,6 +523,143 @@ if(P.niche==='pressure'){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',calcFix);else setTimeout(calcFix,0);
  nGo(document.body);var dt=document.title;NR.forEach(function(r){dt=dt.replace(r[0],r[1])});document.title=dt.replace('gotta clean the windows','gotta wash the driveways');
  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1)nGo(x)})})}).observe(document.body,{childList:true,subtree:true})}
+/* niche packs for lawn / junk / painting: replace window copy in d/02 and d/09 (source text, before name/city replacement) */
+P.nicheX=['lawn','junk','painting'].indexOf(P.niche)>=0?P.niche:'';
+if(P.nicheX){
+ var V={
+  lawn:{care:['Careful With Your Yard','Beds, gates, pets'],careT:'Careful with beds and landscaping',nav:'Lawn Care',pro:'lawn care pro',Pro:'Lawn Care Pro',hero:['A lawn the whole','street notices.'],hero1:'A lawn the whole street notices.',
+   sub:'Mowing, edging and cleanups in Charlotte, done by Alex.',u1:'Mowing',u2:'Seasonal Cleanups',
+   p1:'When the grass gets ahead of you, the whole house looks tired. Edges creep, leaves pile up, weeds move in. That’s where we come in.',
+   p2:'At Your Company, we work for Charlotte families who want the job done once and done right.',
+   p3:'Every visit ends with a tidy yard: clippings off the walks and beds edged clean.',
+   tileT:'Clean Edges',tileS:'Checked before we leave',
+   job:'Whether you have a small front yard or a big corner lot, the job gets the same steady hands.',
+   process:'Our process is simple. We walk the yard first and talk through what you want done. Then we work in order: mow, edge, trim, then clean up.',
+   care2:'We keep gates closed, watch for pets and leave the yard the way you want it, only sharper.',
+   check:'At Your Company we walk the yard before we call it done. If something isn’t right, we fix it before we go, not after you call.',
+   careH:'Lawn Care Done The Careful Way',careS:'Thank You For Making Us Your Lawn Care Pro',
+   ownerS:'Every part of the yard, done by the owner from start to finish.',
+   faqQ:'Do I Need A Professional Lawn Service?',faqS:'Understanding What A Careful Visit Includes',whole:'the walk-around, the mowing, the edging and the clean-up',
+   f1T:'Walking Your Yard:',f1:'We look at the lawn and beds before we start and tell you what we see so you can decide what to do.',
+   f2T:'Mowing And Edging:',f2:'Mowed, edged and trimmed, with clippings blown off walks and drives.',
+   f3T:'Clean-Up:',f3:'Leaves and debris are cleared and hauled away with the rest of the mess.',
+   price:'Pricing depends on the size of the yard and what you want done.',est:'Tell us a little about your yard.',
+   steps:[['Walk-around','We walk the yard together and agree on what gets done.'],['Mow and edge','Mowing, edging and trimming, row by row.'],['Final walk','Everything checked with you before Alex leaves.']],
+   incl:['Clippings blown off walks','Clean edges along beds','Gates closed behind us','Pets kept in mind','Clean-up before we go'],
+   gets:[['More curb appeal','The whole street sees the difference.'],['A tidier yard','Clean lines, no clippings left behind.'],['Less to worry about','One person who knows your yard.']],
+   real:['Real yards. Real green.','The yard you love, just looked after the careful way.'],fut:['The yard','looks sharper.'],
+   ask:['Ready for a sharper lawn?','Tell Alex about your yard and send it in one tap.'],
+   q:'How big is your yard?',opts:['Small','Medium','Large','Not sure'],sms:'lawn care',qShort:'Yard size'},
+  junk:{care:['Careful With Your Home','Walls, doors, floors'],careT:'Careful with walls and floors',nav:'Junk Removal',pro:'junk removal crew',Pro:'Junk Removal Crew',hero:['Gone today.','Garage back tomorrow.'],hero1:'Gone today. Garage back tomorrow.',
+   sub:'Junk removal in Charlotte. Alex loads it, hauls it, sweeps up.',u1:'Garage Cleanouts',u2:'Furniture Removal',
+   p1:'When the garage fills up, the whole house feels smaller. Boxes stack up, old furniture stays, the car sits outside. That’s where we come in.',
+   p2:'At Your Company, we work for Charlotte families who want the job done once and done right.',
+   p3:'Every job ends with a clear space: everything loaded, hauled away and the floor swept.',
+   tileT:'Swept Clean',tileS:'Checked before we leave',
+   job:'Whether it is one old couch or a full garage, the job gets the same steady hands.',
+   process:'Our process is simple. We look at everything first and talk through what goes. Then we load, haul and sweep up.',
+   care2:'We work carefully around walls, doors and floors and leave the space the way you want it, only emptier.',
+   check:'At Your Company we walk the space before we call it done. If something isn’t right, we fix it before we go, not after you call.',
+   careH:'Junk Removal Done The Careful Way',careS:'Thank You For Making Us Your Junk Removal Crew',
+   ownerS:'Every load, done by the owner from start to finish.',
+   faqQ:'Do I Need A Professional Junk Removal Service?',faqS:'Understanding What A Careful Haul Includes',whole:'the walk-through, the lifting, the hauling and the sweep-up',
+   f1T:'Looking At The Job:',f1:'We look at everything before we start and tell you what we see so you can decide what goes.',
+   f2T:'Loading And Hauling:',f2:'Furniture, boxes and clutter are carried out with care for your walls and floors.',
+   f3T:'Sweep-Up:',f3:'The space is swept out before we leave, so it is ready to use the same day.',
+   price:'Pricing depends on how much there is and how hard it is to reach.',est:'Tell us a little about what needs to go.',
+   steps:[['Walk-around','We look at everything together and agree on what goes.'],['Load and haul','Furniture, boxes and clutter, loaded and hauled away.'],['Sweep-up','The space swept out and checked with you before Alex leaves.']],
+   incl:['Lifting and loading','Hauled away','Floors swept','Careful in tight spaces','Clean-up before we go'],
+   gets:[['More room','Your space is usable the same day.'],['Less clutter','No piles, no boxes, no leftovers.'],['Less to worry about','One person who handles the whole job.']],
+   real:['Real space. Clear again.','The space you need, just cleared out the careful way.'],fut:['The room','feels bigger.'],
+   ask:['Ready to clear it out?','Tell Alex what needs to go and send it in one tap.'],
+   q:'How much is there?',opts:['A few items','Half a truck','Full truck','Not sure'],sms:'junk removal',qShort:'Amount'},
+  painting:{care:['Careful With Your Home','Floors, furniture, trim'],careT:'Careful with floors and furniture',nav:'Painting',pro:'painter',Pro:'Painter',hero:['Fresh paint. Clean lines.','No mess left behind.'],hero1:'Fresh paint. Clean lines. No mess left behind.',
+   sub:'Interior and exterior painting in Charlotte by Alex.',u1:'Interior Painting',u2:'Exterior Painting',
+   p1:'When the paint gets tired, the whole house feels older. Scuffs show, colors fade, trim chips. That’s where we come in.',
+   p2:'At Your Company, we work for Charlotte families who want the job done once and done right.',
+   p3:'Every job ends with clean lines, covered floors uncovered and the room ready to use.',
+   tileT:'Clean Lines',tileS:'Checked before we leave',
+   job:'Whether it is one bedroom or the whole house, the job gets the same steady hands.',
+   process:'Our process is simple. We walk through the rooms first and talk through colors and scope. Then we prep, paint and clean up.',
+   care2:'We cover floors and furniture and leave every room the way we found it, only fresher.',
+   check:'At Your Company we check every wall before we call it done. If something isn’t right, we fix it before we go, not after you call.',
+   careH:'Painting Done The Careful Way',careS:'Thank You For Making Us Your Painter',
+   ownerS:'Every room, done by the owner from start to finish.',
+   faqQ:'Do I Need A Professional Painter?',faqS:'Understanding What A Careful Paint Job Includes',whole:'the walk-through, the prep, the painting and the clean-up',
+   f1T:'Looking At The Walls:',f1:'We look at the surfaces before we start and tell you what we see so you can decide what to do.',
+   f2T:'Prep And Paint:',f2:'Furniture covered, edges cut in carefully, paint applied with care.',
+   f3T:'Clean-Up:',f3:'Tape pulled, floors uncovered and everything put back before we leave.',
+   price:'Pricing depends on the size of the job and what needs painting.',est:'Tell us a little about the job.',
+   steps:[['Walk-around','We look at every room together and agree on colors and scope.'],['Prep and paint','Walls prepped, edges cut in, paint applied with care.'],['Final walk','Every wall checked with you before Alex leaves.']],
+   incl:['Furniture covered','Floors protected','Clean cut lines','Tape pulled carefully','Clean-up before we go'],
+   gets:[['A fresh look','Rooms feel new again.'],['Clean lines','No drips, no smudges, no missed spots.'],['Less to worry about','One person who knows your home.']],
+   real:['Real color. Real clean.','The home you love, just painted the careful way.'],fut:['The room','looks new.'],
+   ask:['Ready for a fresh coat?','Tell Alex what needs painting and send it in one tap.'],
+   q:'What needs painting?',opts:['One room','Several rooms','Whole interior','Exterior'],sms:'painting',qShort:'Job'}
+ }[P.nicheX];
+ P.V=V;
+ var M={
+  'Spring Cleanings':V.u1,'Hard Water Spots':V.u2,'Window Cleaning':V.nav,'Free Estimate | The Owner Does Every Job':'Free Estimate',
+  'Welcome to Charlotte’s hands-on window cleaner':'Welcome to Charlotte’s hands-on '+V.pro,'Never Settle For Streaks':V.hero1,
+  'When your windows are cloudy, the whole room feels dim. Pollen piles up. Hard water spots set in. That’s where we come in.':V.p1,
+  'At Your Company, Alex cleans for Charlotte families who want the job done once and done right: inside and out, every frame, sill and track wiped by hand.':V.p2,
+  'We also wash screens, clear gutters and keep storefront glass clean on a schedule, so the whole house gets the same careful treatment.':V.p3,
+  'You Won’t Find A More Careful Window Cleaner In Charlotte':'You Won’t Find A More Careful '+V.Pro+' In Charlotte',
+  'Spotless Glass':V.tileT,'Checked in daylight':V.tileS,
+  'Whether you have a ranch with twelve windows or a two-story foyer that needs a ladder and a pole, the job gets the same steady hands.':V.job,
+  'Our process is simple. We walk around the house first, look at the glass and talk through what you want done. Then we work room by room, outside first, then inside, then screens and tracks.':V.process,
+  'We bring drop cloths for inside work and leave every room the way we found it, only brighter. Gutters, if you add them, are cleared by hand and the mess leaves with us.':V.care2,
+  'At Your Company we check every pane in daylight before we call it done. If something isn’t right, we fix it before we go, not after you call.':V.check,
+  'Window Cleaning Done The Careful Way':V.careH,'Thank You For Making Us Your Window Cleaner Since 2021':V.careS,
+  'Owner and the one who shows up. He has cleaned Charlotte homes by hand since 2021.':'Owner and the one who shows up.',
+  'Windows, screens, tracks and gutters, done by the owner from start to finish.':V.ownerS,
+  'For a faster quote, build your estimate below.':V.est,
+  'Do I Need A Professional Window Cleaner?':V.faqQ,'Understanding What A Careful Cleaning Includes':V.faqS,
+  'When you book SK, every part of the job is handled by the owner: the walk-around, the glass, the screens and the clean-up. You get one person who knows your home.':'When you book SK, every part of the job is handled by the owner: '+V.whole+'. You get one person who knows your home.',
+  'Inspecting Your Windows:':V.f1T,'We look at the glass before we start, note hard water spots or damaged seals, and tell you what we see so you can decide what to do.':V.f1,
+  'Cleaning Inside And Out:':V.f2T,'Outside first, then inside, with drop cloths down and furniture handled with care.':V.f2,
+  'Screens And Tracks:':V.f3T,'Screens are removed, washed and put back where they came from. Tracks are wiped out by hand.':V.f3,
+  'Pricing depends on the number of windows, stories and add-ons. Use the estimate above, then Alex confirms the final price before work starts.':V.price+' Alex confirms the final price before work starts.',
+  /* d/09 */
+  'Clear glass,':V.hero[0],'done by hand.':V.hero[1],
+  'Window cleaning in Charlotte. Inside and out, screens and tracks, by the owner himself.':V.sub,
+  'Walk-around':V.steps[0][0],'We look at every pane together and agree on the job.':V.steps[0][1],
+  'By hand':V.steps[1][0],'Glass, frames and sills, inside and out, pane by pane.':V.steps[1][1],
+  'Daylight check':V.steps[2][0],'Every pane checked with you before Alex leaves.':V.steps[2][1],
+  'Screens washed & rehung':V.incl[0],'Tracks & sills wiped':V.incl[1],'Drop cloths inside':V.incl[2],'Shoes off indoors':V.incl[3],'Clean-up before we go':V.incl[4],
+  'More light':V.gets[0][0],'Rooms feel brighter the same day.':V.gets[0][1],'A clearer view':V.gets[1][0],'No film, no spots, no streaks.':V.gets[1][1],
+  'Less to worry about':V.gets[2][0],'One owner who knows your home.':V.gets[2][1],
+  'Real glass. Real clear.':V.real[0],'All the windows you love, just cleaned the careful way.':V.real[1],
+  'The view':V.fut[0],'looks clearer.':V.fut[1],
+  'Hungry for clear glass?':V.ask[0],'Get your price':'Get a quote','Careful With Your Home':V.care[0],'Bushes, floors, furniture':V.care[1],'Careful with landscaping and furniture':V.careT,'Pricing':'Free quote','Hours':'Hours','Be the first on Alex’s schedule. Set up your home and send it in one tap.':V.ask[1]
+ };
+ var mGo=function(root){var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t,l=[];while((t=tw.nextNode()))l.push(t);l.forEach(function(t){var p=t.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var raw=t.nodeValue,core=raw.replace(/\s+/g,' ').trim();if(core&&M.hasOwnProperty(core))t.nodeValue=raw.replace(/\S[\s\S]*\S|\S/,M[core])})};
+ mGo(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1)mGo(x)})})}).observe(document.body,{childList:true,subtree:true});
+ P.$('img').forEach(function(i){i.alt=''});
+ /* quote form: one question instead of the window calculator, no dollar amounts */
+ var qForm=function(){var box=document.querySelector('[data-pt]'),send=document.getElementById('send');if(!box||!send)return;var form=box.closest('form')||box.parentNode;
+  [].slice.call(form.children).forEach(function(ch){if(ch.contains(box)||ch.contains(send)||ch===box)return;P.hide(ch)});
+  var t=document.getElementById('total');if(t)P.hide(t);P.$('.fine').forEach(P.hide);if(send.classList.contains('wb'))send.textContent='Send to '+(D.owner||D.name||'us');
+  P.$('p,small,span,label').forEach(function(e){if(/Sample rates for this preview/.test(e.textContent)&&!e.contains(send)&&!e.contains(box))P.hide(e)});
+  var grp=box.querySelector('.pt-days'),cls=grp?grp.className.replace('pt-days','').trim():'';var d01=box.hasAttribute('data-d01');
+  var q=document.createElement('div');q.className='pt';q.setAttribute('data-pq','');
+  q.innerHTML='<div class="pt-l">'+P.esc(V.q)+'</div><div class="'+cls+' pt-q" role="radiogroup" aria-label="'+P.esc(V.q)+'">'+V.opts.map(function(o,i){return d01?'<input type="radio" name="ptq" id="ptq'+i+'" value="'+P.esc(o)+'"><label for="ptq'+i+'">'+P.esc(o)+'</label>':'<label><input type="radio" name="ptq" value="'+P.esc(o)+'"><span>'+P.esc(o)+'</span></label>'}).join('')+'</div>';
+  box.parentNode.insertBefore(q,box);
+  var fix=function(){var h=send.getAttribute('href')||'',i=h.indexOf('body=');if(i<0)return;var cur='';try{cur=decodeURIComponent(h.slice(i+5))}catch(x){}var pm=cur.match(/Preferred: [^.]*\./),r=q.querySelector('input:checked');
+   var b='Hi! I found your website and I’d like a quote for '+V.sms+'.'+(r?' '+V.qShort+': '+r.value+'.':'')+' '+(pm?pm[0]:'When are you free?');send.setAttribute('href',h.slice(0,i+5)+encodeURIComponent(b))};
+  q.addEventListener('change',function(){setTimeout(fix,0)});box.addEventListener('click',function(){setTimeout(fix,0)});document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#send'))fix()},true);fix()};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',qForm);else setTimeout(qForm,0);
+ /* claims that are not in the prospect file */
+ P.$('h6').forEach(function(h){if(h.textContent.trim()==='Hours')P.hide(h.parentNode)});
+ P.$('.care-note').forEach(P.hide);
+ P.$('.tile').forEach(function(t){if(/texts his arrival|panes, frames and sills|Screens washed and rehung|three-story homes|Gutter clearing by hand|Storefronts on a recurring/.test(t.textContent))P.hide(t)});
+ P.css('.emb{display:none!important}');
+ var tt=function(){var w=(D.name||'')+' | '+V.nav+' in '+(D.city||'Charlotte');if(document.title!==w)document.title=w};tt();setTimeout(tt,300);setTimeout(tt,1500);
+ P.$('p').forEach(function(p){if(/^Customers mention the same things/.test(p.textContent.trim()))P.hide(p)});
+ P.phrase(/neighborhoods we clean every day/g,function(){return 'neighborhoods we work in every day'});
+ if(!(D.photos&&D.photos.length))P.$('img').forEach(function(i){if(/\/img\//.test(i.getAttribute('src')||''))P.hide(i)});
+}
+
 /* no owner name in the prospect file: rewrite owner sentences into "we" voice (runs before name replacement) */
 P.noOwner=!String(D.owner==null?'':D.owner).trim();
 var OW=[

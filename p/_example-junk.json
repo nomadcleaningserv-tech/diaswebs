@@ -1,0 +1,44 @@
+{
+ "name": "Example Haul Away",
+ "niche": "junk",
+ "owner": "Marcus",
+ "phone": "(704) 555-0160",
+ "city": "Charlotte",
+ "reviewsCount": 57,
+ "rating": 5.0,
+ "services": [
+  "Garage cleanouts",
+  "Furniture removal",
+  "Appliance removal",
+  "Yard debris"
+ ],
+ "areas": [
+  "Charlotte",
+  "Concord"
+ ],
+ "reviews": [
+  {
+   "name": "Example customer A",
+   "date": "a week ago",
+   "text": "Example review text. Paste a real Google review here, word for word."
+  },
+  {
+   "name": "Example customer B",
+   "date": "2 months ago",
+   "text": "Example review text about a garage cleared out in one afternoon."
+  },
+  {
+   "name": "Example customer C",
+   "date": "5 months ago",
+   "text": "Example review text about being careful with walls and floors."
+  }
+ ],
+ "photos": [
+  "photo1.svg",
+  "photo2.svg",
+  "photo3.svg",
+  "photo4.svg",
+  "photo5.svg"
+ ],
+ "_readme": "Test file with made-up data and placeholder photos. See p/_example.json for field notes."
+}
