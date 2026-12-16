@@ -272,7 +272,7 @@ html,body{overscroll-behavior-y:none}
 .tl2{margin-top:18px;font-size:15px}.tl2 a{color:var(--acc);display:inline-flex;min-height:44px;align-items:center}
 .isp .form{display:none!important}
 .card.pk2{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
-.mpb{position:absolute;top:10px;right:10px;z-index:4;background:var(--acc);color:#0a0a0b;font:600 12px/1 Inter,Arial,sans-serif;padding:7px 10px;border-radius:20px;pointer-events:none}
+.mpb{position:absolute;top:10px;right:10px;z-index:4;background:var(--acc);color:#0a0a0b;font:700 13px/1 Inter,Arial,sans-serif;padding:7px 11px;border-radius:20px;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.45)}
 .gdiv{grid-column:1/-1;display:flex;align-items:center;gap:14px;color:var(--mut);font-size:13px;margin:14px 0 2px}
 .gdiv::after{content:"";flex:1;height:1px;background:var(--line)}
 .vpk{background:var(--acc);color:#0a0a0b;font-weight:600;font-size:12px;padding:6px 10px;border-radius:20px;white-space:nowrap}
@@ -349,7 +349,7 @@ var DS=[
 var PS=(new URLSearchParams(location.search).get('p')||'').toLowerCase(),PD=null,PX=null,PK=[],ORD=DS.map(function(d,i){return i});
 if(/^[a-z0-9_][a-z0-9_-]{0,63}$/.test(PS)){try{var px=new XMLHttpRequest();px.open('GET','p/'+PS+'.json?t='+Date.now(),false);px.send();if(px.status===200){PD=JSON.parse(px.responseText);if(!PD||typeof PD!=='object'||!PD.name)PD=null}}catch(e){PD=null}}
 if(PD){(function(){var base=new URL('./',location.href).href,ab=function(u){u=String(u||'').trim();if(!u)return '';try{if(/^(https?:)?\/\//.test(u)||u[0]==='/')return new URL(u,location.href).href;if(u.indexOf('p/')===0)return new URL(u,base).href;return new URL('p/'+PS+'/'+u,base).href}catch(e){return ''}},ar=function(a){return Array.isArray(a)?a:[]};
- PX={name:String(PD.name),owner:PD.owner||'',photos:ar(PD.photos).map(ab).filter(Boolean),logo:ab(PD.logo),reviews:ar(PD.reviews).filter(function(r){return r&&r.text}),rating:PD.rating||'',services:ar(PD.services),areas:ar(PD.areas)};
+ PX={name:String(PD.name),owner:PD.owner||'',reviewsCount:PD.reviewsCount==null?'':String(PD.reviewsCount),photos:ar(PD.photos).map(ab).filter(Boolean),logo:ab(PD.logo),reviews:ar(PD.reviews).filter(function(r){return r&&r.text}),rating:PD.rating||'',services:ar(PD.services),areas:ar(PD.areas)};
  ar(PD.picks).forEach(function(id){id=String(id);if(id.length<2)id='0'+id;for(var i=0;i<DS.length;i++)if(DS[i][0]===id&&PK.indexOf(i)<0)PK.push(i)});
  ORD=PK.concat(ORD.filter(function(i){return PK.indexOf(i)<0}));
  var m=document.createElement('meta');m.name='robots';m.content='noindex,nofollow';document.head.appendChild(m);document.documentElement.classList.add('isp')})()}
@@ -359,7 +359,7 @@ F.forEach(function(k){var el=document.getElementById(k);el.value=PD?String((k===
 document.getElementById('mo').onclick=function(){var b=document.getElementById('fbox');b.classList.toggle('open');this.textContent=b.classList.contains('open')?'Fewer fields':'More fields'};
 function upd(){cfg={};F.forEach(function(k){var v=document.getElementById(k).value.trim();if(v)cfg[k]=v});if(window.__lead)cfg.lead=window.__lead;if(PX)cfg.pd=PX;else try{localStorage.setItem('skDemoCfg',JSON.stringify(cfg))}catch(e){}
  if(vw.classList.contains('on'))try{fr.contentWindow.postMessage({sk:'cfg',cfg:cfg},'*')}catch(e){}}
-var grid=document.getElementById('grid');grid.innerHTML=ORD.map(function(i,k){var d=DS[i],ip=PK.indexOf(i)>=0;return (PK.length&&k===PK.length?'<div class="gdiv" role="separator">More designs to compare</div>':'')+'<button class="card'+(ip?' pk2':'')+'" data-i="'+i+'"><div class="th"><span class="ld">Loading preview…</span>'+(ip?'<span class="mpb">My pick for you</span>':'')+'<iframe class="lv" tabindex="-1" aria-hidden="true" data-i="'+i+'"></iframe><span class="no">#'+('0'+(i+1)).slice(-2)+'</span><div class="sw"><span class="tt">'+d[1]+'</span></div></div><div class="cb"><div class="pal">'+d[4].map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</div><p>'+d[2]+'</p><div class="tags">'+d[5].map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></div></button>'}).join('');
+var grid=document.getElementById('grid');grid.innerHTML=ORD.map(function(i,k){var d=DS[i],ip=PK.indexOf(i)>=0;return (PK.length&&k===PK.length?'<div class="gdiv" role="separator">More designs to compare</div>':'')+'<button class="card'+(ip?' pk2':'')+'" data-i="'+i+'"><div class="th"><span class="ld">Loading preview…</span><iframe class="lv" tabindex="-1" aria-hidden="true" data-i="'+i+'"></iframe><span class="no">#'+('0'+(i+1)).slice(-2)+'</span>'+(ip?'<span class="mpb">My pick for you</span>':'')+'<div class="sw"><span class="tt">'+d[1]+'</span></div></div><div class="cb"><div class="pal">'+d[4].map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</div><p>'+d[2]+'</p><div class="tags">'+d[5].map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></div></button>'}).join('');
 var vw=document.getElementById('vw'),fr=document.getElementById('fr'),cur=0,ed=document.getElementById('ed');
 function url(i){return 'd/'+DS[i][0]+'.html#'+encodeURIComponent(JSON.stringify(cfg))}
 function setSrc(f,u){try{if(f.contentWindow&&f.getAttribute('src')){f.contentWindow.location.replace(u);f.setAttribute('data-u',u)}else{f.src=u}}catch(e){f.src=u}}
@@ -386,6 +386,9 @@ if(pre){F.forEach(function(k){if(pre[k])document.getElementById(k).value=pre[k]}
  document.getElementById('for').innerHTML='Your '+(pre.photos?'photos, ':'')+(pre.logo?'logo, ':'')+'phone and reviews are already inside. Pick the one you like. <button class="edit" id="edt" type="button">Change details</button>';
  document.getElementById('edt').onclick=function(){document.getElementById('fbox').classList.toggle('show')};upd()}
 if(PD){(function(){var H=document.getElementById('h1');H.textContent=PX.name+', here is your new website.';
+ var fitH=function(){var cs=getComputedStyle(H);H.style.fontSize='';var fs=parseFloat(getComputedStyle(H).fontSize),mx=innerWidth>700?3:4,cta=document.querySelector('.top .cta'),guard=0;
+  while(guard++<60&&fs>26){var lh=parseFloat(getComputedStyle(H).lineHeight)||fs*1.0,lines=Math.round(H.getBoundingClientRect().height/lh),cb=cta?cta.getBoundingClientRect().bottom+scrollY:0;if(lines<=mx&&(!cta||cb<=innerHeight-8))break;fs-=2;H.style.fontSize=fs+'px'}};
+ fitH();addEventListener('resize',fitH);try{document.fonts.ready.then(fitH)}catch(e){}setTimeout(fitH,600);
  var hasR=PX.reviews.length>0,hasP=PX.photos.length>0,src=hasR&&hasP?'your real Google reviews and photos':hasR?'your real Google reviews':hasP?'your real photos':'your business details';
  var ld=document.querySelector('.top .lead');if(ld)ld.textContent='I built these with '+src+'.'+(PK.length?' My picks for you are marked. Compare them with the rest.':' Compare them and pick the one you like.');
  var fo=document.getElementById('for');if(fo)fo.textContent='';

@@ -393,6 +393,70 @@ document.querySelectorAll('[data-dirty]').forEach(function(b){(new Image()).src=
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();var t0=performance.now();(function sw(t){var k=(t-t0)/2000;if(k>1){cr.value=50;setC();return}cr.value=50+Math.sin(k*Math.PI*2)*24;setC();requestAnimationFrame(sw)})(t0)}},{threshold:.5}).observe(cr.parentNode)})();
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})})();
 </script><div class="sbar" role="navigation" aria-label="Quick contact"><a href="tel:+15551234567">Call</a><a class="p" href="#book">Get a price</a></div>
+<script id="ppjs">(function(){
+/* prospect data engine: runs only when the page gets prospect data (c.pd) from the showcase */
+var c={};try{var h=decodeURIComponent(location.hash.slice(1));if(h)c=JSON.parse(h)}catch(e){}
+var D=c.pd;if(!D||typeof D!=='object'){window.PP=null;return}
+var r=parseFloat(String(D.rating==null?'':D.rating).replace(',','.'));if(!(r>0&&r<=5))r=null;
+var n=parseInt(String(D.reviewsCount==null?'':D.reviewsCount).replace(/[^0-9]/g,''),10);if(!(n>0))n=null;
+var arr=function(a){return Array.isArray(a)?a.map(function(x){return String(x==null?'':x).trim()}).filter(Boolean):[]};
+var P={d:D,r:r,n:n,five:r===5,svc:arr(D.services),areas:arr(D.areas)};
+/* keep showcase text replacement (Charlotte -> city, SK -> initials) away from real names */
+P.w=function(s){return String(s).replace(/Charlotte/g,'Char⁠lotte').replace(/CHARLOTTE/g,'CHAR⁠LOTTE').replace(/\bSK\b/g,'S⁠K').replace(/\bAlex\b/g,'Al⁠ex')};
+P.fmt=function(x){return (Math.round(x*10)/10).toFixed(1)};
+P.line=function(){if(n&&r)return n+' Google reviews · '+P.fmt(r)+' stars';if(n)return n+' Google reviews';if(r)return P.fmt(r)+' stars on Google';return ''};
+P.esc=function(s){return String(s).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]})};
+P.hide=function(el){if(el){el.style.setProperty('display','none','important');el.setAttribute('aria-hidden','true')}};
+P.txt=function(el,s){if(el)el.textContent=P.w(s)};
+P.$=function(s,root){return [].slice.call((root||document).querySelectorAll(s))};
+P.css=function(t){var st=document.createElement('style');st.textContent=t;document.head.appendChild(st)};
+/* star row that shows the real rating: 4.2 fills 84% of five stars */
+P.stars=function(el){if(!el)return;if(r==null){P.hide(el);return}var p=Math.round(r/5*1000)/10;el.textContent='★★★★★';el.setAttribute('aria-label',P.fmt(r)+' out of 5 stars');el.setAttribute('role','img');
+ if(p>=100)return;var col=getComputedStyle(el).color||'#000',m=col.match(/\d+(\.\d+)?/g)||[0,0,0],dim='rgba('+m[0]+','+m[1]+','+m[2]+',.25)';
+ el.style.background='linear-gradient(90deg,'+col+' '+p+'%,'+dim+' '+p+'%)';el.style.webkitBackgroundClip='text';el.style.backgroundClip='text';el.style.color='transparent';el.style.webkitTextFillColor='transparent';var dsp=getComputedStyle(el).display;if(dsp==='inline'||dsp==='block')el.style.display='inline-block';el.style.width='auto';el.style.maxWidth='max-content'};
+/* run fn on matches now and on matching nodes added later (JS-rendered cards, panels) */
+P.on=function(sel,fn){var done=new WeakSet(),run=function(root){(root.matches&&root.matches(sel)?[root]:[]).concat(P.$(sel,root)).forEach(function(el){if(done.has(el))return;done.add(el);try{fn(el)}catch(e){}})};run(document);
+ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1)run(x)})})}).observe(document.documentElement,{childList:true,subtree:true})};
+/* rewrite phrases in text nodes, now and later */
+P.phrase=function(rx,fn,scope){var go=function(root){var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t,list=[];while((t=tw.nextNode()))if(rx.test(t.nodeValue)){rx.lastIndex=0;if(!scope||(t.parentNode&&t.parentNode.closest&&t.parentNode.closest(scope)))list.push(t)}rx.lastIndex=0;list.forEach(function(t){var p=t.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var v=t.nodeValue.replace(rx,function(){var o=fn.apply(null,arguments);return o==null?'':o});rx.lastIndex=0;if(v!==t.nodeValue){t.nodeValue=v;if(!v.trim()&&p.childNodes.length===1&&p!==document.body)P.hide(p)}})};
+ go(document.body);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData'){if(rx.test(m.target.nodeValue)){rx.lastIndex=0;go(m.target.parentNode||document.body)}rx.lastIndex=0}else m.addedNodes.forEach(function(x){if(x.nodeType===1)go(x);else if(x.nodeType===3&&x.parentNode)go(x.parentNode)})})}).observe(document.body,{childList:true,subtree:true,characterData:true})};
+/* service keys for matching a prospect's services to the template's sample cards */
+var K=[['store',/storefront|commercial|shop|store|business|office/i],['screens',/screen|track/i],['gutters',/gutter/i],['tall',/tall|high|foyer|clerestor|skylight|stor(y|ies)/i],['build',/construct|new build|post-|renovat|remodel|sticker|dust/i],['hard',/hard water|mineral|water spot/i],['pressure',/pressure|power ?wash|soft ?wash|house wash|roof wash|driveway|concrete|deck/i],['solar',/solar/i],['light',/light/i],['windows',/window|glass|pane/i]];
+P.key=function(s){for(var i=0;i<K.length;i++)if(K[i][1].test(s))return K[i][0];return ''};
+/* plan: which sample item each service uses. keys: sample item keys in DOM order. returns [{s, idx, match}] for the first N services */
+P.plan=function(keys){var used={},out=[],S=P.svc.slice(0,keys.length);
+ S.forEach(function(s){var k=P.key(s),idx=-1;if(k)for(var i=0;i<keys.length;i++)if(!used[i]&&keys[i]===k){idx=i;break}if(idx>=0)used[idx]=1;out.push({s:s,idx:idx,match:idx>=0})});
+ out.forEach(function(o){if(o.idx<0)for(var i=0;i<keys.length;i++)if(!used[i]){used[i]=1;o.idx=i;break}});return out};
+/* cards: o={items:sel, keys:[...], title:sel, plain:[sels hidden when unmatched], pair:[sels of lists kept in sync], keepTitle:bool, wrap:sel hidden when no services, set:fn(el,service,match)} */
+P.cards=function(o){var items=P.$(o.items);if(!items.length)return;var pairs=(o.pair||[]).map(function(s){return P.$(s)});
+ if(!P.svc.length){if(o.wrap)P.$(o.wrap).forEach(P.hide);else items.forEach(function(el){el.remove()});pairs.forEach(function(l){l.forEach(function(el){el.remove()})});return}
+ var keys=o.keys||items.map(function(){return ''}),pl=P.plan(keys.slice(0,items.length)),parent=items[0].parentNode,anchor=items[0],keep=[];
+ pl.forEach(function(p){var el=items[p.idx];keep.push(p.idx);if(!(o.keepTitle&&p.match)&&o.title){var t=el.querySelector(o.title);if(t)P.txt(t,p.s)}if(!p.match)(o.plain||[]).forEach(function(q){P.$(q,el).forEach(P.hide)});if(o.set)o.set(el,p.s,p.match)});
+ var marker=document.createComment('pp');parent.insertBefore(marker,anchor);
+ keep.forEach(function(i){parent.insertBefore(items[i],marker)});
+ pairs.forEach(function(l){if(!l.length)return;var pp=l[0].parentNode,mk=document.createComment('pp');pp.insertBefore(mk,l[0]);keep.forEach(function(i){if(l[i])pp.insertBefore(l[i],mk)});l.forEach(function(el,i){if(keep.indexOf(i)<0)el.remove()});mk.remove()});
+ items.forEach(function(el,i){if(keep.indexOf(i)<0)el.remove()});marker.remove()};
+/* map a JS array of sample items: o={keys, set:fn(item,service,match)->item} */
+P.arr=function(A,o){if(!P.svc.length)return [];var pl=P.plan(o.keys.slice(0,A.length));return pl.map(function(p){var it=A[p.idx].slice?A[p.idx].slice():A[p.idx];return o.set(it,p.s,p.match)})};
+/* fill one container element with values (clones its first child); hides it (or o.hideEl) when empty */
+P.fill=function(box,vals,o){o=o||{};if(!box)return;if(!vals.length){P.hide(o.hideEl||box);return}var kids=P.$(':scope > *',box),tpl=kids[0];if(!tpl){box.textContent=P.w(vals.join(o.sep||', '));return}
+ vals.slice(0,o.max||vals.length).forEach(function(v){var el=tpl.cloneNode(false);el.textContent=P.w(v);box.insertBefore(el,tpl)});kids.forEach(function(k){k.remove()})};
+/* simple list: replace children of each container with values (clones the first child) */
+P.list=function(sel,vals,o){o=o||{};P.$(sel).forEach(function(box){if(!vals.length){P.hide(o.hide?(box.closest(o.hide)||box):box);return}var tpl=box.querySelector(o.item||':scope > *');if(!tpl){box.textContent=P.w(vals.join(o.sep||', '));return}
+ var kids=P.$(o.item||':scope > *',box);vals.slice(0,o.max||vals.length).forEach(function(v){var el=tpl.cloneNode(false);el.textContent=P.w(o.fmt?o.fmt(v):v);box.insertBefore(el,kids[0])});kids.forEach(function(k){k.remove()})})};
+P.has=function(k){return P.svc.some(function(s){return P.key(s)===k})};
+/* remove a sample element tied to an extra service the prospect does not list (screens, gutters, storefronts, new builds) */
+P.prune=function(el,text){var k=P.key(text==null?el.textContent:text);if(['screens','gutters','store','build'].indexOf(k)>=0&&!P.has(k)){el.remove();return true}return false};
+window.PP=P;
+})();
+</script><script id="ppcfg">(function(){var P=window.PP;if(!P)return;var n=P.n,r=P.r;
+var rb=document.querySelector('.rvb');if(rb){if(r==null&&!n)P.hide(rb);else{var b=rb.querySelector('b');if(r==null)P.hide(b);else P.txt(b,P.fmt(r));P.stars(rb.querySelector('span'));var sm=rb.querySelector('small');if(n)P.txt(sm,n+' Google reviews');else P.hide(sm)}}
+if(!P.five)P.css('.rc11 .st{display:none!important}');
+P.cards({items:'.stack .sc',keys:['windows','screens','gutters','store'],title:'h3',plain:['.chips','.tagc'],wrap:'.stack'});
+P.cards({items:'.list .li',keys:['windows','screens','tall','gutters','store'],title:'h3',plain:['.chips2'],wrap:'.list'});
+P.$('h6').forEach(function(h){if(h.textContent.trim()!=='Area')return;var d=h.parentNode;if(!P.areas.length){P.hide(d);return}P.$('span',d).forEach(function(s){s.remove()});P.areas.forEach(function(a){var s=document.createElement('span');s.textContent=P.w(a);d.appendChild(s)})});
+})();
+</script>
 <script>(function(){
 var TH=false;var D={name:'Your Company',owner:'Alex',phone:'(555) 123-4567',city:'Charlotte',email:'hello@yourcompany.com',year:'2020',reviews:'100'};
 var C={};
