@@ -473,6 +473,10 @@ if(P.nicheX){
   'The view':V.fut[0],'looks clearer.':V.fut[1],
   'Hungry for clear glass?':V.ask[0],'Get your price':'Get a quote','Careful With Your Home':V.care[0],'Bushes, floors, furniture':V.care[1],'Careful with landscaping and furniture':V.careT,'Pricing':'Free quote','Hours':'Hours','Be the first on Alex’s schedule. Set up your home and send it in one tap.':V.ask[1]
  };
+ /* no owner name in the file: we don't know it is owner-run, so speak as a local crew */
+ if(!String(D.owner||'').trim()){var NOM={'Real Owner':'Local Crew','Alex on every job':'Talk to us directly','Real Owner. Real Results.':'Local Crew. Real Results.','Alex does every job himself':'Local crew: you deal with Alex directly','Every Job, Same Hands':'Local Crew','The Owner':'About Us'};
+  for(var nk in NOM)M[nk]=NOM[nk];
+  for(var mk in M){if(typeof M[mk]==='string')M[mk]=M[mk].replace('SK is owner-run: you deal with Alex directly, and Alex stands behind the work.','You deal with Alex directly, and the crew stands behind the work.').replace('An owner-run business that stands behind the work.','A local business that stands behind the work.')}}
  var mGo=function(root){var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t,l=[];while((t=tw.nextNode()))l.push(t);l.forEach(function(t){var p=t.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var raw=t.nodeValue,core=raw.replace(/\s+/g,' ').trim();if(core&&M.hasOwnProperty(core))t.nodeValue=raw.replace(/\S[\s\S]*\S|\S/,M[core])})};
  mGo(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1)mGo(x)})})}).observe(document.body,{childList:true,subtree:true});
  P.$('img').forEach(function(i){i.alt=''});
