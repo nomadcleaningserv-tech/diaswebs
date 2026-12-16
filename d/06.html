@@ -357,8 +357,32 @@ if(P.niche==='pressure'){
   ['Hand clean · Inside and out · Screens & tracks ·','Soft wash · Siding and roofs · Driveways & decks ·'],
   ['Hand-cleaned glass,','Hand-washed homes,','h2'],
   ['Clear glass,','Clean homes,','h1'],
-  ['Spotless glass,','Spotless siding,','h1'],['cleaned by hand,','driveways and decks,','h1'],['inside and out','washed right','h1']
- ],NR=[[/Window cleaning in Charlotte\. Inside and out, screens and tracks,/g,'Pressure washing in Charlotte. Siding, roofs, driveways and decks,'],[/\bWindow cleaning in Charlotte\b/g,'Pressure washing in Charlotte'],[/\bWindow Cleaner\b/g,'Pressure Washer'],[/\bWINDOW CLEANER\b/g,'PRESSURE WASHER'],[/\bwindow cleaner\b/g,'pressure washer'],[/Window Cleaning Done The Careful Way/g,'Pressure Washing Done The Careful Way'],[/Book the spring clean with screens & tracks included/g,'Book the spring wash: siding, driveway and deck']];
+  ['Spotless glass,','Spotless siding,','h1'],['cleaned by hand,','driveways and decks,','h1'],['inside and out','washed right','h1'],
+  ['When your windows are cloudy, the whole room feels dim. Pollen piles up. Hard water spots set in. That’s where we come in.','When siding turns green and the driveway goes gray, the whole house looks tired. Pollen piles up. Mildew sets in. That’s where we come in.'],
+  ['We also wash screens, clear gutters and keep storefront glass clean on a schedule, so the whole house gets the same careful treatment.','Driveways, walkways, decks and fences get the same careful treatment, so the whole property looks cared for.'],
+  ['Spotless Glass','Spotless Siding'],['Hard Water Spots','Soft Washing'],
+  ['Whether you have a ranch with twelve windows or a two-story foyer that needs a ladder and a pole, the job gets the same steady hands.','Whether you have a ranch with a short driveway or a two-story house with a long deck, the job gets the same steady hands.'],
+  ['Our process is simple. We walk around the house first, look at the glass and talk through what you want done. Then we work room by room, outside first, then inside, then screens and tracks.','Our process is simple. We walk around the house first, look at every surface and talk through what you want done. Then we work top to bottom: roof, siding, then driveway and walkways.'],
+  ['Windows, screens, tracks and gutters, done by the owner from start to finish.','Siding, roofs, driveways and decks, done by the owner from start to finish.'],
+  ['Inspecting Your Windows:','Inspecting Your Home:'],
+  ['We look at the glass before we start, note hard water spots or damaged seals, and tell you what we see so you can decide what to do.','We look at every surface before we start, note mildew, stains or damage, and tell you what we see so you can decide what to do.'],
+  ['Screens And Tracks:','Driveways And Walkways:'],
+  ['Screens are removed, washed and put back where they came from. Tracks are wiped out by hand.','Concrete and pavers are cleaned edge to edge, so the whole front of the house looks finished.'],
+  ['Crystal clear','Like new'],['Crystal Clear.','Like New.'],['Glass.','Siding.'],
+  ['Some windows you look through. Others you notice.','Some houses you drive past. Others you notice.'],
+  ['No Streaks.','No Mildew.'],['The glass you can’t reach is the glass we start with.','The spots you can’t reach are the spots we start with.'],
+  ['Screens & tracks','Driveways & decks'],['Every Screen.','Every Driveway.'],['Every Track.','Every Deck.'],
+  ['We clean a wide range of glass','We wash a wide range of surfaces'],
+  ['window','pressure','.lg'],['cleaning','washing','.lg']
+ ],NR=[[/Window cleaning in Charlotte\. Inside and out, screens and tracks,/g,'Pressure washing in Charlotte. Siding, roofs, driveways and decks,'],[/\bWindow cleaning in Charlotte\b/g,'Pressure washing in Charlotte'],[/\bWindow Cleaner\b/g,'Pressure Washer'],[/\bWINDOW CLEANER\b/g,'PRESSURE WASHER'],[/\bwindow cleaner\b/g,'pressure washer'],[/Window Cleaning Done The Careful Way/g,'Pressure Washing Done The Careful Way'],[/Book the spring clean with screens & tracks included/g,'Book the spring wash: siding, driveway and deck'],
+  [/: inside and out, every frame, sill and track wiped by hand\./g,': siding, roof, driveway and deck, every surface washed with care.'],
+  [/and windows that are spotless when he leaves\./g,'and a house that looks new when he leaves.'],
+  [/\s*Some even learned about seal issues they could fix under warranty because he pointed them out\./g,''],
+  [/check every pane in daylight/g,'check every surface in daylight'],
+  [/the walk-around, the glass, the screens and the clean-up\./g,'the walk-around, the washing and the clean-up.'],
+  [/Pricing depends on the number of windows, stories and add-ons\./g,'Pricing depends on the size of the house and what you want washed.'],
+  [/cleaned glass inside and out, washed screens, wiped tracks and cleared gutters,/g,'washed siding, roofs, driveways and decks,'],
+  [/Want some… clear glass in your house\?/g,'Want your house… like new?'],[/Want some… clear glass\?/g,'Want your house… like new?']];
  var nGo=function(root){var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t,l=[];while((t=tw.nextNode()))l.push(t);l.forEach(function(t){var p=t.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var raw=t.nodeValue,core=raw.trim();if(!core)return;var nv=core;
   NX.forEach(function(x){if(nv===x[0]&&(!x[2]||(p.closest&&p.closest(x[2]))))nv=x[1]});NR.forEach(function(r){nv=nv.replace(r[0],r[1])});if(nv!==core)t.nodeValue=raw.replace(core,nv)})};
  nGo(document.body);var dt=document.title;NR.forEach(function(r){dt=dt.replace(r[0],r[1])});document.title=dt.replace('gotta clean the windows','gotta wash the driveways');
@@ -385,6 +409,7 @@ var OW=[
 [/^Alex on every job$/g,'The owner on every job'],
 [/you get Alex, not a stranger sent from a call center\. He shows up when scheduled and tells you when he’s on the way\./g,'you get the owner, not a stranger sent from a call center. We show up when scheduled and tell you when we’re on the way.'],
 [/spotless when he leaves/g,'spotless when we leave'],
+[/looks new when he leaves/g,'looks new when we leave'],
 [/because he pointed them out/g,'because we pointed them out'],
 [/^Alex does every job himself$/g,'The owner does every job'],
 [/^He texts his arrival time before he comes$/g,'We text our arrival time before we come'],
@@ -410,9 +435,25 @@ var OW=[
 P.ownerText=function(v){OW.forEach(function(r){v=v.replace(r[0],r[1])});return v};
 if(P.noOwner){var owT=/Alex|\b(he|He|his|him|himself|I’m|I run|I do|I leave)\b/,owGo=function(root){var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t,l=[];while((t=tw.nextNode()))if(owT.test(t.nodeValue))l.push(t);l.forEach(function(t){var p=t.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var raw=t.nodeValue,lead=raw.match(/^\s*/)[0],tail=raw.match(/\s*$/)[0],core=raw.trim(),nv=P.ownerText(core);if(nv!==core)t.nodeValue=lead+nv+tail})};
  owGo(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1)owGo(x);else if(x.nodeType===3&&x.parentNode)owGo(x.parentNode)})})}).observe(document.body,{childList:true,subtree:true})}
+
+/* no year in the prospect file: drop founding-year wording (runs after owner rewrite, before name/year replacement) */
+P.noYear=!String(D.year==null?'':D.year).trim();
+var YR=[[/(Your Company|Alex|[A-Z][\w’']+) started (Your Company )?in 20\d\d\.\s*/g,''],[/^Since 20\d\d$/g,''],[/\bSince 20\d\d,? (\w)/g,function(m,c){return c.toUpperCase()}],[/,? since 20\d\d\b/gi,''],[/ Since 20\d\d\b/g,'']];
+P.yearText=function(v){YR.forEach(function(r){v=v.replace(r[0],r[1])});return v};
+if(P.noYear){var yGo=function(root){var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t,l=[];while((t=tw.nextNode()))if(/20\d\d/.test(t.nodeValue))l.push(t);l.forEach(function(t){var p=t.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var raw=t.nodeValue,core=raw.trim(),nv=P.yearText(core);if(nv===core)return;t.nodeValue=nv?raw.replace(core,nv):'';if(!nv&&p!==document.body&&!p.textContent.trim())P.hide(p)})};
+ yGo(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1)yGo(x);else if(x.nodeType===3&&x.parentNode)yGo(x.parentNode)})})}).observe(document.body,{childList:true,subtree:true})}
+/* no email in the prospect file: hide the sample address and any "Email ..." link */
+P.noEmail=!String(D.email==null?'':D.email).trim();
+if(P.noEmail){P.on('a[href^="mailto:"]',function(a){if(/yourcompany|skprowindowcleaning/i.test(a.getAttribute('href')||''))P.hide(a)});
+ P.phrase(/(hello@yourcompany\.com|skprowindowcleaning@gmail\.com)/gi,function(){return ''})}
+/* before/after: sample photos are not the prospect's work, so hide those blocks unless the file has beforeAfter pairs */
+P.hasBA=false; /* beforeAfter pairs are not rendered into the templates yet, so the blocks stay hidden */
+P.ba=function(sections){if(P.hasBA)return;sections.forEach(function(sel){P.$(sel).forEach(function(el){P.hide(el);if(el.id)P.$('a[href="#'+el.id+'"]').forEach(function(a){if(/before|after|results|photos/i.test(a.textContent))P.hide(a)})})});
+ P.$('.cmp').forEach(function(c){var card=c.closest('.dcard');if(card){P.hide(card);return}P.hide(c);var b=c.nextElementSibling;if(b&&b.classList.contains('bat'))P.hide(b)});
+ P.$('a').forEach(function(a){if(/^Before \/ after & price$/.test(a.textContent.trim()))a.textContent='Get a price'})};
 window.PP=P;
 })();
-</script><script id="ppcfg">(function(){var P=window.PP;if(!P)return;var A=P.areas;
+</script><script id="ppcfg">(function(){var P=window.PP;if(!P)return;P.ba([]);var A=P.areas;
 var fb=P.$('.fb > div');if(fb.length>=2){if(!A.length){P.hide(fb[0]);P.hide(fb[1])}else{P.txt(fb[0],A.slice(0,3).join(', '));if(A.length>3)P.txt(fb[1],A.slice(3,6).join(', '));else fb[1].textContent=''}}
 P.$('.ft > span').forEach(function(s){if(/Windows, screens, tracks, gutters/.test(s.textContent)){if(P.svc.length)P.txt(s,P.svc.slice(0,4).join(', '));else P.hide(s)}});
 })();
