@@ -497,12 +497,13 @@ if(P.nicheX){
 
  /* d/09: keep the niche headline inside the arch (arch is smallest at the top of the page) */
  var aimEl=document.getElementById('aim'),atxEl=document.getElementById('atx');
+ if(aimEl&&D.photos&&D.photos[0]){var ai=aimEl.querySelector('img');if(ai){var hu=D.photos[0]+(/googleusercontent\.com/.test(D.photos[0])?(innerWidth<760?'=w900':'=w1600'):'');var setA=function(){if(ai.getAttribute('src')!==hu)ai.setAttribute('src',hu)};setA();new MutationObserver(setA).observe(ai,{attributes:true,attributeFilter:['src']})}}
  if(aimEl&&atxEl){var h1=atxEl.querySelector('h1'),fitA=function(){if(!h1)return;h1.style.fontSize='';var W=innerWidth,H=innerHeight,w=W*(W<700?.86:.62),h=H*.72,R=w/2,cx=W/2,top=(H-h)/2,st=atxEl.closest('.st');
    var off=st?st.getBoundingClientRect().top:0,fs=parseFloat(getComputedStyle(h1).fontSize),i=0;
    var ok=function(){var rg=document.createRange();rg.selectNodeContents(h1);var rs=[].slice.call(rg.getClientRects()),good=true;rs.forEach(function(r){if(!r.width)return;var y=r.top-off+r.height*.18,hw=y<top+R?Math.sqrt(Math.max(0,R*R-Math.pow(top+R-y,2))):R;if(Math.max(cx-r.left,r.right-cx)+16>hw)good=false});return good};
    while(!ok()&&i++<40&&fs>28){fs*=.95;h1.style.fontSize=fs+'px'}};
   fitA();addEventListener('resize',fitA);addEventListener('load',fitA);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitA);setTimeout(fitA,800)}
- var tt=function(){var w=(D.name||'')+' | '+V.nav+' in '+(D.city||'Charlotte');if(document.title!==w)document.title=w};tt();setTimeout(tt,300);setTimeout(tt,1500);
+ var tt=function(){var w=(D.name||'')+' | '+V.nav+' in '+(c.city||D.city||'Charlotte');if(document.title!==w)document.title=w};tt();setTimeout(tt,300);setTimeout(tt,1500);
  P.$('p').forEach(function(p){if(/^Customers mention the same things/.test(p.textContent.trim()))P.hide(p)});
  P.phrase(/neighborhoods we clean every day/g,function(){return 'neighborhoods we work in every day'});
  if(!(D.photos&&D.photos.length))P.$('img').forEach(function(i){if(/\/img\//.test(i.getAttribute('src')||''))P.hide(i)});
