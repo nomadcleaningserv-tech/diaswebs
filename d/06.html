@@ -341,7 +341,7 @@ P.list=function(sel,vals,o){o=o||{};P.$(sel).forEach(function(box){if(!vals.leng
  var kids=P.$(o.item||':scope > *',box);vals.slice(0,o.max||vals.length).forEach(function(v){var el=tpl.cloneNode(false);el.textContent=P.w(o.fmt?o.fmt(v):v);box.insertBefore(el,kids[0])});kids.forEach(function(k){k.remove()})})};
 P.has=function(k){return P.svc.some(function(s){return P.key(s)===k})};
 /* remove a sample element tied to an extra service the prospect does not list (screens, gutters, storefronts, new builds) */
-P.prune=function(el,text){var k=P.key(text==null?el.textContent:text);if(['screens','gutters','store','build'].indexOf(k)>=0&&!P.has(k)){el.remove();return true}return false};
+P.prune=function(el,text){var k=P.key(text==null?el.textContent:text),pr=['screens','gutters','store','build'].concat(String(D.niche||'').toLowerCase()==='pressure'?['windows','tall']:[]);if(pr.indexOf(k)>=0&&!P.has(k)){el.remove();return true}return false};
 
 
 /* niche: "pressure" swaps the window-only hero lines for pressure washing wording */
@@ -352,13 +352,13 @@ if(P.niche==='pressure'){
   ['Never Settle For Streaks','Never Settle For Grime'],
   ['SQUEEGEE','WASHDOWN','h1'],
   ['Every drop off.','Every stain off.','h1'],['Every pane clear.','Every surface clean.','h1'],
-  ['Windows','Washed','h1'],
+  ['Windows','Washed','h1'],['Window Cleaning','Pressure Washing','nav'],
   ['It’s a small town, but someone’s gotta clean the windows.','It’s a small town, but someone’s gotta wash the driveways.'],
   ['Hand clean · Inside and out · Screens & tracks ·','Soft wash · Siding and roofs · Driveways & decks ·'],
   ['Hand-cleaned glass,','Hand-washed homes,','h2'],
   ['Clear glass,','Clean homes,','h1'],
   ['Spotless glass,','Spotless siding,','h1'],['cleaned by hand,','driveways and decks,','h1'],['inside and out','washed right','h1']
- ],NR=[[/Window cleaning in Charlotte\. Inside and out, screens and tracks,/g,'Pressure washing in Charlotte. Siding, roofs, driveways and decks,'],[/\bWindow cleaning in Charlotte\b/g,'Pressure washing in Charlotte']];
+ ],NR=[[/Window cleaning in Charlotte\. Inside and out, screens and tracks,/g,'Pressure washing in Charlotte. Siding, roofs, driveways and decks,'],[/\bWindow cleaning in Charlotte\b/g,'Pressure washing in Charlotte'],[/\bWindow Cleaner\b/g,'Pressure Washer'],[/\bWINDOW CLEANER\b/g,'PRESSURE WASHER'],[/\bwindow cleaner\b/g,'pressure washer']];
  var nGo=function(root){var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t,l=[];while((t=tw.nextNode()))l.push(t);l.forEach(function(t){var p=t.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var raw=t.nodeValue,core=raw.trim();if(!core)return;var nv=core;
   NX.forEach(function(x){if(nv===x[0]&&(!x[2]||(p.closest&&p.closest(x[2]))))nv=x[1]});NR.forEach(function(r){nv=nv.replace(r[0],r[1])});if(nv!==core)t.nodeValue=raw.replace(core,nv)})};
  nGo(document.body);var dt=document.title;NR.forEach(function(r){dt=dt.replace(r[0],r[1])});document.title=dt.replace('gotta clean the windows','gotta wash the driveways');
