@@ -499,7 +499,7 @@ if(P.niche==='pressure'){
   ['No Streaks.','No Mildew.'],['The glass you can’t reach is the glass we start with.','The spots you can’t reach are the spots we start with.'],
   ['Screens & tracks','Driveways & decks'],['Every Screen.','Every Driveway.'],['Every Track.','Every Deck.'],
   ['We clean a wide range of glass','We wash a wide range of surfaces'],
-  ['window','pressure','.lg'],['cleaning','washing','.lg']
+  ['window','pressure','.lg'],['cleaning','washing','.lg'],['Tall foyers','Whole-house washing']
  ],NR=[[/Window cleaning in Charlotte\. Inside and out, screens and tracks,/g,'Pressure washing in Charlotte. Siding, roofs, driveways and decks,'],[/\bWindow cleaning in Charlotte\b/g,'Pressure washing in Charlotte'],[/\bWindow Cleaner\b/g,'Pressure Washer'],[/\bWINDOW CLEANER\b/g,'PRESSURE WASHER'],[/\bwindow cleaner\b/g,'pressure washer'],[/Window Cleaning Done The Careful Way/g,'Pressure Washing Done The Careful Way'],[/Book the spring clean with screens & tracks included/g,'Book the spring wash: siding, driveway and deck'],
   [/: inside and out, every frame, sill and track wiped by hand\./g,': siding, roof, driveway and deck, every surface washed with care.'],
   [/and windows that are spotless when he leaves\./g,'and a house that looks new when he leaves.'],
@@ -511,6 +511,15 @@ if(P.niche==='pressure'){
   [/Want some… clear glass in your house\?/g,'Want your house… like new?'],[/Want some… clear glass\?/g,'Want your house… like new?']];
  var nGo=function(root){var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t,l=[];while((t=tw.nextNode()))l.push(t);l.forEach(function(t){var p=t.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var raw=t.nodeValue,core=raw.trim();if(!core)return;var nv=core;
   NX.forEach(function(x){if(nv===x[0]&&(!x[2]||(p.closest&&p.closest(x[2]))))nv=x[1]});NR.forEach(function(r){nv=nv.replace(r[0],r[1])});if(nv!==core)t.nodeValue=raw.replace(core,nv)})};
+ /* the price calculator counts windows: for pressure washing keep only the preferred time and the send button */
+ var calcFix=function(){var box=document.querySelector('[data-pt]'),send=document.getElementById('send');if(!box||!send)return;var form=box.closest('form')||box.parentNode;
+  [].slice.call(form.children).forEach(function(ch){if(ch.contains(box)||ch.contains(send)||ch===box)return;P.hide(ch)});
+  var t=document.getElementById('total');if(t){P.hide(t);var w=t.closest('.tot');if(w&&!w.contains(t.closest('#send')||document.createElement('i'))&&w!==send)[].slice.call(w.children).forEach(function(c){if(c!==t&&!c.contains(send)&&!c.contains(box)&&c.tagName==='DIV')P.hide(c)})}
+  P.$('label,small,p,span',form).forEach(function(e){if(/Sample rates for this preview/.test(e.textContent)&&!e.contains(send))P.hide(e)});P.$('.fine').forEach(function(e){if(/Sample rates/.test(e.textContent))P.hide(e)});
+  var nx=form.nextElementSibling;if(nx&&/Sample rates/.test(nx.textContent)&&!nx.contains(send))P.hide(nx);
+  var fix=function(){var h=send.getAttribute('href')||'',i=h.indexOf('body=');if(i<0)return;var cur='';try{cur=decodeURIComponent(h.slice(i+5))}catch(x){}var pm=cur.match(/Preferred: [^.]*\./),b='Hi! I found your website and I’d like a free quote for pressure washing. '+(pm?pm[0]:'When are you free?');send.setAttribute('href',h.slice(0,i+5)+encodeURIComponent(b))};
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#send'))fix()},true);fix()};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',calcFix);else setTimeout(calcFix,0);
  nGo(document.body);var dt=document.title;NR.forEach(function(r){dt=dt.replace(r[0],r[1])});document.title=dt.replace('gotta clean the windows','gotta wash the driveways');
  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1)nGo(x)})})}).observe(document.body,{childList:true,subtree:true})}
 /* no owner name in the prospect file: rewrite owner sentences into "we" voice (runs before name replacement) */

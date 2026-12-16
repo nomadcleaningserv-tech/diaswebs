@@ -6,6 +6,7 @@
     "reviewsCount: number of Google reviews (text or number). rating: Google rating, e.g. 4.9.",
     "services, areas: lists of text.",
     "reviews: real Google reviews, word for word: {name, text, date}.",
+    "only: optional list of design ids; the showcase shows just these (e.g. [\"02\",\"04\",\"11\"]).",
     "hero: optional, the photo shown first (file name or URL); otherwise the first of photos.",
     "year: founding year; leave it out and no \"since\" wording is shown. email: leave it out and no email is shown.",
     "beforeAfter: optional [{before, after, label}]; without it the sample before/after blocks are hidden.",

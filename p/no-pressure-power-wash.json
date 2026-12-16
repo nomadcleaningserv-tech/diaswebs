@@ -49,5 +49,10 @@
   "02",
   "04"
  ],
- "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6bDhHYuXfLLWLBnxAb029_p8RZBqb8ZeECsshfH_Mq09VEChrOThKXB0qfg_kbMRVEMeYM4C8FGML5Y6lo1SXoX0mZaZ7BqXE3pTD4be92iEkwjljw4-Nh0Uk5QlqZpMkZulHe9E2vGDtF"
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6bDhHYuXfLLWLBnxAb029_p8RZBqb8ZeECsshfH_Mq09VEChrOThKXB0qfg_kbMRVEMeYM4C8FGML5Y6lo1SXoX0mZaZ7BqXE3pTD4be92iEkwjljw4-Nh0Uk5QlqZpMkZulHe9E2vGDtF",
+ "only": [
+  "02",
+  "04",
+  "11"
+ ]
 }
