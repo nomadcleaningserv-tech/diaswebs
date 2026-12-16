@@ -596,7 +596,7 @@ if(!P.five)P.css('.rc .st{display:none!important}');
 P.on('.badge',function(b){if(P.prune(b))return;if(P.noYear&&/Since/i.test(b.textContent)){b.remove();return}if(!/5\.0/.test(b.textContent))return;if(r==null){P.hide(b);return}P.$('b',b).forEach(function(x){if(x.textContent==='5.0')x.textContent=P.fmt(r)})});
 P.phrase(/Google ★★★★★/g,function(){return P.five?'Google ★★★★★':(r!=null?'Google · '+P.fmt(r)+' ★':'Google')});
 var ph=P.d.photos&&P.d.photos[0];if(ph&&/googleusercontent\.com/.test(ph))ph+='=w1600';if(ph){var im=document.querySelector('.hero .att img');if(im){im.src=ph;im.alt=''}var lb=document.querySelector('.hero .lib');if(lb)lb.style.backgroundImage='url("'+ph+'")'}
-if(P.niche==='pressure'){var scs=P.$('#cards .sc');if(!P.svc.length)scs.forEach(function(sc,i){if(i)sc.remove();else P.hide(sc)});else scs.forEach(function(sc,i){if(i>=P.svc.length){sc.remove();return}P.txt(sc.querySelector('.tag'),'Service');P.txt(sc.querySelector('b'),P.svc[i]);var sp=sc.querySelector('b + span');if(sp)sp.textContent=''})}
+if(true){var scs=P.$('#cards .sc');if(!P.svc.length)scs.forEach(function(sc,i){if(i)sc.remove();else P.hide(sc)});else scs.forEach(function(sc,i){if(i>=P.svc.length){sc.remove();return}P.txt(sc.querySelector('.tag'),'Service');P.txt(sc.querySelector('b'),P.svc[i]);var sp=sc.querySelector('b + span');if(sp)sp.textContent=''})}
 else P.$('#cards .sc').forEach(function(sc){var t=sc.querySelector('b');if(P.prune(sc,t?t.textContent:''))return});var nsc=P.$('#cards .sc').length;P.$('#dots i').forEach(function(d,i){if(i>=nsc)d.remove()});
 P.$('.tiles .tile').forEach(function(t){P.prune(t)});
 var A=P.areas;
