@@ -737,6 +737,36 @@ P.hasBA=false; /* beforeAfter pairs are not rendered into the templates yet, so 
 P.ba=function(sections){if(P.hasBA)return;sections.forEach(function(sel){P.$(sel).forEach(function(el){P.hide(el);if(el.id)P.$('a[href="#'+el.id+'"]').forEach(function(a){if(/before|after|results|photos/i.test(a.textContent))P.hide(a)})})});
  P.$('.cmp').forEach(function(c){var card=c.closest('.dcard');if(card){P.hide(card);return}P.hide(c);var b=c.nextElementSibling;if(b&&b.classList.contains('bat'))P.hide(b)});
  P.$('a').forEach(function(a){if(/^Before \/ after & price$/.test(a.textContent.trim()))a.textContent='Get a price'})};
+
+/* pressure: no he/his, no owner claims we can't back, no window leftovers, real tab title */
+if(P.niche==='pressure'){(function(){
+ var OW=String(D.owner||'').trim(),HAS=!!OW;
+ var RX=[
+  [/When you book (\S+), you get [^,]+, not a stranger sent from a call center\. (?:He shows|We show) up when scheduled and (?:tells|tell) you when (?:he’s|we’re) on the way\./,function(m,a){return HAS?'When you book '+a+', you deal with '+OW+' directly. '+OW+' shows up when scheduled and texts when on the way.':'When you book '+a+', you deal with us directly. We show up when scheduled and text when we’re on the way.'}],
+  [/^.+ does every job himself$|^The owner does every job$/,function(){return HAS?'Owner-run: you deal with '+OW+' directly':'Local crew: you deal with us directly'}],
+  [/^(?:He texts his|We text our) arrival time before (?:he comes|we come)$/,function(){return 'A text before arrival'}],
+  [/^Owner and the one who shows up\..*$|^Owner-run, and the ones who show up\..*$/,function(){return HAS?OW+' answers the phone and stands behind the work.':'We answer the phone and stand behind the work.'}],
+  [/Estimates Are Always Free!/,function(){return 'Get a free quote'}],
+  [/texts again when he’s on the way/,function(){return 'texts again when on the way'}],
+  [/^Real Owner$/,function(){return HAS?'Owner-Run':'Local Crew'}],
+  [/^Real Owner\. Real Results\.$/,function(){return HAS?'Owner-Run. Real Results.':'Local Crew. Real Results.'}],
+  [/^.+ on every job$/,function(){return HAS?'Talk to '+OW+' directly':'Talk to us directly'}],
+  [/^Every Job, Same Hands$/,function(){return HAS?'Owner-Run':'Local Crew'}],
+  [/^(.+), done by the owner from start to finish\.$/,function(){return HAS?'You deal with '+OW+' directly, from the first text to the final walk.':'You deal with us directly, from the first text to the final walk.'}],
+  [/every part of the job is handled by the owner: ([^.]+)\. You get one person who knows your home\./,function(m,a){return 'every visit covers '+a+'. '+(HAS?'You deal with '+OW+' directly, and '+OW+' stands behind the work.':'You deal with us directly, and the crew stands behind the work.')}],
+  [/We bring drop cloths for inside work and leave every room the way we found it, only brighter\./,function(){return 'We protect plants and outdoor furniture and leave everything the way we found it, only cleaner.'}],
+  [/Outside first, then inside, with drop cloths down and furniture handled with care\./,function(){return 'Top to bottom, with plants protected and outdoor furniture handled with care.'}],
+  [/\ban owner-run (pressure washer)/,function(m,a){return HAS?m:'a local '+a}],
+  [/^Free Estimate \| The Owner Does Every Job$/,function(){return 'Free Estimate'}],
+  [/^The Owner$/,function(){return HAS?'The Owner':'About Us'}]
+ ];
+ var fix=function(t){var p=t.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName)||/\u2060/.test(t.nodeValue))return;var v=t.nodeValue,o=v;RX.forEach(function(r){var core=v.replace(/\s+/g,' ').trim();if(r[0].test(core)){var nv=core.replace(r[0],r[1]);v=v.replace(/\S[\s\S]*\S|\S/,nv)}});if(v!==o)t.nodeValue=v;
+  if(/^Customers mention the same things again and again/.test(o.replace(/\s+/g,' ').trim())&&p.nodeName==='P')P.hide(p)};
+ var run=function(root){var tw=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,null),x,l=[];while((x=tw.nextNode()))l.push(x);l.forEach(fix)};
+ var go=function(){run(document.body);if(!HAS)P.css('.emb{display:none!important}');var city=c.city||D.city||'Charlotte',tt=(D.name||'')+' | Pressure Washing in '+city;if(document.title!==tt)document.title=tt};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setTimeout(go,400);setTimeout(go,1500);setTimeout(go,3000);
+ new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(function(n){if(n.nodeType===3)fix(n);else if(n.nodeType===1)run(n)})})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+})()}
 window.PP=P;
 })();
 </script><script id="ppcfg">(function(){var P=window.PP;if(!P)return;P.ba(['#insights']);if(P.noYear)P.$('.badge2').forEach(P.hide);var n=P.n,r=P.r;

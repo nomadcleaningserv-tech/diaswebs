@@ -1,0 +1,53 @@
+{
+ "name": "Boss Wash",
+ "niche": "pressure",
+ "owner": "Chris",
+ "phone": "(980) 334-0232",
+ "city": "Charlotte",
+ "reviewsCount": 72,
+ "rating": 4.9,
+ "services": [
+  "House washing",
+  "Driveway cleaning",
+  "Deck cleaning",
+  "Gutter cleaning",
+  "Soft washing"
+ ],
+ "areas": [
+  "Charlotte"
+ ],
+ "reviews": [
+  {
+   "name": "Alondra Ramirez",
+   "date": "8 months ago",
+   "text": "Chris did an amazing job pressure washing my house. He was very thorough and even rinsed off my cars from the pollen lol! I recommend him 10/10 great experience."
+  },
+  {
+   "name": "Holly Rupsa",
+   "date": "8 months ago",
+   "text": "Chris did a fabulous job on our home today. Not only does it look clean, but it smells clean. Lol. For my people who love the smell of clean, you’ll understand. Chris was also very prompt on his replies and stayed in communication with me before, during and after the job. Thank you Chris!"
+  },
+  {
+   "name": "Heather Peppard",
+   "date": "9 months ago",
+   "text": "Chris is top notch! He did an excellent job on all our power washing with home and drive way. Easy to work with and good communication with cleanest I have ever seen\nWould highly recommend !"
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6BFrrCi1Cjas4D_zYmnzW-UW_49hZzeqEvex-0aNuKaUgMZajCyDDsa0hE8pDNU4dNoxeoZH6sumpqfS-U8Dv5eHstQVEPbWz2PLfBhOhoBUB5AUxx2_r7S7ZwFh33eJN50Ew",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5OM_VhrLGRjMZ1As545Mhs6GFraEYAmKW8-MVMjKZfyrAhQBbqHt-HrOZTd3bogUA2u15gpNhVBcnAjRYeP2KAQI9HBnrr-xM1YtuiSRtMoZdMIEsXYk2p7bwCN7JmLlP0riUi",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5bZZ2wsJFiqLvFy1KKGTbPknDi4hOi6Uv8tiPopq6-VJvlQvIvolBNdquSjR46y460YNSKGB_FugD_kNkzBnxpARvpac4s3Ls2ecGUURZXz8FdWmfgFwzIL9NRtc23zn9_qpSUUg",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6ScKlBiAnicK-R5ClFB_csIZZnRYstQZ6daZQDbirmLSiRNqlAA-tXUSzYyMtNnGuw5h61_dRGrt4Vhwlyxh-hvQDz0nc1WkL8P4o5ZhAptT9se3JmLPV4-ewac1WtJFU7oLuTsQ",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5XvQrtQb_gKdfP_8Oe1SiV1hQoBItXyyAhf3Qns42Hca-3_1Y-Xw2soZFtPB46Dz-MSoaxYYk7UoGvA3BkBNgjPEbc8qqxQVpz7r3xPpWcDe9jqraq4WnNqgsvAOGZ6RbA1FQ8sIWPFVHx",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4q42Cclw_1L0Jw5XAB962KH6luPHN7OqVC6Nws7ymyjklAE72LhjfywMVNtQyaDxV-TWtIT5RduFH-CYUCwE3EouApefUX-cyY-oCItaZse3Tg0u70V6sTFSTlQkgR-HLMuwdlFQzrT9M"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6BFrrCi1Cjas4D_zYmnzW-UW_49hZzeqEvex-0aNuKaUgMZajCyDDsa0hE8pDNU4dNoxeoZH6sumpqfS-U8Dv5eHstQVEPbWz2PLfBhOhoBUB5AUxx2_r7S7ZwFh33eJN50Ew",
+ "picks": [
+  "02",
+  "04"
+ ],
+ "only": [
+  "02",
+  "04"
+ ]
+}

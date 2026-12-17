@@ -1,0 +1,58 @@
+{
+ "name": "A&J Pressure Washing Services",
+ "niche": "pressure",
+ "phone": "(980) 289-9190",
+ "city": "Gastonia",
+ "reviewsCount": 105,
+ "rating": 5.0,
+ "services": [
+  "House washing",
+  "Driveway cleaning",
+  "Patio cleaning",
+  "Deck cleaning",
+  "Fence cleaning"
+ ],
+ "areas": [
+  "Gastonia"
+ ],
+ "reviews": [
+  {
+   "name": "Wayne Finley",
+   "date": "a month ago",
+   "text": "Andres did an amazing job pressure washing and cleaning our house and patio! It looks as clean now as the day we moved in. We are very impressed. Thank you!"
+  },
+  {
+   "name": "Maggie Brewer",
+   "date": "5 months ago",
+   "text": "Andres is on time, professionally prepared, and provides good details of what the job consists of when giving a quote and explaining the work. The house pressure washing was thorough and made the house look years younger! Thank you Andres!"
+  },
+  {
+   "name": "Cornelia Pressley",
+   "date": "5 months ago",
+   "text": "Had house pressured wash had never been done as far as we know. House was built in 1958. Done an amazing job! Highly recommend service. House looks great after having cleaned. Thank you so much."
+  },
+  {
+   "name": "Matthew & Jasmine White",
+   "date": "6 months ago",
+   "text": "Andres came out last minute to help us prep our house to sell. He did a great job on pressure washing the house, back patios, front patio, and driveway. He was on time and I would definitely recommend him to anyone who needs pressure washing done!"
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb61ylHPx9XrjEwI-gtuo_4pv0hmgrNw5RPH_Qdx2y6DhieQqu8AK5XNIhKgx0EKolUJ-q4KC5IhoegqZM2Qm66fpNb3pVaxKRdVSLGUzdJl2Z0QgZ0yzrJEp9ipoJApSoWcuiu0MgEXE72N",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5xlG8C261xBH_hRYGB4uBXWNtPF3DFcnBMpVzmo2ZmUlP2NiegdksBqHFq5dZh1mGAYfkjCfXuZgGMcxaE-Hswmof-PZP1B3KlLP4gSHYeSih5qVszYWVMsee59yvwIq3D9OehlPOZTEM",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5vIzZzaApqMr1-LxbiJF7pAwX8P1RfReymwXwoNnSEOAXDNyPPkvkbXAFKcSrrjSxE1zfdrmcKJ63-mBJ-P2i4Pb-pNyPrbevV3A149E6XK6SSgXrMCLm7V0VRu6gWaKzS2mNDjXA-kEEd",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5ZXC7RnAWgb6Pk8ph28-13WK8Ucb4LNmgpE4aVKuWITLr8V48QQ9WFWzs7ctmM-0zQccNX0J9XNux_Z16xQFtlT-_B-uJ3FGrCRzxaLSgXLJrFMc40Pq4_g4seT-7AR5CrV80",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5LEVF2oCN_lFkh7mfV_SLqQ8GJ9Lg-U1rXIywPQoKqUjD4fK3wn2zYhtn0Lf4l8dkITn8jLjuWHmgpZzRIhKGOfiGsBnm0g3qGCUf2pH-9M94CszK3_mv5d1I19NJ6Oe1uBLvY_g",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6C6O5TanBG09gr9_NXspPDLw96C4MW18_ugcUJcz3hGTnakPh6TB-AKwYLVBMLj_ljTq9oH86o79RFjSqMHt8432aEIQsSvB777luDLEZhV0RP4y_cb4p3o2oCPsiWD_JqAtyPWxhweYj7",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7cVlRrHJwD5n3fSF9HMKgI5jeKGvV2kI8Sy3lQiW3xyuQCcfN2cGjL3ND19aMaYtBsa7YY1tKLEWE1QO7VL8AliODQPJ3MVr7AvTto6j9uEC2Uv0249tLE43b2Y76yTRHKV6834Q"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb61ylHPx9XrjEwI-gtuo_4pv0hmgrNw5RPH_Qdx2y6DhieQqu8AK5XNIhKgx0EKolUJ-q4KC5IhoegqZM2Qm66fpNb3pVaxKRdVSLGUzdJl2Z0QgZ0yzrJEp9ipoJApSoWcuiu0MgEXE72N",
+ "picks": [
+  "02",
+  "04"
+ ],
+ "only": [
+  "02",
+  "04"
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "name": "ABK Lawn and Landscapes",
+ "niche": "lawn",
+ "phone": "(704) 670-2109",
+ "city": "Charlotte",
+ "reviewsCount": 52,
+ "rating": 5.0,
+ "services": [
+  "Lawn mowing",
+  "Edging",
+  "Mulch and beds",
+  "Shrub trimming",
+  "Yard cleanups"
+ ],
+ "areas": [
+  "Charlotte"
+ ],
+ "reviews": [
+  {
+   "name": "Douglas Samuels",
+   "date": "2 weeks ago",
+   "text": "Excellent service glad I went with Blake.\nReliable and dependable. Great crew. Would use you again."
+  },
+  {
+   "name": "Sarah Chiarelli",
+   "date": "a month ago",
+   "text": "Highly recommend! Austin came out to inspect the property and took his time answering our questions/look over everything. Great communication and high quality service. Also flexible if needed. Will continue to use and recommend to anyone who needs reliable and quality lawn care."
+  },
+  {
+   "name": "Keisha Darveau",
+   "date": "2 months ago",
+   "text": "I absolutely loved my experience with Austin. The team helped me fix my boring lawn and turned it beautiful! They are reliable, quick and beyond helpful. I can’t recommend them enough"
+  },
+  {
+   "name": "Gloria De Clou",
+   "date": "3 months ago",
+   "text": "Very reliable and great work. I highly recommend this service. Responds instantaneously and updates you if there is any changes."
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5Xj8YTZih5B6zRr4uleoQWZ-RlXoLA2_mBfpfGpkOz8MyHgwXTSwvdrttYg9dyfmZMCKhYaljCfsA-HjWLiQCcSkkcVtVA_jnc_jX6YYsIn0uUAtgHHcSdygeELoCbwEqCBVBcdj-b5T0",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6y5NnTGemH4n_TXHiCbpO0YI-aqJzuzDBTdSRRwPz-ybETIYeQZtuxQR7gRSiWKM7Ya2OSLKY_zbJHxNiY1yTpgcUPlh0hCDDdgEJGVtMSiA2RdfJoeGjyeEqQ8D0m3oUNhp_FaqcrOOI",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb58j0CvULGmNcj4t5rnAIOxDG22YiI_DKoEsMoqgcB-iotoZ4RRJX1sfDPhMGnDU0oZd6dBW2anpxEztLm5BG6tmowhUY91ROhrvMpriS_q537muc8-AzjdcE2WNgtfPG0kzlP68MAkEBQ",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5u350CFzcnpgOdjc7dH91cBHdM5Gop50jBi9P3pbK2wZKztqgx2sWaRUMZV3vvcva5N9Q_zN_KKp6kQpTh-0zocHItCdzeuqwURndyafqOmbHhxnrEMLUsz4yiefkFeVV3TozYsI46SOyj",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6fnCmaVShC1Vl5q9vDZ0n2Zww0ppvIxW0IV9Q0Dz0k51fhII84oZm0l_Jl7NxOV8yAgQx1DhlA3ByM_ezFpFl9FbQHRqVWWG81Vqw-7eDz9ck5exQTHc5S69ZX8AhskE3D9FH4_eWx0JY",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6u1nlzJhj_uE1DpASO9CbUXOKZlN_e46sm8ySJSJMfAlcBggp6LsqJgZ1gsP8mF5dahfXhuwi_s-M8s0TnJWMQKykYlLUzL_5lcakP_ADpuWHto-IBlsQ6reE5pqUG0S8riJIP5K7tXf4A",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7ltT7489QXAGVbm5sfvfGBvFzP7Siy99yWdMEW0vaDRg6UmU_IPfaQnoXq9bSaqbWyp5dWgeQpQug-QevrA6uhj6n1xVvxGPPj24E_b3jxZuyBtKZTnjESWybEFIXBTgIMHPcmFc85nYy0",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7RPyvxJmUe4QMsFZN82H79qMbZdpxQc3EiSnPZaIyxz7v1CJ7fYpCd53h_Fm0Qec5QxIP-kNdLtLaJbjAqTXS7tEX7gwS_gLIOEhUOAwyCGSiJPCrhbBr7nIKxS_rSZt9fF8W_61L7dprW"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5Xj8YTZih5B6zRr4uleoQWZ-RlXoLA2_mBfpfGpkOz8MyHgwXTSwvdrttYg9dyfmZMCKhYaljCfsA-HjWLiQCcSkkcVtVA_jnc_jX6YYsIn0uUAtgHHcSdygeELoCbwEqCBVBcdj-b5T0",
+ "picks": [
+  "09",
+  "02"
+ ]
+}
