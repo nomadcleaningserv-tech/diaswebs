@@ -361,6 +361,130 @@ P.has=function(k){return P.svc.some(function(s){return P.key(s)===k})};
 P.prune=function(el,text){var k=P.key(text==null?el.textContent:text),pr=['screens','gutters','store','build'].concat(String(D.niche||'').toLowerCase()==='pressure'?['windows','tall']:[]);if(pr.indexOf(k)>=0&&!P.has(k)){el.remove();return true}return false};
 
 
+/* shared d/09 helpers (arch photo + headline fit, rating line + review quotes) */
+P.arch09=function(){
+ /* d/09: keep the niche headline inside the arch (arch is smallest at the top of the page) */
+ var aimEl=document.getElementById('aim'),atxEl=document.getElementById('atx');
+ if(aimEl&&D.photos&&D.photos[0]){var ai=aimEl.querySelector('img');if(ai){var hu=D.photos[0]+(/googleusercontent\.com/.test(D.photos[0])?(innerWidth<760?'=w900':'=w1600'):'');var setA=function(){if(ai.getAttribute('src')!==hu)ai.setAttribute('src',hu)};setA();new MutationObserver(setA).observe(ai,{attributes:true,attributeFilter:['src']})}}
+ if(aimEl&&atxEl){var h1=atxEl.querySelector('h1'),fitA=function(){if(!h1)return;h1.style.fontSize='';var W=innerWidth,H=innerHeight,w=W*(W<700?.86:.62),h=H*.72,R=w/2,cx=W/2,top=(H-h)/2,st=atxEl.closest('.st');
+   var off=st?st.getBoundingClientRect().top:0,fs=parseFloat(getComputedStyle(h1).fontSize),i=0;
+   var ok=function(){var rg=document.createRange();rg.selectNodeContents(h1);var rs=[].slice.call(rg.getClientRects()),good=true;rs.forEach(function(r){if(!r.width)return;var y=r.top-off+r.height*.18,hw=y<top+R?Math.sqrt(Math.max(0,R*R-Math.pow(top+R-y,2))):R;if(Math.max(cx-r.left,r.right-cx)+16>hw)good=false});return good};
+   while(!ok()&&i++<40&&fs>28){fs*=.95;h1.style.fontSize=fs+'px'}};
+  fitA();addEventListener('resize',fitA);addEventListener('load',fitA);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitA);setTimeout(fitA,800)}
+};
+P.fix09=function(){var J=function(t){return String(t==null?'':t).replace(/\b([A-Za-z0-9])(?=[A-Za-z0-9])/g,'$1\u2060')},E=function(t){return String(t).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]})};
+  var rt=parseFloat(D.rating),rc=String(D.reviewsCount||'').trim();
+  var addR=function(){var tx=document.getElementById('atx');if(!tx||tx.querySelector('.hrt9')||!(rt>0))return;var hs=tx.querySelector('.hs');if(!hs)return;var p=document.createElement('p');p.className='hrt9';
+   p.textContent=rt>=5?('\u2605 5.0'+(rc?' \u00b7 '+rc+' Google reviews':' on Google')):(rt.toFixed(1)+' on Google'+(rc?' \u00b7 '+rc+' reviews':''));hs.parentNode.insertBefore(p,hs.nextSibling)};
+  var RV=(D.reviews||[]).filter(function(r){return r&&r.text}).slice(0,3);
+  var cut=function(t){t=String(t).replace(/\s+/g,' ').trim();if(t.length<=220)return t;t=t.slice(0,221);t=t.slice(0,t.lastIndexOf(' ')).replace(/[\s,;:.!?\-\u2013\u2014]+$/,'');return t+'\u2026'};
+  var fillW=function(){var g=document.getElementById('lg8');if(!g||!RV.length||g.getAttribute('data-pp')==='1')return;g.setAttribute('data-pp','1');g.className='lg8 lg9';
+   g.innerHTML=RV.map(function(r){return '<div class="rv in">\u201c'+E(J(cut(r.text)))+'\u201d<b>'+E(J(r.name||'Google customer'))+'</b></div>'}).join('')};
+  P.css('.hrt9{font:500 15px/1.4 var(--f);margin:14px auto 0;letter-spacing:.01em}.lg9{grid-template-columns:repeat(3,1fr)!important;gap:5vh 4vw!important;align-items:start!important;max-width:1200px;margin:0 auto}.lg9 div{font:400 24px/1.25 var(--s)!important;text-transform:none!important;letter-spacing:0!important;opacity:1!important;transform:none!important}.lg9 b{margin-top:14px!important}@media(max-width:860px){.lg9{grid-template-columns:1fr!important;gap:5vh!important}.lg9 div{font-size:21px!important}}');
+  var run=function(){addR();var g=document.getElementById('lg8');if(g&&g.getAttribute('data-pp')==='1'&&!g.querySelector('.lg9 div, div'))g.removeAttribute('data-pp');fillW()};
+  run();document.addEventListener('DOMContentLoaded',run);addEventListener('load',run);setTimeout(run,500);setTimeout(run,1500);
+  var g0=document.getElementById('lg8');if(g0)new MutationObserver(function(){var g=document.getElementById('lg8');if(g&&g.getAttribute('data-pp')==='1'&&g.children.length!==RV.length){g.removeAttribute('data-pp');fillW()}}).observe(g0,{childList:true});
+ };
+/* T-011: niche text for d/01, d/04 (lawn, junk, painting) and d/01, d/09 (pressure); exact source-text map, runs before the other niche code */
+P.tpl=(location.pathname.match(/\/d\/(\d+)\.html/)||[])[1]||'';
+(function(){var ni=String(D.niche||'').toLowerCase(),t=P.tpl,own=!!String(D.owner||'').trim();
+ var ok=(['lawn','junk','painting'].indexOf(ni)>=0&&(t==='01'||t==='04'))||(ni==='pressure'&&(t==='01'||t==='09'));if(!ok)return;
+ var N={
+  lawn:{sms:'lawn care',pro:'lawn care pro',intro:'Charlotte yards, looked after the careful way.',h:['A yard the street','notices.'],sub:'Mowing, edging and cleanups in Charlotte.',s:['We don’t just cut grass.','We bring the whole yard back.'],
+   c3:[['Clean cuts','Mowed, edged and trimmed, front and back. Small yards, corner lots and everything in between.'],['Detail','Edges along walks and beds, clippings blown off the drive, so the whole yard looks finished.'],['Care','Gates closed, pets kept in mind, beds treated like our own. Before we leave, we walk the yard with you.']],
+   big:'A yard should look cared for from the street. Every edge, bed and corner is considered.',why:'Charlotte yards grow fast, and red clay shows every bare spot. We work in order, then walk the whole yard before we call it done.',
+   yours:'Your yard, looked after by people you know.',remember:'We remember your yard, your gate and the beds you care about, so every visit gets easier.',ev:['Mowed and edged','Clippings off the walks'],end:'Overgrown ends here',
+   price:'It depends on the size of the yard and what you want done.',whole:'the walk-around, the mowing, the edging and the clean-up',home:'No. Just let us know about gates or pets.',
+   often:['How often should I book?','Most yards need a visit every week or two in the growing season, plus cleanups in spring and fall.'],ready:'A sharper lawn?',
+   lg:['SHARP','lawn','care'],h4:['Every edge sharp.','Every yard tidy.'],
+   sl:[['Fresh cut','Fresh Cut.','Clean Edges.','Tidy Beds.','Some yards you drive past. Others you notice.'],['Big yards','Corner Lots.','Long Edges.','Same Care.','Small yard or big lot, the job gets the same steady hands.'],['Clean-up','Clippings Off.','Walks Blown.','Every Time.','Details customers notice first, done on every visit.']],
+   range:'We look after the whole yard',want:'Want a sharper lawn?'},
+  junk:{sms:'junk removal',pro:'junk removal crew',intro:'Charlotte homes, cleared out the careful way.',h:['Gone today.','Room back tomorrow.'],sub:'Junk removal in Charlotte. Loaded, hauled, swept up.',s:['We don’t just haul junk.','We give you the room back.'],
+   c3:[['Clear out','Furniture, boxes and clutter, loaded and hauled away. One item or a full garage.'],['Detail','Careful in tight hallways and on stairs, so walls and floors stay the way they were.'],['Care','The space is swept out before we go. Before we leave, we walk it with you.']],
+   big:'A garage should hold a car, not a pile. Every box, shelf and corner is considered.',why:'Clutter builds up a little at a time. We load it, haul it and sweep up, then walk the space with you before we call it done.',
+   yours:'Your space, cleared by people you know.',remember:'We take care on stairs and in tight halls, so nothing gets scuffed on the way out.',ev:['Loaded and hauled','Floors swept'],end:'Clutter ends here',
+   price:'It depends on how much there is and how hard it is to reach.',whole:'the walk-through, the lifting, the hauling and the sweep-up',home:'Someone needs to show us what goes. After that, we take it from there.',
+   often:['How soon can you come?','Text us what needs to go and a preferred day, and we confirm by text.'],ready:'More room?',
+   lg:['CLEAR','junk','removal'],h4:['Every load out.','Every floor swept.'],
+   sl:[['Clear out','Clear Space.','Clean Floors.','Room Again.','Some garages hold a car. Others hold everything else.'],['Big jobs','Full Garages.','Whole Rooms.','Same Care.','One couch or a full garage, the job gets the same steady hands.'],['Sweep-up','Loaded.','Hauled.','Swept.','Details customers notice first, done on every job.']],
+   range:'We haul a wide range of stuff',want:'Want your space back?'},
+  painting:{sms:'painting',pro:'painter',intro:'Charlotte homes, painted the careful way.',h:['Fresh paint,','clean lines.'],sub:'House painting in Charlotte.',s:['We don’t just paint walls.','We make rooms feel new.'],
+   c3:[['Clean lines','Walls, trim and doors, painted with crisp edges. One room or the whole house.'],['Detail','Surfaces prepped first, so the paint goes on even and looks finished.'],['Care','Floors and furniture covered, everything put back. Before we leave, we walk the rooms with you.']],
+   big:'A room should feel finished the moment you walk in. Every wall, edge and corner is considered.',why:'Charlotte humidity and red clay dust are hard on paint. We prep first, paint with care, then check every wall before we call it done.',
+   yours:'Your home, painted by people you know.',remember:'We keep track of your colors and finishes, so touch-ups later are easy.',ev:['Prepped and painted','Floors and furniture covered'],end:'Scuffs end here',
+   price:'It depends on the size of the job and what needs painting.',whole:'the walk-through, the prep, the painting and the clean-up',home:'For inside work, someone needs to let us in. For outside work, just let us know about gates or pets.',
+   often:['How soon can you start?','Text us about the job and a preferred day, and we confirm by text.'],ready:'A fresh coat?',
+   lg:['FRESH','house','painting'],h4:['Every edge crisp.','Every wall fresh.'],
+   sl:[['Fresh coat','Fresh Coat.','Clean Lines.','New Rooms.','Some rooms you walk through. Others you notice.'],['Whole rooms','Walls.','Trim.','Doors.','One bedroom or the whole house, the job gets the same steady hands.'],['Clean-up','Covered.','Taped.','Cleaned Up.','Details customers notice first, done on every job.']],
+   range:'We paint a wide range of surfaces',want:'Want a fresh coat?'},
+  pressure:{sms:'pressure washing',pro:'pressure washer',intro:'Charlotte homes, washed the careful way.',h:['Grime you forget','was ever there.'],sub:'Pressure washing in Charlotte.',s:['We don’t just spray water.','We bring the curb appeal back.'],
+   c3:[['Clean surfaces','Siding, driveways, walkways and decks, washed edge to edge.'],['Detail','Corners, edges and the spots you can’t reach, so the whole house looks finished.'],['Care','Plants protected and outdoor furniture handled with care. Before we leave, we walk the property with you.']],
+   big:'A house should look cared for from the street. Every wall, walk and corner is considered.',why:'Charlotte siding collects pollen, red clay dust and mildew. We wash it with care, then check every surface before we call it done.',
+   yours:'Your home, washed by people you know.',remember:'We remember your home and the spots that need extra care, so every visit gets easier.',ev:['Washed top to bottom','Plants protected'],end:'Grime ends here',
+   price:'It depends on the size of the house and what you want washed.',whole:'the walk-around, the washing and the clean-up',home:'No. Just let us know about gates or pets.',
+   often:['How often should I book?','Most homes get washed once a year, and driveways whenever they start to look gray.'],ready:'A cleaner house?'}
+ }[ni];
+ var A=own?'Alex':'us',X={};
+ if(t==='01'){X={
+  'Charlotte homes, cleaned by hand. Pane by pane, by the owner himself.':N.intro,
+  'Glass you forget':N.h[0],'is even there.':N.h[1],'Window cleaning in Charlotte by owner Alex.':N.sub,
+  'We don’t just wash windows.':N.s[0],'We let the daylight back in.':N.s[1],
+  'Owner, and the person who shows up. He quotes the job, does the work and walks the house with you before he leaves.':own?'Owner. Alex quotes the job, answers the phone and stands behind the work.':'The crew that shows up. We quote the job, do the work and walk through it with you before we leave.',
+  'One owner, no rotating crews. Every visit follows the same three steps, so your windows look the same every season.':'You deal with '+A+' directly. Every job follows the same three steps, so the result looks the same every time.',
+  'Clarity':N.c3[0][0],'Glass, frames and sills, inside and out. One, two and three-story homes, two-story foyers and tall living room windows.':N.c3[0][1],
+  'Detail':N.c3[1][0],'Screens washed and tracks wiped out, so the whole window looks finished, not just the glass in the middle.':N.c3[1][1],
+  'Care':N.c3[2][0],'Shoes off inside, bushes and furniture treated like his own. Before he leaves, Alex walks the house with you.':N.c3[2][1],
+  'A window should say something before you open it. Every pane, track and screen is considered.':N.big,
+  'Charlotte glass collects pollen, red clay dust and rain spots. Alex cleans it by hand, then checks every pane in daylight before he calls it done.':N.why,
+  'Recent homes':'Recent jobs','Real jobs from Alex’s Google profile, finished pane by pane.':'Real jobs from our Google profile.',
+  'See your price before you call.':'Get a quote before you call.','Set up your home. The estimate updates as you go, and one tap sends it to Alex to pick a day.':'Tell us about the job, and one tap sends it to Alex to pick a day.',
+  'Your estimate':'Your request','Based in East Charlotte. Type your address to see if you’re in Alex’s regular area.':'Type your address to see if you’re in our regular area.',
+  'Your windows, looked after by one person.':N.yours,
+  'Alex started Your Company in 2021. No call centers and no rotating crews. You text Alex, he gives you the price, and he’s the one who shows up.':'No call centers. You text us, we give you a price, and we show up when we say we will.',
+  'He remembers your home, your screens and the tricky window over the stairs, so every visit gets easier.':N.remember,
+  'Glass inside and out':N.ev[0],'Screens washed, tracks wiped':N.ev[1],'Before he leaves':'Before we leave','Next season':'Next time','A text when it’s time again':'A text when you need us again',
+  'Streaks end here':N.end,'Every visit ends with a walk-through in daylight. If a pane isn’t right, Alex fixes it before he packs up.':'Every job ends with a walk-through. If something isn’t right, we fix it before we pack up.',
+  'How much does window cleaning cost?':'How much does '+N.sms+' cost?',
+  'It depends on how many windows you have, how many stories the house is, and whether you want inside, screens or gutters too. The calculator above gives you an estimate in seconds. Alex confirms the final price before any work starts.':N.price+' Tell us about the job above, and we confirm the price before any work starts.',
+  'What’s included in a clean?':'What’s included?','Glass inside and out, frames and sills wiped down, screens washed and window tracks cleaned. You can choose outside only if that’s all you need.':'Every job covers '+N.whole+'.',
+  'Can you reach high windows?':'Can you work around my schedule?','Yes. Alex brings ladders and water-fed poles for second and third-story glass, two-story foyers and tall living room windows.':'Yes. Pick a preferred day above, and we confirm by text.',
+  'For inside cleaning, someone needs to let Alex in. For outside-only cleans, just let him know about gates or pets.':N.home,
+  'If the weather would leave spots on freshly cleaned outside glass, Alex will text you to pick a new day.':'If the weather gets in the way, we text you to pick a new day.',
+  'How often should I book?':N.often[0],'Most Charlotte homeowners book twice a year: once after spring pollen season and once in the fall. Storefronts usually go on a monthly schedule.':N.often[1],
+  'Call or text Alex at (555) 123-4567, or get your price above and send it to him in one tap.':'Call or text us at (555) 123-4567, or send your request above in one tap.',
+  'Clear glass?':N.ready,'Get my price':'Get a quote'};
+  P.css('.builds figcaption,#jobs figcaption{display:none!important}#services .svc p,#services .svc ul{display:none!important}');}
+ if(t==='04'){X={
+  'CLEAN':N.lg[0],'window':N.lg[1],'cleaning':N.lg[2],'Every drop off.':N.h4[0],'Every pane clear.':N.h4[1],
+  'Crystal clear':N.sl[0][0],'Crystal Clear.':N.sl[0][1],'Glass.':N.sl[0][2],'Re-Freshed.':N.sl[0][3],'Some windows you look through. Others you notice.':N.sl[0][4],
+  'Tall foyers':N.sl[1][0],'Two Stories.':N.sl[1][1],'One Ladder.':N.sl[1][2],'No Streaks.':N.sl[1][3],'The glass you can’t reach is the glass we start with.':N.sl[1][4],
+  'Screens & tracks':N.sl[2][0],'Every Screen.':N.sl[2][1],'Every Track.':N.sl[2][2],'Re-Hung.':N.sl[2][3],'Details customers notice first, done on every inside clean.':N.sl[2][4],
+  'We clean a wide range of glass':N.range,
+  'We are Your Company, an owner-run window cleaner in Charlotte. Since 2021, Alex has cleaned glass inside and out, washed screens, wiped tracks and cleared gutters, supporting homeowners with careful, complete work that earned 109 five-star reviews.':'We are Your Company, '+(own?'an owner-run ':'a local ')+N.pro+' in Charlotte, supporting homeowners with careful, complete work that earned 109 five-star reviews.',
+  'Want some… clear glass? Get your price now!':N.want+' Get a quote now!','Want some… clear glass in your house? Text us now!':N.want+' Text us now!',
+  'Estimate':'Your request','Get your price':'Get a quote','Pricing':'Free quote'};
+  /* rating line under the hero headline */
+  var rl=function(){var cap=document.querySelector('.cap');if(!cap||cap.querySelector('.hrt4')||!(P.r>0))return;var h=cap.querySelector('h1');if(!h)return;var p=document.createElement('p');p.className='hrt4';
+   p.textContent=P.five?('\u2605 5.0'+(P.n?' \u00b7 '+P.n+' Google reviews':' on Google')):(P.fmt(P.r)+' on Google'+(P.n?' \u00b7 '+P.n+' reviews':''));h.parentNode.insertBefore(p,h.nextSibling)};
+  P.css('.cc .ft{display:none!important}');P.css('.hrt4{font:600 15px/1.4 inherit;margin-top:12px;letter-spacing:.01em}');rl();document.addEventListener('DOMContentLoaded',rl)}
+ if(t==='09'){var G=own?'You deal with Alex directly.':'You deal with us directly.';X={
+  'Clear glass,':'Grime off.','done by hand.':'Curb appeal on.','Window cleaning in Charlotte. Inside and out, screens and tracks, by the owner himself.':'Pressure washing in Charlotte. Grime, mildew and stains, gone.',
+  'We look at every pane together and agree on the job.':'We look at every surface together and agree on the job.',
+  'By hand':'Wash','Glass, frames and sills, inside and out, pane by pane.':'Siding, walks and drives, washed with care, top to bottom.',
+  'Daylight check':'Final walk','Every pane checked with you before Alex leaves.':'Everything checked with you before we leave.',
+  'Screens washed & rehung':'Plants protected','Tracks & sills wiped':'Outdoor furniture handled with care','Drop cloths inside':'Top-to-bottom wash','Shoes off indoors':'Walks rinsed clean',
+  'More light':'Curb appeal','Rooms feel brighter the same day.':'The whole street sees the difference.','A clearer view':'A cleaner house','No film, no spots, no streaks.':'No mildew, no grime, no gray concrete.',
+  'One owner who knows your home.':G,'Real glass. Real clear.':'Real homes. Real clean.','All the windows you love, just cleaned the careful way.':'The home you love, just washed the careful way.',
+  'The view':'The house','looks clearer.':'looks new.','Hungry for clear glass?':'Ready for a cleaner house?',
+  'Be the first on Alex’s schedule. Set up your home and send it in one tap.':'Tell us about the job and send it in one tap.','Get your price':'Get a quote','Pricing':'Free quote'};
+  P.$('h6').forEach(function(h){if(h.textContent.trim()==='Hours')P.hide(h.parentNode)});
+  document.addEventListener('DOMContentLoaded',function(){P.$('h6').forEach(function(h){if(h.textContent.trim()==='Hours')P.hide(h.parentNode)})});
+  if(P.arch09)P.arch09();if(P.fix09)P.fix09()}
+ var xGo=function(root){var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,l=[];while((n=tw.nextNode()))l.push(n);l.forEach(function(n){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var raw=n.nodeValue,core=raw.replace(/\s+/g,' ').trim();if(core&&X.hasOwnProperty(core))n.nodeValue=raw.replace(/\S[\s\S]*\S|\S/,X[core])})};
+ xGo(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1)xGo(x);else if(x.nodeType===3&&x.parentNode)xGo(x.parentNode)})})}).observe(document.body,{childList:true,subtree:true});
+ P.xMap=X;
+})();
+
 /* niche: "pressure" swaps the window-only hero lines for pressure washing wording */
 P.niche=String(D.niche||'').toLowerCase();
 if(P.niche==='pressure'){
@@ -549,32 +673,12 @@ if(P.nicheX){
  P.$('.tile').forEach(function(t){if(/texts his arrival|panes, frames and sills|Screens washed and rehung|three-story homes|Gutter clearing by hand|Storefronts on a recurring/.test(t.textContent))P.hide(t)});
  P.css('.emb{display:none!important}');
 
- /* d/09: keep the niche headline inside the arch (arch is smallest at the top of the page) */
- var aimEl=document.getElementById('aim'),atxEl=document.getElementById('atx');
- if(aimEl&&D.photos&&D.photos[0]){var ai=aimEl.querySelector('img');if(ai){var hu=D.photos[0]+(/googleusercontent\.com/.test(D.photos[0])?(innerWidth<760?'=w900':'=w1600'):'');var setA=function(){if(ai.getAttribute('src')!==hu)ai.setAttribute('src',hu)};setA();new MutationObserver(setA).observe(ai,{attributes:true,attributeFilter:['src']})}}
- if(aimEl&&atxEl){var h1=atxEl.querySelector('h1'),fitA=function(){if(!h1)return;h1.style.fontSize='';var W=innerWidth,H=innerHeight,w=W*(W<700?.86:.62),h=H*.72,R=w/2,cx=W/2,top=(H-h)/2,st=atxEl.closest('.st');
-   var off=st?st.getBoundingClientRect().top:0,fs=parseFloat(getComputedStyle(h1).fontSize),i=0;
-   var ok=function(){var rg=document.createRange();rg.selectNodeContents(h1);var rs=[].slice.call(rg.getClientRects()),good=true;rs.forEach(function(r){if(!r.width)return;var y=r.top-off+r.height*.18,hw=y<top+R?Math.sqrt(Math.max(0,R*R-Math.pow(top+R-y,2))):R;if(Math.max(cx-r.left,r.right-cx)+16>hw)good=false});return good};
-   while(!ok()&&i++<40&&fs>28){fs*=.95;h1.style.fontSize=fs+'px'}};
-  fitA();addEventListener('resize',fitA);addEventListener('load',fitA);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitA);setTimeout(fitA,800)}
+ P.arch09();
  var tt=function(){var w=(D.name||'')+' | '+V.nav+' in '+(c.city||D.city||'Charlotte');if(document.title!==w)document.title=w};tt();setTimeout(tt,300);setTimeout(tt,1500);
  P.$('p').forEach(function(p){if(/^Customers mention the same things/.test(p.textContent.trim()))P.hide(p)});
  P.phrase(/neighborhoods we clean every day/g,function(){return 'neighborhoods we work in every day'});
  if(!(D.photos&&D.photos.length))P.$('img').forEach(function(i){if(/\/img\//.test(i.getAttribute('src')||''))P.hide(i)});
- /* d/09: rating line in the hero + full review quotes in "In their words" */
- (function(){var J=function(t){return String(t==null?'':t).replace(/\b([A-Za-z0-9])(?=[A-Za-z0-9])/g,'$1\u2060')},E=function(t){return String(t).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]})};
-  var rt=parseFloat(D.rating),rc=String(D.reviewsCount||'').trim();
-  var addR=function(){var tx=document.getElementById('atx');if(!tx||tx.querySelector('.hrt9')||!(rt>0))return;var hs=tx.querySelector('.hs');if(!hs)return;var p=document.createElement('p');p.className='hrt9';
-   p.textContent=rt>=5?('\u2605 5.0'+(rc?' \u00b7 '+rc+' Google reviews':' on Google')):(rt.toFixed(1)+' on Google'+(rc?' \u00b7 '+rc+' reviews':''));hs.parentNode.insertBefore(p,hs.nextSibling)};
-  var RV=(D.reviews||[]).filter(function(r){return r&&r.text}).slice(0,3);
-  var cut=function(t){t=String(t).replace(/\s+/g,' ').trim();if(t.length<=220)return t;t=t.slice(0,221);t=t.slice(0,t.lastIndexOf(' ')).replace(/[\s,;:.!?\-\u2013\u2014]+$/,'');return t+'\u2026'};
-  var fillW=function(){var g=document.getElementById('lg8');if(!g||!RV.length||g.getAttribute('data-pp')==='1')return;g.setAttribute('data-pp','1');g.className='lg8 lg9';
-   g.innerHTML=RV.map(function(r){return '<div class="rv in">\u201c'+E(J(cut(r.text)))+'\u201d<b>'+E(J(r.name||'Google customer'))+'</b></div>'}).join('')};
-  P.css('.hrt9{font:500 15px/1.4 var(--f);margin:14px auto 0;letter-spacing:.01em}.lg9{grid-template-columns:repeat(3,1fr)!important;gap:5vh 4vw!important;align-items:start!important;max-width:1200px;margin:0 auto}.lg9 div{font:400 24px/1.25 var(--s)!important;text-transform:none!important;letter-spacing:0!important;opacity:1!important;transform:none!important}.lg9 b{margin-top:14px!important}@media(max-width:860px){.lg9{grid-template-columns:1fr!important;gap:5vh!important}.lg9 div{font-size:21px!important}}');
-  var run=function(){addR();var g=document.getElementById('lg8');if(g&&g.getAttribute('data-pp')==='1'&&!g.querySelector('.lg9 div, div'))g.removeAttribute('data-pp');fillW()};
-  run();document.addEventListener('DOMContentLoaded',run);addEventListener('load',run);setTimeout(run,500);setTimeout(run,1500);
-  var g0=document.getElementById('lg8');if(g0)new MutationObserver(function(){var g=document.getElementById('lg8');if(g&&g.getAttribute('data-pp')==='1'&&g.children.length!==RV.length){g.removeAttribute('data-pp');fillW()}}).observe(g0,{childList:true});
- })();
+ P.fix09();
 }
 
 /* no owner name in the prospect file: rewrite owner sentences into "we" voice (runs before name replacement) */

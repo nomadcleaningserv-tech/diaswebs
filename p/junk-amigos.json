@@ -16,11 +16,6 @@
  ],
  "reviews": [
   {
-   "name": "Veronica Hunter",
-   "date": "a day ago",
-   "text": "Job well done. Fast and reliable service and reasonably priced for the amount of things I needed to get rid of. I will definitely be using Junk Amigos again."
-  },
-  {
    "name": "Sean Medrano",
    "date": "a month ago",
    "text": "Great guys! They assisted me in my Junk removal job, I now have my garage clean of all clutter. Definitely will hire again."
@@ -34,6 +29,11 @@
    "name": "Kiara Vasquez",
    "date": "3 months ago",
    "text": "Amazing experience from start to finish! They were professional, friendly, responsive, and made the whole process so easy. They showed up on time, worked quickly, and did a great job clearing everything out. I highly recommend -great service and great people!"
+  },
+  {
+   "name": "Veronica Hunter",
+   "date": "a day ago",
+   "text": "Job well done. Fast and reliable service and reasonably priced for the amount of things I needed to get rid of. I will definitely be using Junk Amigos again."
   }
  ],
  "photos": [
