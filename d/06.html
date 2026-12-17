@@ -545,6 +545,20 @@ if(P.nicheX){
  P.$('p').forEach(function(p){if(/^Customers mention the same things/.test(p.textContent.trim()))P.hide(p)});
  P.phrase(/neighborhoods we clean every day/g,function(){return 'neighborhoods we work in every day'});
  if(!(D.photos&&D.photos.length))P.$('img').forEach(function(i){if(/\/img\//.test(i.getAttribute('src')||''))P.hide(i)});
+ /* d/09: rating line in the hero + full review quotes in "In their words" */
+ (function(){var J=function(t){return String(t==null?'':t).replace(/\b([A-Za-z0-9])(?=[A-Za-z0-9])/g,'$1\u2060')},E=function(t){return String(t).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]})};
+  var rt=parseFloat(D.rating),rc=String(D.reviewsCount||'').trim();
+  var addR=function(){var tx=document.getElementById('atx');if(!tx||tx.querySelector('.hrt9')||!(rt>0))return;var hs=tx.querySelector('.hs');if(!hs)return;var p=document.createElement('p');p.className='hrt9';
+   p.textContent=rt>=5?('\u2605 5.0'+(rc?' \u00b7 '+rc+' Google reviews':' on Google')):(rt.toFixed(1)+' on Google'+(rc?' \u00b7 '+rc+' reviews':''));hs.parentNode.insertBefore(p,hs.nextSibling)};
+  var RV=(D.reviews||[]).filter(function(r){return r&&r.text}).slice(0,3);
+  var cut=function(t){t=String(t).replace(/\s+/g,' ').trim();if(t.length<=220)return t;t=t.slice(0,221);t=t.slice(0,t.lastIndexOf(' ')).replace(/[\s,;:.!?\-\u2013\u2014]+$/,'');return t+'\u2026'};
+  var fillW=function(){var g=document.getElementById('lg8');if(!g||!RV.length||g.getAttribute('data-pp')==='1')return;g.setAttribute('data-pp','1');g.className='lg8 lg9';
+   g.innerHTML=RV.map(function(r){return '<div class="rv in">\u201c'+E(J(cut(r.text)))+'\u201d<b>'+E(J(r.name||'Google customer'))+'</b></div>'}).join('')};
+  P.css('.hrt9{font:500 15px/1.4 var(--f);margin:14px auto 0;letter-spacing:.01em}.lg9{grid-template-columns:repeat(3,1fr)!important;gap:5vh 4vw!important;align-items:start!important;max-width:1200px;margin:0 auto}.lg9 div{font:400 24px/1.25 var(--s)!important;text-transform:none!important;letter-spacing:0!important;opacity:1!important;transform:none!important}.lg9 b{margin-top:14px!important}@media(max-width:860px){.lg9{grid-template-columns:1fr!important;gap:5vh!important}.lg9 div{font-size:21px!important}}');
+  var run=function(){addR();var g=document.getElementById('lg8');if(g&&g.getAttribute('data-pp')==='1'&&!g.querySelector('.lg9 div, div'))g.removeAttribute('data-pp');fillW()};
+  run();document.addEventListener('DOMContentLoaded',run);addEventListener('load',run);setTimeout(run,500);setTimeout(run,1500);
+  var g0=document.getElementById('lg8');if(g0)new MutationObserver(function(){var g=document.getElementById('lg8');if(g&&g.getAttribute('data-pp')==='1'&&g.children.length!==RV.length){g.removeAttribute('data-pp');fillW()}}).observe(g0,{childList:true});
+ })();
 }
 
 /* no owner name in the prospect file: rewrite owner sentences into "we" voice (runs before name replacement) */
