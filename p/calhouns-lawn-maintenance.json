@@ -1,0 +1,49 @@
+{
+ "name": "Calhoun’s Lawn Maintenance",
+ "niche": "lawn",
+ "phone": "(704) 898-0990",
+ "city": "Gastonia",
+ "reviewsCount": 24,
+ "rating": 5.0,
+ "services": [
+  "Weekly lawn mowing",
+  "Edging",
+  "Mulch beds",
+  "Shrub trimming",
+  "Seasonal cleanups"
+ ],
+ "areas": [
+  "Gastonia"
+ ],
+ "reviews": [
+  {
+   "name": "Dr Shank",
+   "date": "3 days ago",
+   "text": "I have been doing business with them for a number of years. They always do a great job on the lawn and also other landscaping projects. I would highly recommend them."
+  },
+  {
+   "name": "Tristin Hendren",
+   "date": "8 months ago",
+   "text": "Jordan and his crew were absolute professionals. They have my yard new life. Showed up weekly and did an amazing job."
+  },
+  {
+   "name": "Billy Thompson",
+   "date": "8 months ago",
+   "text": "Calhouns has been great!  Our new home’s yard looks great and the advice and care they put into it makes us confident moving forward! Jordan and his staff treat our yard like it’s there’s, and it shows!"
+  },
+  {
+   "name": "Greg W337",
+   "date": "a year ago",
+   "text": "Calhouns lawn maintenance is extremely professional, reliable, and efficient at all lawn care, I recommend this company to anyone looking for a professional"
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb55enDXwSFN8SoHIk2VmPHm9SHZMWbr-ceBq5_88DyKmmiHfCjW_d5UbvNkoeoTtlKr13jHLyiZQUkYzUT2EyREFskVgZAGN4jeSqTQALCfqq4i72IcF_jkuaf751h6WkxzeliI",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6cyQYduZ24y6v3hZyEW4mNawyAHIsNIPyG3r3rrmhbDEo1fP7bgrc1hKkIrY3B_acu3mqZjf3hk4un5e6yQYO6xkXxPahF4gXFUtVq_PwmkE4EkAzUyNZvf09GB1JCbezCJ20TsCLZmVeQ",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6li3kyQXRAi5aNYcJRn-PYIDA0OfINq9iwQPObbm4qxQ-0TWivfp1tKpgQtKE0cwclL1Cj3pHZmeKEW_a-bsK8vbK2ybO1hINr_4qIBWpYW_JrEz6ihIZWueskIkmjY1F2i3rFUn8bcDBg",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5CVd-iLG6-rVGB59nOyJXyZOWBs6QW-BqopDUd5YofxIsqXfuInlMdkMj21FrxxkJtDpKJtbV0Ua2zg1lon1W5i2ZK4YLwpE97FLdICGSuWjecR0TV_VM4gLef4YqEYVi6J-Xg7GEQJOAM",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6lxpmAYDKFJeFtSxFIE6WF-Be7kSBO5FvV6Z26350x6AX-MWTd_ExNyMjaCJWpvDBidSudum9rq4xk-5IFQ4lvkvRp8v6DDOYjiUGOZMFvkjx_ByG4m3c1Hx2bc8lcAHjM6KBwDumMV-d7"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb55enDXwSFN8SoHIk2VmPHm9SHZMWbr-ceBq5_88DyKmmiHfCjW_d5UbvNkoeoTtlKr13jHLyiZQUkYzUT2EyREFskVgZAGN4jeSqTQALCfqq4i72IcF_jkuaf751h6WkxzeliI",
+ "owner": "Jordan"
+}

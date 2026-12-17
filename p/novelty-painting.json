@@ -1,0 +1,51 @@
+{
+ "name": "Novelty Painting Inc",
+ "niche": "painting",
+ "phone": "(704) 287-6053",
+ "city": "Charlotte",
+ "reviewsCount": 26,
+ "rating": 5.0,
+ "services": [
+  "Interior painting",
+  "Ceiling repair and painting",
+  "Drywall patching",
+  "Cabinet painting",
+  "Built-ins and trim"
+ ],
+ "areas": [
+  "Charlotte"
+ ],
+ "reviews": [
+  {
+   "name": "Dan Blaisdell",
+   "date": "a month ago",
+   "text": "Novelty Painting helped me clean up a ceiling after water damage required cutting a hole to access the upstairs drain. After everything dried, you can't see the patch, any water stains, or even where a repair was done. Cleanest paint work I've seen without painting the entire ceiling. Liked their work so much, planning to repaint the entire downstairs now!"
+  },
+  {
+   "name": "L Harry",
+   "date": "a year ago",
+   "text": "Robin and team were able to fit me in on short notice. They filled numerous holes in drywall and repaired damage to ceilings. They painted with precision. Professional, courteous, and prompt."
+  },
+  {
+   "name": "Tracie Latham",
+   "date": "a year ago",
+   "text": "Robin did an excellent job painting our custom built closet. It turned out beautiful and he got the job done as quickly as he could as we were moving into our new home. I would highly recommend him for any custom painting job!!!"
+  },
+  {
+   "name": "Jason Denman",
+   "date": "7 months ago",
+   "text": "They painted the walls of two rooms, hallway, and stairs in my home. I am very happy with and recommend them."
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6AZUODLELyujgLWqpvaZh_xdDOy807SgwFMo6-4RDr-aWuhOw5bYEqlGKgVK5xf5l1IPL-KNXvhyd6QEVuDLwVDDJXZBHRkiC1qAEc2CbbqKYA2FzKT4aFUiLu5hc-asU8BeVKMw",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4qXirTkihsicucOtMHSj59kq_JB7QPfyv_H5bf2r76jAW0zdxrq7QD_8lqi5lJYyZdX5JDVMFAasMDgu7RE3scyabcHpxihlm9CYLD82UTWwZbHOQT4KggDPHVNw5DzXq1uBk1QxyuX1o3",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5bPrt5zCCVTE2Jk_Fq-8Q2kRDY_IV3yBsymuNwj5NABD_VYo3-uq5snxgikE8yn4TJuOnBI6MtJvy-KcuPtpVcu87uZ1LaFLuQxape9qUEV5o1LjQSjabqOJRU0p2b47Et69CWNA",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4qTtBhfEBfSJvhqIH6TgwkBhFq9i42GUI4HL15QSWt-G9k3L9HlrcKn1sLxWxew_zKgSeIjv3U7_p6XTLQ7yaUJ89RTldb01UmhRvG6qt8kHgnWxMBpRuDVbE_1uP9NDv18q54",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6JcV8okHzQsv0xEB1jra4yU-LHJO6OSAIQ7xIvqU5GmBkMlb1ZLgZ_vC39VHWGHRxpMXrLM3ojm6X8lKbvkjLRYRaakQkju4oiuG28QrqMzi2swpxNsbFYAOra-9_LpI5_E0zqkZdJIPor",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7e-vC6k2lCkMO11kyTwxXBX0sLxYspdmhWog8_efQxMMN4wnCuJlimUiJXCODkVYMyvPyvsNgjiC_p2Rk_HhJTKvQmwxWHLUFax3qDPBY9fMgnP3HgipEsP7QCZGP3Q1WQki8E"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6AZUODLELyujgLWqpvaZh_xdDOy807SgwFMo6-4RDr-aWuhOw5bYEqlGKgVK5xf5l1IPL-KNXvhyd6QEVuDLwVDDJXZBHRkiC1qAEc2CbbqKYA2FzKT4aFUiLu5hc-asU8BeVKMw",
+ "owner": "Robin",
+ "logo": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7hocIaUbvGNZhYllr-z-6L1Tr83byqrgBnbvBoEHIDPMjKiANo_I2YTLYjVdy64hVG8zUSZ2QhIH2ojuLKRXe7w--Y6pBRMggMFVQ6Xk6sLl5D-gHncYfqvJWXAMDgnt-evVQ"
+}
