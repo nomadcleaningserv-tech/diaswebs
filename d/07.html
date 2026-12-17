@@ -650,6 +650,10 @@ if(P.niche==='pressure'){(function(){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setTimeout(go,400);setTimeout(go,1500);setTimeout(go,3000);
  new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(function(n){if(n.nodeType===3)fix(n);else if(n.nodeType===1)run(n)})})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 })()}
+/* pressure: emblem badge "Inside + Out" -> "Top to Bottom" */
+if(String(D.niche||'').toLowerCase()==='pressure'){var bdg=function(){P.$('.badge span').forEach(function(sp){[].slice.call(sp.childNodes).forEach(function(n){if(n.nodeType!==3)return;var v=n.nodeValue.trim();if(/^inside$/i.test(v))n.nodeValue='TOP';else if(/^\+\s*out$/i.test(v))n.nodeValue='TO BOTTOM'})})};document.addEventListener('DOMContentLoaded',bdg);addEventListener('load',bdg)}
+/* d/04: long company names wrap inside the send button on phones */
+if(P.tpl==='04')P.css('#send.pill{white-space:normal!important;max-width:100%;box-sizing:border-box;height:auto!important;line-height:1.25!important;text-align:center;padding-top:12px!important;padding-bottom:12px!important}');
 window.PP=P;
 })();
 </script><script id="ppcfg">(function(){var P=window.PP;if(!P)return;P.ba([]);var n=P.n,r=P.r;
