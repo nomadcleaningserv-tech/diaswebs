@@ -1,0 +1,54 @@
+{
+ "name": "Patricio Painting Services",
+ "niche": "painting",
+ "phone": "(704) 501-6602",
+ "city": "Concord",
+ "reviewsCount": 21,
+ "rating": 5.0,
+ "services": [
+  "Interior painting",
+  "Exterior painting",
+  "Cabinet painting",
+  "Drywall and ceiling repair",
+  "Wood rot repair"
+ ],
+ "areas": [
+  "Concord"
+ ],
+ "reviews": [
+  {
+   "name": "K. McDonald",
+   "date": "a month ago",
+   "text": "Jose did a wonderful job on my home. I had a water leak, he repair the ceiling and painted the wall where the plummer had to cut through. You would never know there was damage. Thank you Jose for the amazing work!"
+  },
+  {
+   "name": "Patrick Mulligan",
+   "date": "5 months ago",
+   "text": "Patricio Painting Services did an outstanding job. Family owned business, great communication all the way through, went extra mile to fix some moulding trim on columns! I would highly recommend using these guys."
+  },
+  {
+   "name": "Jared Tugwell",
+   "date": "6 months ago",
+   "text": "Jose and team did an excellent job fixing several rotten wood areas and painting.  Very professional job.  I would highly recommend Patricio Painting Services"
+  },
+  {
+   "name": "Effie Sproul",
+   "date": "6 months ago",
+   "text": "These guys are amazing! They are very professional. Their work is impeccable and the cleanup is great! I highly recommend them and will be using Patricio Painting Services again."
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7pclnO5OLOPdMuxZDU6wboOtJJJzDRL2ZzLzuOQH8syYjbo4CCnA2SHDbW8_eMdJO-G_Iu8ELs-DvIKymSqds6UMll3cThcLiGFCc0WFKA0XNy6u-94dA7_Kh_SK6HS8aT0CAEGhAx-FqE",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5H2neH_isrTbf2QIWwI-rjsyqCc2FAE7bzjHM1m4mAWaJJwyVJw7G5RlDnf73VgcJqYWuhBRsZniQjLPJJNFZ7y_RmZuk7cINVIaWPudZqgMH2CVg_Cil75xj-nur3WyAkjauBA16twEw",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6HhbGBvqAr67N1XAY9b7QzBdNDiGEx8RfJwDzP_cCvFSPxNRW-uApMYwRS4XbXdp-XkFRxscGmb2rvxI32cObxWFhVE85yvGz9Qr1tRlyp1x6qwYT58qlFiQPosFCydv-ejh8zyAEVy5k",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5TrrW4NmmjguTrwsy0q8mDnijryyobVBzW3jSA9TXNcxsN30WzUuSvmDeDJds6T9UNg272nX4bvdF0NAuhKCEdyK5q3SM68OwUqFuNVXQroPbpf8GLz2ZSfIMkHvUvOIzZb4eojZ1xYNk",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6EXWrC9hGYuzeTgxp9rUOtWM1blN-9bXcyy27cAMhX4zdcdOgMDthtwKIO8mQMc7WrBA0gPBVaJhkDSp7H6MKgCEz8Y6j6AKx8H6c7VZQsR5qmDzPGQTWRx0t9cTMYYV7uh0IvZ5bzMnE",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6QtJgiVEsdL4G-zAUyBFMZepBPTMF_rRIkYlE-aHebSbA2RAGhwV0u0aESp7_6jx5Px0fcBwAZr2xRLmXpQowuGHfsBW2vzfggajBUtuEJEEZTZ4WU_4WTtjxkGYExEbFDCkZ_cc6XKn0X",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb43qOpxwRCXTB6tSCor2XRbsPHh3ICWV8vMSNdIAOGS6DJoCbfksW71TCYrEaFFiQQ66pSxpMyOxPIMSRQeWxNX4VSbukKFA3kjKcv5_4Dw0EQNEKpBInl2SOLxk5UXZ4j7G_Sdh89t9_4"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7pclnO5OLOPdMuxZDU6wboOtJJJzDRL2ZzLzuOQH8syYjbo4CCnA2SHDbW8_eMdJO-G_Iu8ELs-DvIKymSqds6UMll3cThcLiGFCc0WFKA0XNy6u-94dA7_Kh_SK6HS8aT0CAEGhAx-FqE",
+ "picks": [
+  "09",
+  "02"
+ ]
+}

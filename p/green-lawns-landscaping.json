@@ -1,0 +1,50 @@
+{
+ "name": "Green Lawns Landscaping",
+ "niche": "lawn",
+ "phone": "(704) 488-2842",
+ "city": "Indian Trail",
+ "reviewsCount": 61,
+ "rating": 4.9,
+ "services": [
+  "Lawn mowing",
+  "Bush trimming",
+  "Mulch and beds",
+  "Aeration",
+  "Landscaping"
+ ],
+ "areas": [
+  "Indian Trail"
+ ],
+ "reviews": [
+  {
+   "name": "Mark Moiseyenko",
+   "date": "2 months ago",
+   "text": "Green Lawns Landscaping did an excellent job trimming my bushes and aerating my lawn. They were professional, thorough, and did a great job improving the overall appearance of my yard. I’m very happy with their work and would highly recommend them to anyone looking for quality landscaping services!"
+  },
+  {
+   "name": "Toys4U",
+   "date": "8 months ago",
+   "text": "This is an absolutely fantastic team! They are very punctual, it's really easy to communicate with them, and they maintain a great dialogue. They did an incredible job trimming the bushes, mowing the lawn, and laying mulch. I absolutely loved the result. I highly recommend you guys to anyone who needs quality work. They really do an outstanding job and pay attention to every detail"
+  },
+  {
+   "name": "Milena Belorusets",
+   "date": "a year ago",
+   "text": "Great people & excellent work! Highly recommended!"
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5sC9yJMI-UbZCX1uvieOYg0MDWp8o37jHVNqzB7E8XSBL3reEmi0dGqk1kEJ7RW-_yG6A5eBi3usybaAHiEROfqxl1rMyN2PvLLS4l_ysNecOC_aLh_BsCX6hr2yfdnSO9is9ymfINABrP",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6HoE21TVf5RhmmeWNz95-4iOeT_KFlob0t0LOhNhIEM1bnefAko9T5y_6vU63NF-l0AThCIMN6Wne61O8aRzJ8c3xAYes_Bly9U2tbQmv48nczz2vgEdYjMTzIk4wZ92bczX9-Jg",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5FTcSYVYgjSBDJ5ieIWHhTx5wUyu3BlhhVyxb14sPZZ75fECeP7KqhTBlVelcvaogkp9XF8nymOiKBOoKcTv8d65rr1Sk0U9cAsgp_VEY0tDBuYDkYAj52Cim062WFM-QIrU9D_LuNQKGE",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7eihEcFBMw7w8EA32ycT62qx-61FryCSnieNDhU7WmvT7bZ9nfnVghXTTLq0IDJumHsuPVgN3NU5qz3oD0Q5aA5SWYi-2BT3WjvSQQet3kFCbGn7aK2EQ7gM6B3oUjn5IfrGqSgMd9GwI",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7PQjkfBxGdBfSLX7YQ-WuDAqJeJUwkX3hQo9m5CplBfJ3TsIzM1xovKUQHMuYxj-4gBvD0XJCzpXrnbLQ4VxJv9YVoJH3OPPdZn_rFv70Aj9XrnB3LlrLrpN7FqI3mMV_SulXYYdBl3EPz",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4P1FA0RbajuLP0hHRrSZmmIlS_W8HAuWpHzIdZR-bo-uFlgkHu2s7s6qGfbjTEpg5F0jp9vWsGfKYuvOBSbsNDJzCXxolG3YxBmrzJ43Tv6q2v3HezrCvXnRY8Q74iNgDSvAMdJaUgTtxY",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5QODGuPZ8YG3Br3BHLJr2OrXdGAPZkjU0Ms0U2Oz0FHiP2xb42pSPTYpLusBN7Gibd1WH9TQMJ-iToELIpImpxlXLsccQvfnr1_LYO_aFj7ba_bv_203Ra2-ZwXiQYzi4Mor7IyIpJ-z0k",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7uvTayQxdXbk4QeQBJ7XgjQhRQfrRQyU2CmOPgJx0ENacwsR3vRGzOxphHbRVZ_y7SypHaHU3y8Z7blKopBA9kJSoALqdd5Ys9xp9QH2A8anFIFCwpHl-uB4GIQI4VlFUWBW9IfUpkT8w"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5sC9yJMI-UbZCX1uvieOYg0MDWp8o37jHVNqzB7E8XSBL3reEmi0dGqk1kEJ7RW-_yG6A5eBi3usybaAHiEROfqxl1rMyN2PvLLS4l_ysNecOC_aLh_BsCX6hr2yfdnSO9is9ymfINABrP",
+ "picks": [
+  "09",
+  "02"
+ ]
+}

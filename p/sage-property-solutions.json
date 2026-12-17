@@ -1,0 +1,58 @@
+{
+ "name": "Sage Property Solutions",
+ "niche": "pressure",
+ "owner": "Glenn",
+ "phone": "(704) 443-7206",
+ "city": "Charlotte",
+ "reviewsCount": 51,
+ "rating": 5.0,
+ "services": [
+  "House washing",
+  "Driveway cleaning",
+  "Patio and walkway cleaning",
+  "Brick and stone cleaning",
+  "Gutter cleaning"
+ ],
+ "areas": [
+  "Charlotte"
+ ],
+ "reviews": [
+  {
+   "name": "Joe Burst",
+   "date": "2 weeks ago",
+   "text": "Glenn did an amazing job! He really went above and beyond what was promised. He also explained in detail the process. I would definitely reccomend him to anyone!"
+  },
+  {
+   "name": "John Wasco",
+   "date": "a month ago",
+   "text": "We had Sage Property pressure wash our house. Glenn confirmed the appointment before the date. Arrived on time and started right in on the job. Glenn did a super professional job. He met all my expectations.\nAfter the job was completed he pointed out any areas of concern."
+  },
+  {
+   "name": "Bri Jay",
+   "date": "3 months ago",
+   "text": "The owner Glenn worked non stop and did above and beyond my expections! I can’t believe how clean everything looks!  My neighbors even complimented the job."
+  },
+  {
+   "name": "Aura",
+   "date": "4 months ago",
+   "text": "Glenn did a wonderful job pressure washing the entire house. He was very detail oriented and thorough! Highly recommend!"
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7mpxowXXxRl3i2iVesyo9YEbd3N2BcYFqk13DbTHMfPQvXmePckjmLpN2k3MO9vE_m93GwrZNfOAOHN4vanbuRl5nXz8yhffwBIX6nEM6-_KLxSHN8ooaWWCEwZmQapQ0F7qvWtQ",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6l_dmz2ofHo4laxRoAVGICt2Ie8EoqgTiIgJzyK_Nw2lJeENXlK3I3JDZuthJLOB4QrQimtxpSf_ZibNcdQj1F5C6yACrbviOfCJW_cjHuba3c_c5a7WXG39YNTSx-qsceHq-D",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7F_-qNM-2VwrbwlXMHgQJIFs8FJNQnLljlzon4XYWJv8I6b1OcOH22GUV1B4Z09dQCh5DKtE7Ifk6ifrpDZSunku2q1Ld0yhC7G2IE3rnDHODA8A6vFDwCwtOjrEiTZ8YTp1OBVA",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4CCT9a9MYRYkrDZijG0M55OVgn1IctLIhiZDlyvg4-H_CTFU9T_PVbZOqM6qT0BokNupaeBPZviYGQ0sgwK2_pZKI_nsXeVGKMSRwgOluMhUGGd01u8Um9rgoVeftkZ0pCirZpgg",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4GXe9_5mmzSx-4sxnzHvtqLFqaDCvhRXIdazSK2xkQyCEHaOdFIz976bv0D9zF4M-VuIfExG6K8pIWUGcrNb5QLQSsgPtV7gqLsIFaKFlKlxPK8RPw6bzmuUXEXaAd4JnlrVKhHg",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4RBEznO45MV2jg1JeEmUJZKJJ3GhDzgoWfrMxutYR_uAb6_P6RoNsvZYY3YSbz4cH09Y4QklHRiMjJfgxjPEpIc8TslwbTmzJXoislzWKoGC49WYtzZ4JLthAzeOYrGwvVi4px"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7mpxowXXxRl3i2iVesyo9YEbd3N2BcYFqk13DbTHMfPQvXmePckjmLpN2k3MO9vE_m93GwrZNfOAOHN4vanbuRl5nXz8yhffwBIX6nEM6-_KLxSHN8ooaWWCEwZmQapQ0F7qvWtQ",
+ "picks": [
+  "02",
+  "04"
+ ],
+ "only": [
+  "02",
+  "04"
+ ]
+}
