@@ -1,0 +1,55 @@
+{
+ "name": "Luju Painting NC",
+ "niche": "painting",
+ "phone": "(980) 439-2872",
+ "city": "Davidson",
+ "reviewsCount": 45,
+ "rating": 5.0,
+ "services": [
+  "Interior painting",
+  "Exterior painting",
+  "Trim and doors",
+  "Cabinet painting",
+  "Wall repair"
+ ],
+ "areas": [
+  "Davidson"
+ ],
+ "reviews": [
+  {
+   "name": "Patty Bingham",
+   "date": "2 months ago",
+   "text": "Luis and William were great.  They repaired and painted my bathroom walls beautifully. I would totally recommend them for your project.    Very Happy !"
+  },
+  {
+   "name": "Imke Zachowicz",
+   "date": "9 months ago",
+   "text": "Luis & his team painted the trim & doors for our new office space. They did a great job and were very professional. Would use their service again."
+  },
+  {
+   "name": "MikeDaCzar",
+   "date": "11 months ago",
+   "text": "Great job painting..... everything looks great. Luis and his team are very professional and get the job done quickly and efficiently."
+  },
+  {
+   "name": "Josue Huertas",
+   "date": "11 months ago",
+   "text": "Very clean finished, no paint chips around. Details are well executed. Very professional. Highly recommended!"
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb53EA-KZtb6Rf1dFOUovhav-reCBriDQajVMJZJpJg_gk48S9yMydr8unAK6s1VjTOoygHeV9VES49qqEP0dacd3oPS3nyqdjcGAUJPbsOFCc8h0UeOYyIaY5fwBr2tFedo_jxv",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6H4jrJYu9o8nGEfPRHiQdE1zrYQSq3dgJScHvRXnKmhxc3W2MAkvNKO8Wc2EuGCOefcXpas5PUpd4OZLVup0-pKEks20LydfLSc3Jb_VrW05rGvBFbhXB1R1Do1usyr2piaIcd",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4FZVrI84-HW1VggRljookXaFD32bktbSiNcZQOAic6FMplNs4G_k8lL2Dc0M13zyITBevWgkNH7z1sg_GmwZDueVpOaoN2FELPLytYQgD20sne6EHPqO95LV4XX3G7dUqRHlU",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5c5hzL4hKbKBHXp4kgsNZyx6ZKQMm7gLWu68bqv70hVsyFy4ylG8q8gDLHv8YTfoRSaw8IbbBaJaAMuRk6PGRYw_Xt_32bzyRn7PHNkblUQNWWVgJRFTwekzIzI1DXt6jbIT1m",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4psYGwCMOT0UpI4V2HVaPPo18gmEnWV1SmLy0Gb-h4tNh8CUayppVcoy7xhxdgZZD5H_Rbvim0jJbRAaJnccilCSouEjcfa55o1ijDtYVKgU4TYFRuTv6WyoQHD-Q6Fldx5ldw",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6oDF7q7xbI0GHQPqBcm6vlP-IwTCAdGQbeVRSWtfce4jpRIxjhC3VncBuZk9AMVAujAIUzu1a3ty6Gy5MmuN2qKOmhpssHqpT2kRdQhNIB-DHPZf76gOW25DwTUOrWorK0n68",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb42Zl7-XHzPZEfupti8cO_3YtVLPStAP8DTPXG5Ab0NEtb7-aAASLi0O1To11EwqDvegKIfrok_bvdbmPEhY7dba2PZ4ZS42xu-rXluDlafCdCy-GG0kG0SC0snnzgUXYS_t9eyKg",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7eAjPaNE7-BkWBylQGx9JyY_rMOC6UT8QoqJxI3Q9CkUg8hBSJHkoqWtMOZBJDnNTxQKaj-fKTX3WaBY1affO8kke9Xy_ReVY5ikx7rQXDoFFJTxYo6TrQv9oW94IfQHPie6Lb-g"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb53EA-KZtb6Rf1dFOUovhav-reCBriDQajVMJZJpJg_gk48S9yMydr8unAK6s1VjTOoygHeV9VES49qqEP0dacd3oPS3nyqdjcGAUJPbsOFCc8h0UeOYyIaY5fwBr2tFedo_jxv",
+ "picks": [
+  "09",
+  "02"
+ ]
+}

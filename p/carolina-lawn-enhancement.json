@@ -1,0 +1,48 @@
+{
+ "name": "Carolina Lawn Enhancement",
+ "niche": "lawn",
+ "phone": "(704) 918-0398",
+ "city": "Concord",
+ "reviewsCount": 45,
+ "rating": 5.0,
+ "services": [
+  "Lawn mowing",
+  "Edging and trimming",
+  "Landscaping",
+  "Yard cleanups"
+ ],
+ "areas": [
+  "Concord"
+ ],
+ "reviews": [
+  {
+   "name": "Michele Black",
+   "date": "4 months ago",
+   "text": "Fantastic service from a hard working one person business: on time, great care w/ every part of the yard, with unexpected great results and I highly recommend Carolina Lawn to anyone!"
+  },
+  {
+   "name": "Scott Forren",
+   "date": "5 months ago",
+   "text": "Doug is the nicest guy I have ever meet his work is very well done he goes Beyond and above to make everything look his very best if you need a lawn Service I would recommend you call him to do your lawn when he is done it look so good  and he take care of everything just call Doug I promise you will not be disappointed"
+  },
+  {
+   "name": "Patsy forren",
+   "date": "6 months ago",
+   "text": "Hands down to this company this is the best company to do business with. They are so good. They do everything you don’t have to worry about anything. The  lawn looks so good when they get done with it. It is amazing and they are very professional and very, very nice"
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4RT8rKtKDw4Vv5D0thFIEZqpUth-pHVOnnL6h9YQBZiVpXIdZy6jab26UEACDqjkVbNpYHKtxwQM6MVpcX4V_UnJkjAFvOS5oa-RFudq3OkA5Lyaqej6IvnPRP41dhV_eWutVT",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4-LuFidjNhi10alskRSLuxzHfMmBh12M61bGEqpJzRUK3XSOACXaKLp8x8J9xLXvyfg7e5k7DvCiDbd0_8OkY6n2e6gOtuKR514IK7QZSCKh6PSc6JofTsl8Q63W8EyB4U0qRpL4dGhVqS",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6E4YLWDXRJbkongeqTKcFx6Xg7ES42ZZu7qzrpZFOR3WxG5YbMPSZGABAkHj9uEyTq4V0uCvuoNwavU7rk0PFE2U00jchLtY1f0QvF0k4PdkpN4ZvPmywC14_ppsO_rAbg9fWYCN9zYKM",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6vtP6t3MN_C__aaatPiohi_brKnLHFLOcNt9FfTU0zbaL8F3g8SFb9jHZJe8esNKWr719LL3WzX45Fuf3EtcNJknsj4oOnZu2NsZOUf8-kzICBGLJiTLpSdzoFm0dV3ry5xeIfPFcj9EY",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6UzAFqN_BlR1M60RMxR4-DY2C_NzLFVVUGK4cWfcC1pfnzCUx9ecHsJjxwF52xjl4ispCJiwwMoMl2hQzLlhJaOyS15PcZWs2POtGbHj3WaEX6OmUzKMvwrWWqfbkRvc2f5rxksQ",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5J0Sq_kAUXYOrlV5K_goEUrim4DCnfFOOkC0oG9915LTCSK2x5AQZ6b09szAU3srcbHcZsASa9TgMDk79ClQlx0iym0w_DTGuuts12VtyKsHrHDBUx9HoI8Kas7Bb57FkRqe9pPA_TeNk",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4p4J7HukykqPSuhfKOFfW7jYE4H6PiP243BnlYmpjeXh5KDUuDLCo6W__sWKmo90RAi73A6MKZmK1Up2WQUCsf9SfA1nKuZ-r5J5eMCeQvW45Bo8ZwAB1X9qMBcTsVM_75FwGLNugy4hnp"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4RT8rKtKDw4Vv5D0thFIEZqpUth-pHVOnnL6h9YQBZiVpXIdZy6jab26UEACDqjkVbNpYHKtxwQM6MVpcX4V_UnJkjAFvOS5oa-RFudq3OkA5Lyaqej6IvnPRP41dhV_eWutVT",
+ "picks": [
+  "09",
+  "02"
+ ]
+}
