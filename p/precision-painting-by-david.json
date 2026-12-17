@@ -1,0 +1,53 @@
+{
+ "name": "Precision Painting by David",
+ "niche": "painting",
+ "phone": "(704) 713-2557",
+ "city": "Lake Wylie",
+ "reviewsCount": 65,
+ "rating": 5.0,
+ "services": [
+  "Interior painting",
+  "Exterior painting",
+  "Siding and brick painting",
+  "Exterior caulking",
+  "Sanding and surface prep"
+ ],
+ "areas": [
+  "Lake Wylie"
+ ],
+ "reviews": [
+  {
+   "name": "Robin Marchin",
+   "date": "10 hours ago",
+   "text": "We had a very small job but David responded quickly and got the job done quickly. His painter was respectful of our home and did an outstanding work."
+  },
+  {
+   "name": "Rick Myer",
+   "date": "3 months ago",
+   "text": "David took care of a couple rooms in our house. He is very serious about the work he does and makes sure you are happy with the results. We will definitely be using him again!"
+  },
+  {
+   "name": "Steve Joslin",
+   "date": "6 months ago",
+   "text": "David delivered what he promised. His crew did an excellent job painting our siding and brick. We’re very pleased with the results."
+  },
+  {
+   "name": "Casey Eanes",
+   "date": "8 months ago",
+   "text": "Update: We have now used David twice to paint our home, this time he did the entire exterior caulk and repaint and it was fantastic! Our neighbors are all asking about who did the job for us! David did an excellent job painting the exterior of our home. He is very responsive and easy to work with. I would recommend him for any of your paintings needs."
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4ilfz_irak-zqKazESWCT4C683RvgASpBO3jtsDsUwVFen6lhEB72IsXR94lhQSxN-4y19vTqnk6j-lnqOdtZI2P-D5RpqKSWa3T2xF0zEKu4Ayjag3SlRhP-6m0uCsWw9-KCX",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6PDbbKYVyD9p6l-RNFu4bFgSm6FXo0w-5yuW9yFw6bL0wjBk_4Ndlr38mqahaUJSaJ8Qbqd9TH1q8mYy4lHJJ-ZL8sO32FzHbU2uZ1oF1XHDpCLLrpzuNlynFd0JWLsLkezIpE",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6TisLNZfHf6DlgzGBb51dpPdXOx4flM4nfon7edo8iCPnCnTtyFNvVM0kgbXkEdAeDlFpATACa3_qQdlhnolkcYmsWee1u7w7TtHDV9cBCDkViPjm9qkD8hD1zCdXkpxTqVDXu_A",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7FlT-sB0_oHqiVXbxdmXza6HtEd3c1SL0MRRlOSra7xSvrlgIY3dpilMh05pP8ZUEoApMorrqsguHnOeZes5Z0kWhd7CuC1cjNA2YNG7AM5n4zMgWu9mJHi_sQk_LmbJhZccg",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6gOK3oycHeiE8A2TQt4FsMtaEdI_SnY9-CdwIDviGthu4VXJ2V1VghcLeI1kY6HbayNLGv0Ddr1U_PX3uuRrfvo23omhvhmnsGvUFTjFaX52OjxLEt2qcxwe-4KOiHpVS-uyab"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4ilfz_irak-zqKazESWCT4C683RvgASpBO3jtsDsUwVFen6lhEB72IsXR94lhQSxN-4y19vTqnk6j-lnqOdtZI2P-D5RpqKSWa3T2xF0zEKu4Ayjag3SlRhP-6m0uCsWw9-KCX",
+ "picks": [
+  "09",
+  "02"
+ ],
+ "owner": ""
+}

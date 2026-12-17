@@ -1,0 +1,56 @@
+{
+ "name": "Metro Pressure Washing and Window Cleaning",
+ "niche": "pressure",
+ "phone": "(347) 841-2525",
+ "city": "Concord",
+ "reviewsCount": 39,
+ "rating": 5.0,
+ "services": [
+  "House washing",
+  "Siding cleaning",
+  "Driveway cleaning",
+  "Sidewalk cleaning",
+  "Patio and porch cleaning"
+ ],
+ "areas": [
+  "Concord"
+ ],
+ "reviews": [
+  {
+   "name": "Lydia Williams",
+   "date": "2 months ago",
+   "text": "Brandon did a great job in our siding, porch and patio.  He was prompt and quickly scheduled us in without\na long wait.  I would highly  recommend this young man."
+  },
+  {
+   "name": "Trevor Hanners",
+   "date": "3 months ago",
+   "text": "Brandon is as professional as they come. I couldn’t have asked for a better outcome! Definitely would recommend to anyone looking for pressure washing services."
+  },
+  {
+   "name": "Jason Darden",
+   "date": "a month ago",
+   "text": "We have used Brandon for years and he does excellent work and very professional. Strongly recommend"
+  },
+  {
+   "name": "Reggie Westbrook",
+   "date": "a month ago",
+   "text": "Brandon provided exceptional services, I recommended him to five neighbors and they were even amazed at the service provided! Highly recommend for any window cleaning and pressure washing services!"
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7syk_N9NGNGU2v5ZXy7LkZxVhwIrO6Wp5W6T-uxv-Q-uwoxsCRqKY8AlvK4jJrMP8OTTbYJSbi46Dkp35S7_fv5SFFJXnmkX3wH8_PlbO2gGuQCKsHt80x0arMcOe5qDK1hD8",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4y76BPti6FNC2luDUFR8M8SnQSUmTDhTBVvDPT7wWYiE1MoyvQdM0SwPbfIywf9_4v5TFv-z0AJ3DWkEoophbLznYoRFFVHixLhWuooTcgKzhqeZpsgzRF8JaVbbOB7lGeLsbsjQ",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6M6IBYeu9aA9QrT92I-JKEN9Wf6dKSCx8nJmFa8spZp9xmL-tAPUWXRQ8CetbeHBfs1qg2n1V4oQJn1G-viyC2GCscfsDPyKBw-d5-PRdC86rW1icX-HrzG97wodgy5eeg8tWb",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5M13uwiCRz8y-5wiFspApkSB2HljJaZ-mnwNuzxggL_2aIHVdFM1NjI4A9COTOAvPISpD65SMokm_ToJgJFr7Kowm0Hm1dU94N8sksBTz87zJs5H18PCirpPtlKQRu9nndBB1C",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5stI4-oVNZNhVv7hpb6T3xtM9ZGupzHR44_t4D6eD5CBYRin0K96z9aC4Q-z0bNZFx-KbC5AeIybbAiKjZWf2cCPNOfCq_khgkBp-SeVJxC-KTBxkfsSSsLWhNRD-PfkslHdGkVw"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7syk_N9NGNGU2v5ZXy7LkZxVhwIrO6Wp5W6T-uxv-Q-uwoxsCRqKY8AlvK4jJrMP8OTTbYJSbi46Dkp35S7_fv5SFFJXnmkX3wH8_PlbO2gGuQCKsHt80x0arMcOe5qDK1hD8",
+ "picks": [
+  "02",
+  "04"
+ ],
+ "only": [
+  "02",
+  "04"
+ ]
+}

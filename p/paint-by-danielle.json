@@ -1,0 +1,55 @@
+{
+ "name": "Paint by Danielle, LLC",
+ "niche": "painting",
+ "phone": "(839) 465-4942",
+ "city": "Charlotte",
+ "reviewsCount": 42,
+ "rating": 5.0,
+ "services": [
+  "Interior painting",
+  "Exterior painting",
+  "Ceiling painting",
+  "Wallpaper installation",
+  "Accent walls",
+  "Wall and ceiling repair"
+ ],
+ "areas": [
+  "Charlotte"
+ ],
+ "reviews": [
+  {
+   "name": "Tyler Rosario",
+   "date": "6 days ago",
+   "text": "I hired paint by Danielle to Paint the whole interior of my home she was extremely thorough and paid attention to all the details that I wanted. She made sure that my house stayed clean. I also had her come back and install wallpaper in one of my bathrooms downstairs and it looks amazing. Shes finished the job on time I would definitely recommend."
+  },
+  {
+   "name": "Linda Vargo",
+   "date": "2 weeks ago",
+   "text": "Danielle and her crew did a wonderful job painting the interior of my home, including ceiling wall repair. They did an excellent job. I am extremely happy with the results."
+  },
+  {
+   "name": "Suzanne McAuliffe",
+   "date": "4 months ago",
+   "text": "Danielle was awesome to work with! Her team was professional, friendly, on time and did a fantastic job. Highly recommend Paint by Danielle."
+  },
+  {
+   "name": "Stasi Sherlock",
+   "date": "a month ago",
+   "text": "Danielle and her team a wonderful, professional and do a great job!!!"
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6ch1YVtXaqM-OGRiphr1iKHLIggNXhfkymft1dVGHjHds95pedg2UjKCBcXnLee_6z6NUmGkZD2n7WHn5j0aQ9V5OyPowyRw4wjPPt8ZD63ReUmN4ksxNdxYiLSgRD_qczJQla2xtK5l8",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7y0-nM3E1pWSoPk-H0OoAZw79VlT5xILDzZbvBjPw4Vf8O4vljAWWVHMVARlCR899n_ks88UXzWmVB4CA77u-UH2LccXa_7RDwx-DP8lJGjsu3nuIOmO73IKlw9_YnJyzoy2F9HgpU4vc3",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5W7CQrL9v8HtC1WdC9FQDwInlaGAbTWk-vyVSlBAa0uVjkEA6QLpIBCOVMkJddq7b9UktS-Yei988R9sohXg1hQRQ3X4seJB6reoI0N3adFoCu1Bot4RGFsErmusH5CCtzfM5N",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4yGYnpdisPCKZedlvB0OJl9A2JS7GxaVANI3PaEMOOhopuZE0pM0-M3sJmjHf6cBUZk0cqUKjwgS0G-8fGn7XrlKj3kS2QNUbNX75kVyYm2_oVtU_XYcRhOS2IeP5oWXQdbW3u",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5ZX3YixiBaBIRS3rT2wHWMDVZu0TQHVDY1QEGv7zHhlc4mGn0D_EoSpfBUDhw8bhhmGzemdcVRmhwtgNHyBzQu567TlGamdYfsfrRFxelhnba07YcwXL9PHGcQbUWCabrQUoQdaYhwqpmy",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb72XEusbpcVsS3xS-JRb6VsZXNtqAt_rKXii7tBo_LjO91O5JChFxNbzk5SAEEqEsse4zvgHGQ1GT8e_31Rsfg_34bGNvFVnTSUDd9xFZTAMqzja0e7QBvr3HF8C_gpdYtZDsdjnK71LYY"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6ch1YVtXaqM-OGRiphr1iKHLIggNXhfkymft1dVGHjHds95pedg2UjKCBcXnLee_6z6NUmGkZD2n7WHn5j0aQ9V5OyPowyRw4wjPPt8ZD63ReUmN4ksxNdxYiLSgRD_qczJQla2xtK5l8",
+ "picks": [
+  "09",
+  "02"
+ ],
+ "owner": ""
+}
