@@ -1,0 +1,49 @@
+{
+ "name": "Bustamante Services LLC",
+ "niche": "pressure",
+ "owner": "Chris",
+ "phone": "(704) 890-8953",
+ "city": "Charlotte",
+ "reviewsCount": 22,
+ "rating": 5.0,
+ "services": [
+  "House washing",
+  "Driveway cleaning",
+  "Sidewalk cleaning",
+  "Patio and paver cleaning"
+ ],
+ "areas": [
+  "Charlotte"
+ ],
+ "reviews": [
+  {
+   "name": "Adam Talleri",
+   "date": "3 months ago",
+   "text": "Did a great job cleaning my windows and pressure washing my driveway, sidewalks and backyard pavers. Already have him scheduled for more work!"
+  },
+  {
+   "name": "David King",
+   "date": "3 months ago",
+   "text": "Chris was great. Detailed to his work and very polite. Will definitely have him back."
+  },
+  {
+   "name": "C Sheetal",
+   "date": "2 months ago",
+   "text": "We had our windows cleaned and Chris did great job. Would definitely recommend if you are looking for windows cleaning or pressure washing"
+  },
+  {
+   "name": "Krista Chassereau",
+   "date": "3 months ago",
+   "text": "Chris did an amazing job cleaning our windows! We will definitely call him in the future!"
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6SBAaJ5S3CB8LWEfmxdwGp2TgBirP6gYNGN1JwXFyRv5HU-0e3AaDiYVGhnedK7VLtsT5hz14hsU6cWJ0ACwHOMBJKvVjH4g7sdjn6EvVyMUAKYDaPuuQHk4gRr19Dhd9rG3UwzTb66UnC",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb51cC1Je1ikodIw7lntuEWkJcVdUuW7RHAgR6k7ptNOkecbl7hvmLsQE0wK0S2PDbnVKqJXSFnj6RMlXlx5YY4_msWrHOF5qXeLSUmBkY3tLr4_lUBvBePcaYPecKtcsQiZRE8aP3Z7Evfo",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5nlyyyr8zrY1COtzyonvKkFydMTW62IakPP37Ik2XEHTdWvp6G8HvVcbJnnf8WBOYIixYHkp8SVK6yacoywHBor7TQacnIhLoJm7gOuCU3fVEMd7ML4LPacSsGPfeUN0ddiTUzUo-HhoMK",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6JVV_P3WRppZIs7oadI39KVkTcrpA9rXMyfcp3R0iSn8017_A1qxFnyF0trGGQlL6B2oVflr1CF7ygim_6pcpVXrJyT7lvL4RKYMouR6JC27SWtf9EAyRbX_IPQ-MZry3BPeOwuoEnWBFh",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7DZ30xDvVO1HXK_85EB2F-wvGqsGLeq0P_nuEZKUKHgxyS5qRhbD2fWFdkyjRHsbR_dBURNnmzUHc1b7RLuyMioOHecjIq5cRgKl-3o9yFc1eHzM8uThHuOGvANHf8oL3maA8pt-NLHi2L",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6SV8yM1pR2yZ20Fju1p11aiINsX36z8p-U7IxOa_HcEc7PP-3UwFb9GGpgYw_y5qBJuTylNVxmK9uzEDf42OxUfL6fAy1fGhG7mzb18Tu7DwSGvJdhp6QPglByTYOFv59_3r7i4y7Po5wD"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6SBAaJ5S3CB8LWEfmxdwGp2TgBirP6gYNGN1JwXFyRv5HU-0e3AaDiYVGhnedK7VLtsT5hz14hsU6cWJ0ACwHOMBJKvVjH4g7sdjn6EvVyMUAKYDaPuuQHk4gRr19Dhd9rG3UwzTb66UnC"
+}
