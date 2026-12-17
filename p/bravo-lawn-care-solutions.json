@@ -1,0 +1,52 @@
+{
+ "name": "Bravo Lawn Care Solutions",
+ "niche": "lawn",
+ "phone": "(704) 550-6667",
+ "city": "Monroe",
+ "reviewsCount": 52,
+ "rating": 5.0,
+ "services": [
+  "Lawn mowing",
+  "Edging",
+  "Leaf cleanups",
+  "Mulch beds",
+  "Weed control",
+  "Bush trimming"
+ ],
+ "areas": [
+  "Monroe",
+  "Charlotte"
+ ],
+ "reviews": [
+  {
+   "name": "Watson Shipe",
+   "date": "4 months ago",
+   "text": "We have been with Bravo Lawn Care for a short time and have had nothing less than a job well done on every occasion. Jose and his team do an excellent job on whatever project they are working on from start to finish. Great company for all your lawn care needs."
+  },
+  {
+   "name": "Eric M",
+   "date": "6 months ago",
+   "text": "Bravo Lawn Care did a great job cutting and fertilizing my lawn. Jose and his team worked quickly, were professional, and the yard looks great. I would definitely recommend Bravo Lawn Care Solutions."
+  },
+  {
+   "name": "Dua",
+   "date": "11 months ago",
+   "text": "Bravo lawn care performed a large leaf clean up for my home. They were professional, worked quickly and did an excellent job! I would absolutely recommend these guys for any lawn care needs."
+  },
+  {
+   "name": "Victoria Kim",
+   "date": "a year ago",
+   "text": "Jose and team did an incredible job taking care of our lawn!! They did biweekly maintenance and cleaned up an overgrown area of our yard, reshaped bushes, sprayed weeds, and cleaned up the vines growing on the fence. They were always quick with the work and did a beautiful job! Jose is always communicative, polite, and punctual!"
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7yBvCZ2HkV1GKl-vG1TIguqM3gJIc2MrzMOu6OVrjWvo4SRiZgzeO5b4euM1kNrtGIaIGmQ8aMiX6VTVs_3B_8h_q58Y5kkGLDL1i_c5i5y1Q69tYCl7MaLgfUISYBB5t6jV6p",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4kgEdDxKauTxkkvbMY01S5pP10rDubTl4CkE0dOYR9XLUvjJqgOIXD5SV3Cg1jFnzEnmP_pTnY93Z9BJaj6OitG8OMLVHo1WBlrGOCswD9H-Thhpv3UEfT25LV4vAYA8mwrppQVRFgp0DI",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5kH-MY4gLE-8L7k9Ap-xnqz7AKj9zzpdy-spqOO5OOGK90gDxU2wF59NFKeFhUawvu4vXt1qo_f_eQ6J1Ll4InJbeKp5npCbn22-P-iPU9kjx3HxCHFx0lWiqqnN_xHs_HMPY7vgsjz1AO",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4Hgb7gpv84XvpsZ09LN1ywZWGhfjC9YHe5PLENj6k0XIuiBUo-ZBIMTdu-QOgm2wodT5JKKr15UL3aJXDZ3n63Fbv4Dm7VDh5nlu-7RoyEAfjwonBFj7AdqtRR6duyCuOMbxiqdWcJ0Iyi",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7mg2eG1lc18xVPxLClPQ08iW-eFFRAT-OVSPPJi9ZetVM2yA5M14ctK08SiP59ydkMdVjWJcXJEHQeNH3QPF4BgQHTXPlhWQViqPHeB7Coi6FYTW41_mrq1FPWPTCoJiDdRNt5",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5Q8ypRxEQnMHCZ5z3PpQbFi9couYU9Piqhra8IZC2YHVSmUpgQ9zC7Rp5Snu4lubkY0zT7WR7NnasZja2xbCZYTdwQpribzatL51DNj7CsJpte56ntIhvSxH9ZwdzNsMiRfkVW"
+ ],
+ "hero": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7yBvCZ2HkV1GKl-vG1TIguqM3gJIc2MrzMOu6OVrjWvo4SRiZgzeO5b4euM1kNrtGIaIGmQ8aMiX6VTVs_3B_8h_q58Y5kkGLDL1i_c5i5y1Q69tYCl7MaLgfUISYBB5t6jV6p",
+ "owner": "Jose"
+}
